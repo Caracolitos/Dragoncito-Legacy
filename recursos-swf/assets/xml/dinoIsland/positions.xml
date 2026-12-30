@@ -1,0 +1,375 @@
+<?xml version="1.0"?>
+<positions>
+	<position id="0">
+		<level>1</level>
+		<posX>287.5</posX>
+		<posY>331</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="1">
+		<level>1</level>
+		<posX>355.5</posX>
+		<posY>70</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="2">
+		<level>1</level>
+		<posX>297.5</posX>
+		<posY>90</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="3">
+		<level>1</level>
+		<posX>27</posX>
+		<posY>162</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="4">
+		<level>1</level>
+		<posX>19</posX>
+		<posY>230</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="5">
+		<level>1</level>
+		<posX>78</posX>
+		<posY>176</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="6">
+		<level>1</level>
+		<posX>101</posX>
+		<posY>301</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="7">
+		<level>1</level>
+		<posX>77</posX>
+		<posY>232</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="8">
+		<level>1</level>
+		<posX>416.5</posX>
+		<posY>40</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="9">
+		<level>2</level>
+		<posX>443.5</posX>
+		<posY>303</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="10">
+		<level>2</level>
+		<posX>218.5</posX>
+		<posY>58</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="11">
+		<level>2</level>
+		<posX>283.5</posX>
+		<posY>31</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="12">
+		<level>2</level>
+		<posX>154.5</posX>
+		<posY>75</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="13">
+		<level>2</level>
+		<posX>482.5</posX>
+		<posY>81</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="14">
+		<level>2</level>
+		<posX>532.5</posX>
+		<posY>327</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="15">
+		<level>2</level>
+		<posX>474</posX>
+		<posY>375</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="16">
+		<level>2</level>
+		<posX>557</posX>
+		<posY>176</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="17">
+		<level>2</level>
+		<posX>512</posX>
+		<posY>249</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="18">
+		<level>2</level>
+		<posX>706.5</posX>
+		<posY>307</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="19">
+		<level>2</level>
+		<posX>747</posX>
+		<posY>263</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="20">
+		<level>2</level>
+		<posX>679</posX>
+		<posY>263</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="21">
+		<level>2</level>
+		<posX>545.5</posX>
+		<posY>88</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="22">
+		<level>2</level>
+		<posX>598</posX>
+		<posY>70</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="23">
+		<level>2</level>
+		<posX>163</posX>
+		<posY>385</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="24">
+		<level>2</level>
+		<posX>207</posX>
+		<posY>415</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="25">
+		<level>3</level>
+		<posX>480.5</posX>
+		<posY>6</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="26">
+		<level>3</level>
+		<posX>397</posX>
+		<posY>6</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="27">
+		<level>3</level>
+		<posX>615.5</posX>
+		<posY>175</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="28">
+		<level>3</level>
+		<posX>148</posX>
+		<posY>431</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="29">
+		<level>3</level>
+		<posX>662.5</posX>
+		<posY>81</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="30">
+		<level>3</level>
+		<posX>625</posX>
+		<posY>23</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="31">
+		<level>3</level>
+		<posX>725</posX>
+		<posY>131</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="32">
+		<level>3</level>
+		<posX>236.5</posX>
+		<posY>467</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="33">
+		<level>3</level>
+		<posX>188</posX>
+		<posY>440</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="34">
+		<level>3</level>
+		<posX>34.5</posX>
+		<posY>297</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="35">
+		<level>3</level>
+		<posX>100.5</posX>
+		<posY>377</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="36">
+		<level>3</level>
+		<posX>349.5</posX>
+		<posY>393</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="37">
+		<level>3</level>
+		<posX>366</posX>
+		<posY>437</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="38">
+		<level>3</level>
+		<posX>474</posX>
+		<posY>440</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="39">
+		<level>3</level>
+		<posX>344</posX>
+		<posY>170</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="40">
+		<level>3</level>
+		<posX>320</posX>
+		<posY>218</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="41">
+		<level>3</level>
+		<posX>329</posX>
+		<posY>299</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="42">
+		<level>3</level>
+		<posX>339</posX>
+		<posY>309</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="43">
+		<level>3</level>
+		<posX>406.5</posX>
+		<posY>142</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="44">
+		<level>3</level>
+		<posX>627.5</posX>
+		<posY>291</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="45">
+		<level>3</level>
+		<posX>646</posX>
+		<posY>230</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="46">
+		<level>4</level>
+		<posX>592.5</posX>
+		<posY>458</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="47">
+		<level>4</level>
+		<posX>639</posX>
+		<posY>404</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="48">
+		<level>4</level>
+		<posX>729</posX>
+		<posY>420</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="49">
+		<level>4</level>
+		<posX>686</posX>
+		<posY>420</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="50">
+		<level>4</level>
+		<posX>475.5</posX>
+		<posY>502</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="51">
+		<level>4</level>
+		<posX>382.5</posX>
+		<posY>492</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="52">
+		<level>4</level>
+		<posX>286</posX>
+		<posY>499</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="53">
+		<level>4</level>
+		<posX>35.5</posX>
+		<posY>381</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="54">
+		<level>4</level>
+		<posX>106.5</posX>
+		<posY>120</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="55">
+		<level>5</level>
+		<posX>49</posX>
+		<posY>38</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="56">
+		<level>5</level>
+		<posX>113.5</posX>
+		<posY>34</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="57">
+		<level>5</level>
+		<posX>719.5</posX>
+		<posY>58</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="58">
+		<level>6</level>
+		<posX>60</posX>
+		<posY>423</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="59">
+		<level>6</level>
+		<posX>90</posX>
+		<posY>461</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="60">
+		<level>6</level>
+		<posX>180.5</posX>
+		<posY>506</posY>
+		<rotation>0</rotation>
+	</position>
+	<position id="61">
+		<level>6</level>
+		<posX>122</posX>
+		<posY>485</posY>
+		<rotation>0</rotation>
+	</position>
+</positions>

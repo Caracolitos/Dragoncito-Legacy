@@ -1,0 +1,415 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es" id="html-root">
+<head>
+    <title>Dragon City</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/swfobject/2.2/swfobject.js"></script>
+    <script type="text/javascript" src="i18n.js"></script>
+    <style>
+        @keyframes tripleBlinkOptimized {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .save-pulse {
+            animation: tripleBlinkOptimized 0.6s ease-in-out 3;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: #0a1f1a;
+            color: #00ff9d;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra Superior Fija para Electron (Altura: 45px) */
+        .electron-top-bar {
+            height: 45px;
+            background: #040e0b;
+            border-bottom: 2px solid #00ff9d;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            flex-shrink: 0;
+        }
+
+        .app-brand {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ffff00;
+            text-shadow: 2px 2px 0 #000;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .ctrl-btn {
+            background: linear-gradient(135deg, #001f14 0%, #003d26 100%);
+            border: 1px solid #00ff9d;
+            color: #00ff9d;
+            padding: 5px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 10px rgba(0,255,157,0.2);
+        }
+
+        .ctrl-btn:hover {
+            background: linear-gradient(135deg, #003d26 0%, #005c3a 100%);
+            box-shadow: 0 0 15px rgba(0,255,157,0.5);
+            color: #ffff00;
+            transform: translateY(-1px);
+        }
+
+        .ctrl-btn:active { transform: scale(0.97); }
+
+        #saveOverlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            box-shadow: inset 0 0 65px rgba(120, 219, 255, 0.6);
+            border: 3px solid #00ff9d;
+            opacity: 0;
+            z-index: 999;
+            box-sizing: border-box;
+        }
+
+        #flashContainer {
+            width: 100%;
+            max-width: 1280px;
+            height: calc(100vh - 115px);
+            margin: 0 auto;
+            position: relative;
+        }
+
+        #flashContent {
+            width: 100%;
+            height: 100%;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(#0a1f1a, #1a3c2f);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ffff00;
+            text-shadow: 4px 4px 0 #000;
+            font-size: 42px;
+            margin: 10px 0;
+        }
+
+        .info {
+            color: #aaffcc;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .dragon { font-size: 80px; margin: 20px 0; }
+
+        #challengeWrapper {
+            display: none;
+            height: 70px;
+            flex-shrink: 0;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+            padding: 0 30px;
+            background: #0a1f1a;
+        }
+
+        #marketBtn { justify-self: start; }
+        #toolsBtn { justify-self: end; }
+
+        @media (max-width: 600px) {
+            #challengeWrapper {
+                display: flex !important;
+                flex-direction: column;
+                justify-content: center;
+                height: auto;
+                padding: 10px;
+            }
+        }
+
+        .ui-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #001f14 0%, #003d26 50%, #001f14 100%);
+            border: 2px solid #00ff9d;
+            color: #00ff9d;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 6px;
+            box-shadow: 0 0 20px rgba(0,255,157,0.33), inset 0 0 18px rgba(0,255,157,0.03);
+            text-shadow: 0 0 10px #00ff9d;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+        }
+
+        #challengeBtn { padding: 10px 30px; }
+
+        .ui-btn:hover {
+            background: linear-gradient(135deg, #002d1c 0%, #005235 50%, #002d1c 100%);
+            box-shadow: 0 0 32px rgba(0,255,157,0.6), 0 0 64px rgba(0,255,157,0.2);
+            transform: scale(1.02);
+        }
+
+        .ui-btn:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+
+<div class="electron-top-bar">
+    <div class="app-brand">
+        🐉 DRAGON CITY LEGACY
+    </div>
+    <div class="nav-controls">
+        <button class="ctrl-btn" onclick="regresarLogin()" data-i18n="idx_backToLogin">⬅ Volver al Login</button>
+        <button class="ctrl-btn" onclick="location.reload()" data-i18n="idx_reload">🔄 Recargar</button>
+        <button class="ctrl-btn" onclick="window.open('/__electron/logs')" data-i18n="idx_logs">📋 Registro</button>
+    </div>
+</div>
+
+<div id="saveOverlay"></div>
+
+<div id="loadingScreen" class="loading-screen">
+    <div class="dragon">&#128009;</div>
+    <h1>DRAGON CITY</h1>
+    <p class="info" id="loadingText">Cargando perfil del jugador...</p>
+    <div style="margin-top:30px; font-size:18px; color:#88ffcc;" data-i18n="idx_preparingAdventure">
+        Preparando tu aventura
+    </div>
+</div>
+
+<div id="flashContainer" style="display:none;">
+    <div id="flashContent"></div>
+</div>
+
+<div id="challengeWrapper">
+    <button id="marketBtn" class="ui-btn" onclick="openMarket()" data-i18n="idx_marketBtn">
+        &#127942; &nbsp;Mercado
+    </button>
+    <button id="challengeBtn" class="ui-btn" onclick="openMinigames()" data-i18n="idx_challengeBtn">
+        &#128142; &nbsp;Participa en desaf&#237;os para obtener recompensas&nbsp; &#8250;
+    </button>
+    <button id="toolsBtn" class="ui-btn" onclick="openTools()" data-i18n="idx_toolsBtn">
+        &#9881;&#65039; &nbsp;Herramientas
+    </button>
+</div>
+
+<script type="text/javascript">
+    function regresarLogin() {
+        window.location.href = '/';
+    }
+
+    var evtSource;
+    var overlayElement = document.getElementById('saveOverlay');
+
+    function iniciarSSE() {
+        if (typeof fb_sig_user === 'undefined' || fb_sig_user === null || fb_sig_user === '') {
+            console.error("[!] Error: No se puede iniciar SSE porque fb_sig_user no tiene valor.");
+            return;
+        }
+
+        console.log("%c[SSE] Iniciando túnel para el usuario: " + fb_sig_user, "color: #00ff9d;");
+
+        evtSource = new EventSource('/stream?USERID=' + fb_sig_user);
+        evtSource.onmessage = function(event) {
+            if (event.data === "JUEGO_GUARDADO") {
+                overlayElement.classList.remove('save-pulse');
+                void overlayElement.offsetWidth;
+                overlayElement.classList.add('save-pulse');
+
+                setTimeout(function() {
+                    overlayElement.classList.remove('save-pulse');
+                }, 2000);
+                
+                console.log('%c[Sistema] Guardado detectado: Parpadeo ejecutado sin lag.', 'color:#00ff9d;');
+            }
+        };
+
+        evtSource.onerror = function(err) {
+            console.error("[!] Se perdió la conexión SSE con el servidor. Reintentando...");
+        };
+    }
+
+    function getUrlParam(param) {
+        var query = window.location.search.replace(/^\?/, '');
+        if (!query) { return null; }
+        var pairs = query.split('&');
+        for (var i = 0; i < pairs.length; i++) {
+            var idx = pairs[i].indexOf('=');
+            var key = idx === -1 ? pairs[i] : pairs[i].substring(0, idx);
+            var val = idx === -1 ? '' : pairs[i].substring(idx + 1);
+            try {
+                key = decodeURIComponent(key.replace(/\+/g, ' '));
+                val = decodeURIComponent(val.replace(/\+/g, ' '));
+            } catch (e) {}
+            if (key === param) { return val; }
+        }
+        return null;
+    }
+
+    var fb_sig_user = getUrlParam('fb_sig_user') || "645751329";
+    var player_name = getUrlParam('player_name')  || "DragonMaster";
+    var swf_version = getUrlParam('swf_version')  || "Base_sec_0.6.7c.swf";
+
+    var language    = getUrlParam('language')     || "en";
+
+    window.SocialPoint = window.SocialPoint || {};
+    window.SocialPoint.FlashApi = function (callName, argsArray) {
+        try {
+            if (callName === "graph" && argsArray && argsArray[0] && argsArray[0].data) {
+                var reqData = argsArray[0].data;
+                var params = reqData.params || {};
+                var callbackId = reqData.callbackId;
+
+                if (params.ids) {
+                    var xhr = new XMLHttpRequest();
+                    var url = '/static/dragoncity/island_tournament/names'
+                            + '?ids=' + encodeURIComponent(params.ids)
+                            + '&user_id=' + encodeURIComponent(fb_sig_user);
+                    xhr.open('GET', url, false);
+                    xhr.send(null);
+
+                    if (xhr.status === 200) {
+                        var parsed = JSON.parse(xhr.responseText);
+						
+                        if (callbackId) {
+                            var swf = document.getElementById('DCLoader');
+                            if (swf && typeof swf.requestCallback === 'function') {
+                                swf.requestCallback({ callbackId: callbackId, data: parsed });
+                            } else {
+                                console.error('[SocialPoint.FlashApi] No se encontró DCLoader.requestCallback todavía.');
+                            }
+                        }
+						
+                        return { data: parsed };
+                    }
+                }
+            }
+        } catch (e) {
+            console.error('[SocialPoint.FlashApi] Error:', e);
+        }
+        return { data: null };
+    };
+
+    currentLanguage = language;
+    applyStaticTranslations();
+
+    document.getElementById('loadingText').innerHTML =
+        t('idx_loadingProfile', { name: '<strong style="color:#ffff00;">' + player_name + '</strong>' }) + '<br>' +
+        '<small>fb_sig_user: ' + fb_sig_user.substring(0, 12) + '...</small>';
+
+    var flashVars = {
+        "swftoload":       "flash/" + swf_version,
+        "use_assets_opt":  true,
+        "urlServicesBase": "http://static.socialpointgames.com/static/dragoncity/",
+        "fb_sig_user":     fb_sig_user,
+        "language":        language,
+        "skiphash12341":   "",
+        "user_key":        "12304531",
+        "getText":         "assets/locale/" + language + ".mo",
+        "push_time":       "5",
+        "offer_type":      "1",
+        "fb_promo_uri":    "",
+        "spdebug":         "1",
+        "fb_sig_friends":  "2415066263560"
+    };
+
+    function embedGame() {
+        swfobject.embedSWF(
+            "flash/DCLoader.swf",
+            "flashContent",
+            "100%", "100%",
+            "11.0.0", false,
+            flashVars,
+            {
+                allowScriptAccess: "always",
+                wmode:             "direct",
+                allowFullScreen:   "true",
+                bgcolor:           "#ffffff"
+            },
+            { id: "DCLoader", name: "DCLoader" }
+        );
+    }
+
+    window.onload = function() {
+        setTimeout(function() {
+            document.getElementById('loadingScreen').style.display  = 'none';
+            document.getElementById('flashContainer').style.display = 'block';
+
+            var cw = document.getElementById('challengeWrapper');
+            cw.style.display = 'grid';
+            if (cw.style.display !== 'grid') {
+                cw.style.display = 'flex';
+                cw.style.justifyContent = 'space-between';
+            }
+
+            function start() { embedGame(); iniciarSSE(); }
+
+            resolveGameLanguage(language).then(function(resolved) {
+                flashVars.getText  = resolved.getTextPath;
+                flashVars.language = resolved.language;
+                start();
+            }, function() {
+                start();
+            });
+        }, 1800);
+    };
+
+    function openMinigames() {
+        var url = '/minigames.html'
+                + '?fb_sig_user=' + encodeURIComponent(fb_sig_user)
+                + '&player_name=' + encodeURIComponent(player_name)
+				+ '&language=' + encodeURIComponent(language);
+        var popup = window.open(url, 'dc_minigames', 'width=700,height=630,resizable=no,scrollbars=no,toolbar=no,menubar=no,location=no,status=no');
+        if (popup) { popup.focus(); } else { alert(t('idx_popupBlocked')); }
+    }
+
+    function openMarket() {
+        var url = '/market.html'
+                + '?fb_sig_user=' + encodeURIComponent(fb_sig_user)
+                + '&player_name=' + encodeURIComponent(player_name)
+				+ '&language=' + encodeURIComponent(language);
+        var popup = window.open(url, 'dc_market', 'width=1020,height=780,resizable=no,scrollbars=yes,toolbar=no,menubar=no,location=no,status=no');
+        if (popup) { popup.focus(); } else { alert(t('idx_popupBlocked')); }
+    }
+
+    function openTools() {
+		var url = '/tools.html?fb_sig_user=' + encodeURIComponent(fb_sig_user)
+				+ '&language=' + encodeURIComponent(language);
+		var popup = window.open(url, 'dc_tools', 'width=600,height=700,resizable=no,scrollbars=yes,toolbar=no,menubar=no,location=no,status=no');
+		if (popup) { popup.focus(); } else { alert(t('idx_popupBlocked')); }
+	}
+</script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="text/javascript" src="i18n.js"></script>
+    <title data-i18n="tools_pageTitle">Dragon City — Herramientas</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a1f1a;
+            color: #00ff9d;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            padding: 30px 20px 40px;
+        }
+
+        /* ── Cabecera ── */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .header .dragon-icon { font-size: 48px; }
+
+        .header h1 {
+            color: #ffff00;
+            text-shadow: 3px 3px 0 #000;
+            font-size: 32px;
+            letter-spacing: 2px;
+            margin: 6px 0 4px;
+        }
+
+        .header p {
+            color: #55cc88;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #1a4030;
+            margin: 0 auto 30px;
+            max-width: 500px;
+        }
+
+        /* ── Grid de tarjetas ── */
+        .tools-grid {
+            display: flex;
+            flex-direction: column;
+            
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* ── Tarjeta individual ── */
+        .tool-card {
+            background: linear-gradient(160deg, #0d2b20 0%, #0f3325 100%);
+            border: 1px solid #1e5c3a;
+            border-radius: 10px;
+            padding: 22px 24px;
+            transition: border-color 0.2s;
+        }
+
+        .tool-card:hover { border-color: rgba(0,255,157,0.27); }
+
+        .tool-card .card-header {
+            display: flex;
+            align-items: center;
+            
+            margin-bottom: 10px;
+        }
+
+        .tool-card .card-icon { font-size: 28px; }
+
+        .tool-card h2 {
+            color: #ffff00;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        .tool-card p.desc {
+            color: #77ccaa;
+            font-size: 13px;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        /* ── Botón acción (mismo look que challengeBtn) ── */
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #001f14 0%, #003d26 50%, #001f14 100%);
+            border: 2px solid #00ff9d;
+            color: #00ff9d;
+            font-family: Georgia, serif;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 6px;
+            box-shadow: 0 0 18px rgba(0,255,157,0.27), inset 0 0 14px rgba(0,255,157,0.03);
+            text-shadow: 0 0 8px #00ff9d;
+            transition: all 0.2s ease;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .tool-btn:hover {
+            background: linear-gradient(135deg, #002d1c 0%, #005235 50%, #002d1c 100%);
+            box-shadow: 0 0 28px rgba(0,255,157,0.53), 0 0 52px rgba(0,255,157,0.13);
+            transform: scale(1.01);
+        }
+
+        .tool-btn:active { transform: scale(0.98); }
+
+        .tool-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ── Panel de resultado ── */
+        .result-panel {
+            display: none;
+            margin-top: 16px;
+            padding: 16px 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,255,157,0.33);
+            background: #041410;
+            animation: fadeSlideIn 0.35s ease;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-panel.success { border-color: rgba(0,255,157,0.53); }
+        .result-panel.error   { border-color: rgba(255,68,68,0.67); }
+
+        .result-panel .result-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .result-panel.success .result-title { color: #00ff9d; text-shadow: 0 0 8px rgba(0,255,157,0.53); }
+        .result-panel.error   .result-title { color: #ff6666; }
+
+        .result-panel .result-body {
+            font-size: 13px;
+            color: #aaffcc;
+            line-height: 1.6;
+        }
+
+        .result-panel .league-count {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 16px;
+            background: #002a1a;
+            border: 1px solid rgba(0,255,157,0.27);
+            border-radius: 4px;
+            color: #ffff00;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Spinner ── */
+        .spinner {
+            display: inline-block;
+            width: 14px; height: 14px;
+            border: 2px solid rgba(0,255,157,0.27);
+            border-top-color: #00ff9d;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #2a6644;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+    
+        /* ── Compatibilidad con navegadores antiguos (Chrome 49) ── */
+        .tools-grid > * + * { margin-top: 18px; }
+        .tool-card .card-header > * + * { margin-left: 12px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="dragon-icon">&#128009;</div>
+        <h1>DRAGON CITY</h1>
+        <p data-i18n="tools_subtitle">Panel de Herramientas</p>
+    </div>
+    <hr class="divider">
+
+    <div class="tools-grid">
+	
+		<!-- ── Tarjeta: Verificador de estructura ── -->
+		<div class="tool-card">
+			<div class="card-header">
+				<span class="card-icon">&#128736;&#65039;</span>
+				<h2 data-i18n="tools_verifyTitle">Verificador de estructura</h2>
+			</div>
+			<p class="desc" data-i18n="tools_verifyDesc">
+				Revisa tu partida guardada y añade cualquier entrada nueva que falte
+				(por actualizaciones del juego), sin borrar ni modificar tu progreso actual.
+			</p>
+
+			<button class="tool-btn" id="verifyBtn" onclick="verificarEstructura()">
+				&#128736;&#65039; &nbsp;<span data-i18n="tools_verifyBtn">Verificar estructura</span>
+			</button>
+
+			<div class="result-panel" id="verifyResult">
+				<div class="result-title" id="verifyResultTitle"></div>
+				<div class="result-body" id="verifyResultBody"></div>
+			</div>
+		</div>
+		
+		<!-- ── Tarjeta: Acortar tiempo de torneo ── -->
+		<div class="tool-card">
+			<div class="card-header">
+				<span class="card-icon">&#9203;</span>
+				<h2 data-i18n="tools_tournamentTitle">Acortar tiempo de torneo</h2>
+			</div>
+			<p class="desc" data-i18n="tools_tournamentDesc">
+				Resta 12 horas al tiempo restante del torneo actual.
+			</p>
+
+			<button class="tool-btn" id="tournamentBtn" onclick="acortarTorneo()">
+				&#9203; &nbsp;<span data-i18n="tools_tournamentBtn">Acortar 12 horas</span>
+			</button>
+
+			<div class="result-panel" id="tournamentResult">
+				<div class="result-title" id="tournamentResultTitle"></div>
+				<div class="result-body" id="tournamentResultBody"></div>
+			</div>
+		</div>
+
+		<!-- ── Tarjeta: Acortar tiempo de PvP ── -->
+		<div class="tool-card">
+			<div class="card-header">
+				<span class="card-icon">&#9876;&#65039;</span>
+				<h2 data-i18n="tools_pvpTimeTitle">Acortar tiempo de PvP</h2>
+			</div>
+			<p class="desc" data-i18n="tools_pvpTimeDesc">
+				Resta 6 horas al tiempo de espera de tus 3 ataques PvP más recientes.
+			</p>
+
+			<button class="tool-btn" id="pvpTimeBtn" onclick="acortarPvP()">
+				&#9876;&#65039; &nbsp;<span data-i18n="tools_pvpTimeBtn">Acortar 6 horas</span>
+			</button>
+
+			<div class="result-panel" id="pvpTimeResult">
+				<div class="result-title" id="pvpTimeResultTitle"></div>
+				<div class="result-body" id="pvpTimeResultBody"></div>
+			</div>
+		</div>
+
+        <!-- Aquí se añadirán más herramientas en el futuro -->
+
+    </div>
+
+    <div class="footer" data-i18n="tools_footer">Dragon City &mdash; Herramientas internas &mdash; Uso exclusivo del administrador</div>
+
+<script>
+function getUrlParam(param) {
+    // Lectura manual: URLSearchParams en Chrome 49 no ignora el "?" inicial
+    var query = window.location.search.replace(/^\?/, '');
+    if (!query) { return null; }
+    var pairs = query.split('&');
+    for (var i = 0; i < pairs.length; i++) {
+        var idx = pairs[i].indexOf('=');
+        var key = idx === -1 ? pairs[i] : pairs[i].substring(0, idx);
+        var val = idx === -1 ? '' : pairs[i].substring(idx + 1);
+        try {
+            key = decodeURIComponent(key.replace(/\+/g, ' '));
+            val = decodeURIComponent(val.replace(/\+/g, ' '));
+        } catch (e) {}
+        if (key === param) { return val; }
+    }
+    return null;
+}
+var fb_sig_user = getUrlParam('fb_sig_user');
+var language    = getUrlParam('language') || "es";
+
+currentLanguage = language;
+applyStaticTranslations();
+
+function verificarEstructura() {
+    var btn   = document.getElementById('verifyBtn');
+    var panel = document.getElementById('verifyResult');
+    var title = document.getElementById('verifyResultTitle');
+    var body  = document.getElementById('verifyResultBody');
+
+    if (!fb_sig_user) {
+        panel.className = 'result-panel error';
+        title.textContent = t('common_error');
+        body.textContent  = t('tools_noUserId');
+        panel.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> &nbsp;' + t('tools_verifying');
+    panel.style.display = 'none';
+    panel.className = 'result-panel';
+
+    fetch('/verify_structure', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: fb_sig_user })
+    }).then(function (res) {
+        return res.json().then(function (data) {
+            if (!res.ok) throw new Error(data.msg || t('common_unknownError'));
+
+            panel.className = 'result-panel success';
+
+            if (data.total_added > 0) {
+                title.textContent = t('tools_verifyUpdatedTitle');
+                body.innerHTML =
+                    t('tools_verifyAddedIntro', { n: data.total_added }) + '<br>' +
+                    '<span style="color:#88ffcc; font-size:12px;">' + data.added_keys.join(', ') + '</span><br><br>' +
+                    '<strong style="color:#ff6666;">' + t('tools_verifyRestartWarning') + '</strong>';
+            } else {
+                title.textContent = t('tools_verifyOkTitle');
+                body.textContent  = t('tools_verifyOkBody');
+            }
+        });
+    }).catch(function (err) {
+        panel.className = 'result-panel error';
+        title.textContent = t('tools_verifyErrTitle');
+        body.textContent  = err.message;
+    }).then(function () {
+        panel.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = '&#128736;&#65039; &nbsp;' + t('tools_verifyBtn');
+    });
+}
+
+function acortarTorneo() {
+    var btn   = document.getElementById('tournamentBtn');
+    var panel = document.getElementById('tournamentResult');
+    var title = document.getElementById('tournamentResultTitle');
+    var body  = document.getElementById('tournamentResultBody');
+
+    if (!fb_sig_user) {
+        panel.className = 'result-panel error';
+        title.textContent = t('common_error');
+        body.textContent  = t('tools_noUserId');
+        panel.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> &nbsp;' + t('tools_applying');
+    panel.style.display = 'none';
+    panel.className = 'result-panel';
+
+    fetch('/shorten_tournament', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: fb_sig_user })
+    }).then(function (res) {
+        return res.json().then(function (data) {
+            if (!res.ok) throw new Error(data.msg || t('common_unknownError'));
+
+            panel.className = 'result-panel success';
+            title.textContent = t('tools_timeShortTitle');
+            body.innerHTML = t('tools_tournamentShortBody') + '<br><br>' +
+                             '<strong style="color:#ff6666;">' + t('tools_updateWarning') + '</strong>';
+        });
+    }).catch(function (err) {
+        panel.className = 'result-panel error';
+        title.textContent = t('tools_shortErrTitle');
+        body.textContent  = err.message;
+    }).then(function () {
+        panel.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = '&#9203; &nbsp;' + t('tools_tournamentBtn');
+    });
+}
+
+function acortarPvP() {
+    var btn   = document.getElementById('pvpTimeBtn');
+    var panel = document.getElementById('pvpTimeResult');
+    var title = document.getElementById('pvpTimeResultTitle');
+    var body  = document.getElementById('pvpTimeResultBody');
+
+    if (!fb_sig_user) {
+        panel.className = 'result-panel error';
+        title.textContent = t('common_error');
+        body.textContent  = t('tools_noUserId');
+        panel.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> &nbsp;' + t('tools_applying');
+    panel.style.display = 'none';
+    panel.className = 'result-panel';
+
+    fetch('/shorten_pvp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: fb_sig_user })
+    }).then(function (res) {
+        return res.json().then(function (data) {
+            if (!res.ok) throw new Error(data.msg || t('common_unknownError'));
+
+            panel.className = 'result-panel success';
+            title.textContent = t('tools_timeShortTitle');
+            body.innerHTML = t('tools_pvpTimeShortBody', { n: data.affected }) + '<br><br>' +
+                             '<strong style="color:#ff6666;">' + t('tools_updateWarning') + '</strong>';
+        });
+    }).catch(function (err) {
+        panel.className = 'result-panel error';
+        title.textContent = t('tools_shortErrTitle');
+        body.textContent  = err.message;
+    }).then(function () {
+        panel.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = '&#9876;&#65039; &nbsp;' + t('tools_pvpTimeBtn');
+    });
+}
+
+</script>
+
+</body>
+</html>

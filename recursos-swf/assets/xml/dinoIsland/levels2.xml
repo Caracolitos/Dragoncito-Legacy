@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<levels>
+	<level id="1">
+		<timer>
+			<min>1</min>
+			<sec>0</sec>
+		</timer>
+		<total_object>40</total_object>
+	</level>
+	<level id="2">
+		<timer>
+			<min>0</min>
+			<sec>55</sec>
+		</timer>
+		<total_object>40</total_object>
+	</level>
+	<level id="3">
+		<timer>
+			<min>0</min>
+			<sec>50</sec>
+		</timer>
+		<total_object>45</total_object>
+	</level>
+	<level id="4">
+		<timer>
+			<min>0</min>
+			<sec>45</sec>
+		</timer>
+		<total_object>50</total_object>
+	</level>
+	<level id="5">
+		<timer>
+			<min>0</min>
+			<sec>40</sec>
+		</timer>
+		<total_object>60</total_object>
+	</level>
+	<level id="6">
+		<timer>
+			<min>0</min>
+			<sec>35</sec>
+		</timer>
+		<total_object>60</total_object>
+	</level>
+	<level id="7">
+		<timer>
+			<min>0</min>
+			<sec>30</sec>
+		</timer>
+		<total_object>60</total_object>
+	</level>
+	<level id="8">
+		<timer>
+			<min>0</min>
+			<sec>30</sec>
+		</timer>
+		<total_object>60</total_object>
+	</level>
+	<level id="9">
+		<timer>
+			<min>0</min>
+			<sec>30</sec>
+		</timer>
+		<total_object>60</total_object>
+	</level>
+	<level id="10">
+		<timer>
+			<min>0</min>
+			<sec>30</sec>
+		</timer>
+		<total_object>60</total_object>
+	</level>
+</levels>

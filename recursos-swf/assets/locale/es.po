@@ -1,0 +1,4968 @@
+msgid "Glad to help you!"
+msgstr ""
+
+msgid "We're experiencing problems with our servers, please check back later. 1"
+msgstr ""
+
+msgid "We're experiencing problems with our servers, please check back later. 2"
+msgstr ""
+
+msgid "Loading Islands..."
+msgstr "Cargando Islas..."
+
+msgid "GAME PAUSED"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "You have no habitats with room for this kind of dragon.\nBuild another correct element habitat!"
+msgstr ""
+
+msgid "Not enough dragoonies! Do you want to buy more?"
+msgstr ""
+
+msgid "\nYou have reached the limit of these buildings."
+msgstr ""
+
+msgid "You can't have more units of this kind."
+msgstr ""
+
+msgid "Buildings can not be sold while they contain a wizard."
+msgstr ""
+
+msgid "You can't remove resources from the unowned land"
+msgstr ""
+
+msgid "You can not modify a building that contains dragons! Remove the dragons before doing so"
+msgstr ""
+
+msgid "Are you sure you want to sell it for #0# gold?"
+msgstr "¿Estás seguro de que lo quieres vender por #0# de oro?"
+
+msgid "Are you sure?"
+msgstr ""
+
+msgid "This building is in construction. You will be able to remove it when it's finished."
+msgstr ""
+
+msgid "Buildings can not be removed while they contain a wizard."
+msgstr ""
+
+msgid "You can't store structures you don't own"
+msgstr ""
+
+msgid "This is a social building.\n When you put it into storage you will have to ask your friends for help again to activate it. \nAre you sure you want to continue?"
+msgstr ""
+
+msgid "There is a problem. Please try reloading."
+msgstr ""
+
+msgid "Oh no!  Things must not be in sync any more! Refresh the page to keep playing!"
+msgstr ""
+
+msgid "Build Expansion first"
+msgstr ""
+
+msgid "\nYou have reached the limit of this building."
+msgstr ""
+
+msgid "Loading Island Buildings..."
+msgstr "Cargando Edificios de la Isla..."
+
+msgid "Farms"
+msgstr "Granjas"
+
+msgid "farms"
+msgstr "Granjas"
+
+msgid "FARMS"
+msgstr "Granjas"
+
+msgid "Crystals"
+msgstr "Cristales"
+
+msgid "Specials"
+msgstr "Especiales"
+
+msgid "Temples"
+msgstr "Templos"
+
+msgid "habitats"
+msgstr ""
+
+msgid "You had more #0# than your current limit. The excess has been placed in your storage."
+msgstr ""
+
+msgid "All"
+msgstr "Todos"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Terra"
+msgstr "Tierra"
+
+msgid "Electric"
+msgstr "Eléctrico"
+
+msgid "Flame"
+msgstr "Fuego"
+
+msgid "Ice"
+msgstr "Hielo"
+
+msgid "Legend"
+msgstr "Leyenda"
+
+msgid "Metal"
+msgstr "Metal"
+
+msgid "Nature"
+msgstr "Natura"
+
+msgid "Random"
+msgstr "Azar"
+
+msgid "Sea"
+msgstr "Mar"
+
+msgid "Light"
+msgstr "Luz"
+
+msgid "War"
+msgstr "Bélico"
+
+msgid "Pure"
+msgstr "Puro"
+
+msgid "Ancient"
+msgstr "Ancestral"
+
+msgid "Dream"
+msgstr "Sueño"
+
+msgid "Happy"
+msgstr "Feliz"
+
+msgid "Joy"
+msgstr ""
+
+msgid "Chaos"
+msgstr "Caos"
+
+msgid "Magic"
+msgstr "Magia"
+
+msgid "Soul"
+msgstr "Alma"
+
+msgid "and"
+msgstr ""
+
+msgid "Collecting..."
+msgstr "Recogiendo..."
+
+msgid "Jan"
+msgstr "Enero"
+
+msgid "Feb"
+msgstr "Febrero"
+
+msgid "Mar"
+msgstr "Marzo"
+
+msgid "Apr"
+msgstr "Abril"
+
+msgid "May"
+msgstr "Mayo"
+
+msgid "Jun"
+msgstr "Junio"
+
+msgid "Jul"
+msgstr "Julio"
+
+msgid "Aug"
+msgstr "Agosto"
+
+msgid "Sep"
+msgstr "Septiembre"
+
+msgid "Oct"
+msgstr "Octubre"
+
+msgid "Nov"
+msgstr "Noviembre"
+
+msgid "Dec"
+msgstr "Diciembre"
+
+msgid "s"
+msgstr "s"
+
+msgid "m"
+msgstr "m"
+
+msgid "h"
+msgstr "h"
+
+msgid " day"
+msgstr " día"
+
+msgid " days"
+msgstr " días"
+
+msgid "day"
+msgstr "día"
+
+msgid "days"
+msgstr "días"
+
+msgid "d"
+msgstr "d"
+
+msgid "You have 0 gifts"
+msgstr ""
+
+msgid "Send gifts to your friends so they'll send you some back"
+msgstr ""
+
+msgid "Send Gifts"
+msgstr ""
+
+msgid "Dragons"
+msgstr "DRAGONES"
+
+msgid "Habitats"
+msgstr "HÁBITATS"
+
+msgid "Buildings"
+msgstr "EDIFICIOS"
+
+msgid "Decorations"
+msgstr "DECORACIONES"
+
+msgid "Expand"
+msgstr "EXPANDIR"
+
+msgid "Packs"
+msgstr "PAQUETES"
+
+msgid "Storage"
+msgstr "ALMACEN"
+
+msgid "Offers"
+msgstr ""
+
+msgid "Special Offer"
+msgstr ""
+
+msgid "START"
+msgstr "Acelerar"
+
+msgid "START"
+msgstr "Acelerar"
+
+msgid "Welcome to your Island!"
+msgstr "¡Bienvenido a tu Isla!"
+
+msgid " I'm Deus the Dragon Master and I'll help you on your way to become a powerful Dragon Master too!"
+msgstr "¡Soy Deus, el Maestro del Dragón y te ayudaré en tu camino para convertirte en un poderoso Maestro del Dragón, también!"
+
+msgid "I'm Deus the Dragon Master and I'll help you on your way to becoming a powerful Dragon Master too!"
+msgstr "¡Soy Deus, el Maestro del Dragón y te ayudaré en tu camino para convertirte en un poderoso Maestro del Dragón, también!"
+
+msgid "How to Build"
+msgstr "Cómo construir"
+
+msgid "Let me show you how to build things. Click "Build""
+msgstr "Déjame enseñarte cómo construir cosas. Haz clic en "Construir""
+
+msgid "Let me show you how to build things. Click on "Build""
+msgstr "Déjame enseñarte cómo construir cosas. Haz clic en "Construir""
+
+msgid "Build a Habitat"
+msgstr "Construye un Hábitat"
+
+msgid "Now click the Terra Habitat"
+msgstr "Ahora haz clic en el Hábitat Tierra"
+
+msgid "Now click on the Terra Habitat"
+msgstr "Ahora haz clic en el Hábitat Tierra"
+
+msgid "And place it on a free spot"
+msgstr "Y colócalo donde haya sitio"
+
+msgid "Wait a few seconds for the Habitat to finish"
+msgstr "Espera unos segundos a que el Hábitat termine"
+
+msgid "Get a Dragon"
+msgstr "Obtén un Dragón"
+
+msgid "Now let's create your first dragon!\nClick Hatchery."
+msgstr "¡Ahora vamos a crear tu primer Dragón! Haz clic en la Torre Nidal"
+
+msgid "Now let's create your first Dragon! Click Hatchery"
+msgstr "¡Ahora vamos a crear tu primer Dragón! Haz clic en la Torre Nidal"
+
+msgid "Now let's create your first Dragon! Click on "Hatchery""
+msgstr "¡Ahora vamos a crear tu primer Dragón! Haz clic en la Torre Nidal"
+
+msgid "Choose an egg"
+msgstr "Elige un huevo"
+
+msgid "Choose an egg to place into your Hatchery"
+msgstr "Elige un Huevo para ponerlo en tu Torre Nidal"
+
+msgid "Choose an egg to place in your Hatchery"
+msgstr "Elige un Huevo para ponerlo en tu Torre Nidal"
+
+msgid "Get an Terra Dragon"
+msgstr "Obtén un Dragón Tierra"
+
+msgid "Click on the Terra Dragon"
+msgstr "Obtén un Dragón Tierra"
+
+msgid "Click the Terra Dragon"
+msgstr "Haz clic en el Dragón Tierra"
+
+msgid "Hatch the Egg"
+msgstr "Eclosiona el huevo"
+
+msgid "Now the Terra Dragon Egg is in the Hatchery. Click on the Hatchery to see the Dragon Egg."
+msgstr "Ahora el Huevo de Dragón Tierra esta en la Torre Nidal. Haz click en la Torre Nidal para ver el Huevo de Dragón."
+
+msgid "Now the Terra Dragon Egg is in the Hatchery. Click the Hatchery to see the Dragon Egg."
+msgstr "Ahora el Huevo de Dragón Tierra esta en la Torre Nidal. Haz click en la Torre Nidal para ver el Huevo de Dragón."
+
+msgid "Speed hatching"
+msgstr "Acelerar eclosión"
+
+msgid "Click on the Egg to speed things up"
+msgstr "Haz clic en el Huevo para acelerar las cosas"
+
+msgid "Click the Egg to speed things up"
+msgstr "Haz clic en el Huevo para acelerar las cosas"
+
+msgid "Select the Egg"
+msgstr ""
+
+msgid "Click on the Egg"
+msgstr ""
+
+msgid "Click "Yes" to hatch the egg now"
+msgstr "Haz clic en "SÍ" para eclosionar el huevo ahora"
+
+msgid "Click 'Yes' to hatch the egg now"
+msgstr "Haz clic en "SÍ" para eclosionar el huevo ahora"
+
+msgid "Place your Dragon"
+msgstr "Coloca a tu Dragón"
+
+msgid "Click "Place" to put the Terra Dragon in a Habitat"
+msgstr "Haz clic en "Colocar" para poner el Dragón Tierra en un Hábitat"
+
+msgid "Click 'Place' to put the Terra Dragon into a Habitat"
+msgstr "Haz clic en "Colocar" para poner el Dragón Tierra en un Hábitat"
+
+msgid "ASSIGN HABITAT "
+msgstr "ASIGNAR HÁBITAT"
+
+msgid "Click on the appropiate Habitat to place the dragon."
+msgstr "Haz click en el hábitat apropiado para colocar el dragón."
+
+msgid "Click on the appropiate habitat to place the dragon."
+msgstr "Haz click en el hábitat apropiado para colocar el dragón."
+
+msgid "Select a Dragon"
+msgstr "Elige a un Dragón"
+
+msgid "Click on the Habitat to select it and see what's inside"
+msgstr "Ahora haz clic en el Hábitat para seleccioanrlo y ver qué hay dentro"
+
+msgid "Feed a Dragon"
+msgstr "Alimentar a un Dragón"
+
+msgid "Choose the dragon to feed it"
+msgstr "Elige el dragón para alimentarle"
+
+msgid "Click the "Feed" button to make your dragon grow to level 4"
+msgstr "Haz clic en el botón "Alimentar" para que tu dragón crezca hasta el nivel 4"
+
+msgid "Click the 'Feed' button to make your dragon grow until level 4"
+msgstr "Haz clic en el botón "Alimentar" para que tu dragón crezca hasta el nivel 4"
+
+msgid "Close the dragon information screen"
+msgstr "Cierra la pantalla de información del dragón"
+
+msgid "Your dragon grew, It's stronger now! Click the "Close" button to continue learning the game!"
+msgstr "Tu dragón ha crecido, ¡ahora es mas fuerte! ¡Haz clic en el botón "Cerrar" para continuar aprendiendo a jugar!"
+
+msgid "Your dragon grew, it's stronger now! Click the 'Close' button to continue learning the game!"
+msgstr "Tu dragón ha crecido, ¡ahora es mas fuerte! ¡Haz clic en el botón "Cerrar" para continuar aprendiendo a jugar!"
+
+msgid "Build a Farm"
+msgstr "Construye una Granja"
+
+msgid "Great! Dragons have a big appetite so build a Farm to feed them"
+msgstr "¡Bien! Los dragones tienen un gran apetito así que construye una Granja para alimentarles"
+
+msgid "Select the Farm"
+msgstr "Elige la Granja"
+
+msgid "Place the Farm on a free spot"
+msgstr "Coloca la Granja donde haya un espacio libre"
+
+msgid "Grow Food"
+msgstr "Cultivar Comida"
+
+msgid "To grow food, select plants by clicking on the Farm"
+msgstr "Para cultivar comida, selecciona plantas haciendo clic en la Granja"
+
+msgid "To grow food, select plants by clicking the Farm"
+msgstr "Para cultivar comida, selecciona plantas haciendo clic en la Granja"
+
+msgid "Then click the "Grow Food" button"
+msgstr "Haz clic en el botón "Cultivar Comida""
+
+msgid "Then click the 'Grow Food' button"
+msgstr "Haz clic en el botón "Cultivar Comida""
+
+msgid "Select "Dragon Bell" to get it growing"
+msgstr "Selecciona "Campanilla de Dragón para cultivarla""
+
+msgid "Select 'Dragon Bell' to get it growing"
+msgstr "Selecciona "Campanilla de Dragón para cultivarla""
+
+msgid "Wait a few seconds for the Dragon Bells to finish growing"
+msgstr "Espera unos segundos a que acaben de crecer las Campanas de Dragón"
+
+msgid "Harvest Food"
+msgstr "Cultivar Comida"
+
+msgid "Now collect the food by clicking on the Farm"
+msgstr "Y ahora recoge la comida haciendo clic en la Granja"
+
+msgid "And now collect the food by clicking the Farm"
+msgstr "Y ahora recoge la comida haciendo clic en la Granja"
+
+msgid "Well Done!"
+msgstr "¡Bien hecho!"
+
+msgid "Congrats! Now just keep hatching more exotic Dragons and growing more food to make them grow. Good luck!"
+msgstr "¡Felicidades! ahora continúa criando a más Dragones exóticos y cultiva comida para hacerlos crecer. ¡Buena suerte!"
+
+msgid "Congrats! Now just keep hatching more exotic Dragons and growing food to make them grow. Good luck!"
+msgstr "¡Felicidades! ahora continúa criando a más Dragones exóticos y cultiva comida para hacerlos crecer. ¡Buena suerte!"
+
+msgid "Remember to complete goals to get Rewards!"
+msgstr "¡Recuerda completar objetivos para obtener Recompensas!"
+
+msgid "Your first goal"
+msgstr ""
+
+msgid "Click the "GO" button to start the first goal!"
+msgstr ""
+
+msgid "No space to upgrade\nMove the building"
+msgstr ""
+
+msgid "You need to be level #0# to upgrade this building."
+msgstr ""
+
+msgid "Constructing.."
+msgstr ""
+
+msgid "No more assists available! \n Come back tomorrow!"
+msgstr ""
+
+msgid "Wait till the habitat is built to put dragons inside"
+msgstr ""
+
+msgid "This habitat is not ready to host dragons yet. Open it first."
+msgstr ""
+
+msgid "No room in this kindergarten"
+msgstr ""
+
+msgid "Kindergarten only accepts baby dragons of level 1"
+msgstr ""
+
+msgid "Can't go back to the dragonarium now"
+msgstr ""
+
+msgid "No room in this habitat"
+msgstr ""
+
+msgid "Not the correct habitat. Build a correct element habitat if you don't have it already!"
+msgstr ""
+
+msgid "FOR SALE"
+msgstr "EN VENTA"
+
+msgid "Click to buy"
+msgstr "Haz clic para comprar"
+
+msgid "This piece of land is not currently available, try again later!"
+msgstr ""
+
+msgid "Can't own air!"
+msgstr ""
+
+msgid "Already yours"
+msgstr ""
+
+msgid "Reserved tile"
+msgstr ""
+
+msgid "Not adjacent tile"
+msgstr ""
+
+msgid "Can't embark there"
+msgstr ""
+
+msgid "Constructing"
+msgstr ""
+
+msgid "The Hatchery is full! Hatch the current eggs first."
+msgstr ""
+
+msgid "NOT ASSIGNED"
+msgstr ""
+
+msgid "Your #0# dragon couldn't be returned to its habitat, you'll find your dragon in your storage!"
+msgstr ""
+
+msgid "BRONZE"
+msgstr "BRONCE"
+
+msgid "SILVER"
+msgstr "PLATA"
+
+msgid "GOLD"
+msgstr "ORO"
+
+msgid "BONUS!"
+msgstr ""
+
+msgid "#0#% OFF!"
+msgstr ""
+
+msgid "EXTRA FOOD x#0#"
+msgstr ""
+
+msgid "EXTRA GOLD x#0#"
+msgstr ""
+
+msgid "FREE"
+msgstr ""
+
+msgid "You don't have enough Gems, Would you like to get some more?"
+msgstr ""
+
+msgid "Gems"
+msgstr "Gemas"
+
+msgid "Buy with mobile"
+msgstr ""
+
+msgid "Food"
+msgstr "Comida"
+
+msgid "Platinum"
+msgstr "Platino"
+
+msgid "Gold"
+msgstr "Oro"
+
+msgid "Redeem card"
+msgstr ""
+
+msgid "Candies"
+msgstr ""
+
+msgid "Starter Pack"
+msgstr ""
+
+msgid "You don't have any dragons"
+msgstr ""
+
+msgid "#0# is already selected for breeding."
+msgstr ""
+
+msgid "#0# is too young to breed. Dragons can breed from lvl #1#."
+msgstr ""
+
+msgid "#0# is currently busy."
+msgstr ""
+
+msgid "#0# is currently injured and needs to be healed first."
+msgstr ""
+
+msgid "Level #0#"
+msgstr "Nivel #0#"
+
+msgid "#0# is currently busy!"
+msgstr ""
+
+msgid "#0# has been injured and needs to be healed before doing anything!"
+msgstr ""
+
+msgid "Dragon Black Market"
+msgstr "Mercado Negro del Dragón"
+
+msgid "Event time remaining:"
+msgstr "Tiempo Restante Evento:"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "A new batch of Dragon Eggs just arrived to my market. Interested? Start choosing lists and opening boxes to find eggs.\n\nThis week I have these very rare dragons on my lists:"
+msgstr "Una nueva hornada de Huevo de Dragón acaba de llegar a mi mercado. ¿Te interesa? Empieza a elegir listas y abre cajas para encontrar huevos.\n\n¡Esta semana tengo algo muy raro en una de mis listas: #0#!"
+
+msgid "A new batch of Dragon Eggs just arrived to my market. Interested? Start choosing lists and opening boxes to find eggs.\n\nThis week I've got a special #0# on one of my lists!"
+msgstr "Una nueva hornada de Huevo de Dragón acaba de llegar a mi mercado. ¿Te interesa? Empieza a elegir listas y abre cajas para encontrar huevos.\n\n¡Esta semana tengo algo especial en una de mis listas: #0#!"
+
+msgid "Witch’s Dragon Deals"
+msgstr "Tratos de la Bruja"
+
+msgid "Change list: #0#"
+msgstr "Cambiar lista: #0#"
+
+msgid "Open box: #0#"
+msgstr "Abrir caja: #0#"
+
+msgid "Mystery"
+msgstr "Misterio"
+
+msgid "You will lose the current dragon when you try again for another deal!"
+msgstr "¡Sí lo intentas de nuevo perderás el dragón actual!"
+
+msgid "CLICK HERE!"
+msgstr "¡HAZ CLICK AQUI!"
+
+msgid "IMPORTANT!"
+msgstr "¡IMPORTANTE!"
+
+msgid "If you want to stop playing and keep this dragon, click here!"
+msgstr "Sí quieres parar de jugar y quedarte este dragón, ¡haz clic aquí!"
+
+msgid "Change the list to get another set of Dragon boxes"
+msgstr "Cambia la lista para conseguir otro grupo de caja de dragones"
+
+msgid "If you like this list, click here to open a box to get one of the dragons!"
+msgstr "Sí te gusta esta lista, ¡Haz clic aquí para abrir una caja y conseguir uno de los dragones!"
+
+msgid "SELECT A BOX!"
+msgstr "¡ELEGIR UNA CAJA!"
+
+msgid "OPEN"
+msgstr "ABRIR"
+
+msgid "Please wait"
+msgstr "Por favor, espera"
+
+msgid "YOU FOUND:"
+msgstr "HAZ ENCONTRADO:"
+
+msgid "Click on "Claim" if you want to keep this dragon. Click on "New box" if you want to pursue another dragon!"
+msgstr "¡Haz clic en "Reclamar" si quieres quedarte este dragón y en "Nueva caja" si quieres buscar otro!"
+
+msgid "Click "Claim" if you want to keep this dragon. Click "New box" if you want to pursue another dragon!"
+msgstr "¡Haz clic en "Reclamar" si quieres quedarte este dragón y en "Nueva caja" si quieres buscar otro!"
+
+msgid "New box: #0#"
+msgstr "Nueva caja: #0#"
+
+msgid "Claim"
+msgstr "Reclamar"
+
+msgid "Tries left: #0#"
+msgstr "INTENTOS RESTANTES: #0#"
+
+msgid "No dragons yet!"
+msgstr "¡Aún no hay dragones!"
+
+msgid "Use gems to get another list RIGHT NOW\n to get the rare and unique dragon prizes!"
+msgstr "¡Utiliza tus gemas para girar la ruleta AHORA MISMO\ny obtén premios de dragones únicos y poco comunes!"
+
+msgid "Hurry Up"
+msgstr ""
+
+msgid "for: #0#"
+msgstr "por: #0#"
+
+msgid "Opening box..."
+msgstr "Abriendo caja..."
+
+msgid "Claiming prize..."
+msgstr "Cargando premio..."
+
+msgid "Congratulations on your #0#, you can find it in your storage!\n\nKeep playing to get the other special dragons!"
+msgstr "Felicidades por tu nuevo #0#, ¡lo puedes encontrar en el almacén!\n\n¡Continúa jugando para conseguir otros dragones especiales!"
+
+msgid "Congratulations on your #0#, you can find it in your storage!\n\nKeep playing to get the unique, limited time #1#!"
+msgstr "Felicidades por tu nuevo #0#, ¡lo puedes encontrar en el almacén!\n\n¡Continúa jugando para conseguir #1# únicos!"
+
+msgid "Summoning next list..."
+msgstr "Pidiendo nueva lista..."
+
+msgid "SPEED UP"
+msgstr "ACELERAR POR"
+
+msgid "for: "
+msgstr "por: "
+
+msgid "ADD STEP"
+msgstr ""
+
+msgid "FINISH NOW"
+msgstr ""
+
+msgid "TO UPGRADE"
+msgstr ""
+
+msgid "REBUILD"
+msgstr ""
+
+msgid "Your Sanctuary reached max level, more upgrades will be added soon."
+msgstr ""
+
+msgid "You must finish the breeding before upgrade"
+msgstr ""
+
+msgid "Breeding will finish in #0#, do you want to finish it now for #1# gem?"
+msgstr "La cría terminará en #0#, ¿quieres terminarla ahora por #1# gemas?"
+
+msgid "Breeding will finish in #0#, do you want to finish it now for #1# gems?"
+msgstr ""
+
+msgid "This dragon is too young. It must be at least level #0#.\nGrow food in farms and feed to dragon to level it up!"
+msgstr ""
+
+msgid "Dragons with this element combination cannot breed"
+msgstr ""
+
+msgid "START BREEDING"
+msgstr "¡INICIAR CRUCE!"
+
+msgid "NORMAL"
+msgstr ""
+
+msgid "BREEDING #0#"
+msgstr ""
+
+msgid "This is the place where you can breed the rarest Dragons!\nUpgrade the Breeding Sanctuary to unlock the dragons at each level.\nUse the new filtering system to select the type of dragons you want."
+msgstr ""
+
+msgid "Dragons unlocked at breeding Sanctuary level "
+msgstr ""
+
+msgid "SANCTUARY DRAGONS"
+msgstr ""
+
+msgid "Sanctuary lvl"
+msgstr ""
+
+msgid "More upgrades of the Sanctuary will be added soon."
+msgstr ""
+
+msgid "gold"
+msgstr ""
+
+msgid "food"
+msgstr ""
+
+msgid "gems"
+msgstr ""
+
+msgid "GET FREE FOOD"
+msgstr ""
+
+msgid "GET FREE GOLD"
+msgstr ""
+
+msgid "GET FREE GEMS"
+msgstr ""
+
+msgid "Invite friends and get #0# gems from each of them that start playing Dragon City!"
+msgstr ""
+
+msgid "You can receive free #0# from your friends!"
+msgstr ""
+
+msgid "ASK FRIENDS"
+msgstr ""
+
+msgid "SEND FREE GIFTS"
+msgstr ""
+
+msgid "Help your teammates by sending them some free gifts!"
+msgstr ""
+
+msgid "SELECT GIFTS"
+msgstr ""
+
+msgid "SEND"
+msgstr ""
+
+msgid "cash"
+msgstr ""
+
+msgid "YOU GOT IT!"
+msgstr ""
+
+msgid "Awesome! You did a good job collecting items and you unlocked the #0# and the #1#! You can find them in your storage.!"
+msgstr ""
+
+msgid "Awesome! You did a good job collecting items and you unlocked the #0#! You can find it in your storage.!"
+msgstr ""
+
+msgid "Ok"
+msgstr ""
+
+msgid "SELECT YOUR DRAGONS"
+msgstr "ELIGE A TUS DRAGONES"
+
+msgid "SELECT A DRAGON FROM THE LIST BELOW"
+msgstr "ELIGE A UN DRAGÓN DE LOS DE LA LISTA DE ABAJO"
+
+msgid "DRAGON #0#"
+msgstr ""
+
+msgid "unselected"
+msgstr ""
+
+msgid "BREEDING"
+msgstr "APAREAR"
+
+msgid "BOOST #0#"
+msgstr "CRISTAL"
+
+msgid "NORMAL\nBREEDING"
+msgstr "APAREAMIENTO\nNORMAL"
+
+msgid "START\nBREEDING"
+msgstr ""
+
+msgid "Choose the Breeding Boost to increase your probabilities\nto get Rare, Legendary and Pure dragons!"
+msgstr ""
+
+msgid "What would you like to do with your new #0#?"
+msgstr "¿Qué te gustaría hacer con tu nuevo #0#?"
+
+msgid "SELL"
+msgstr "VENDER"
+
+msgid "PLACE"
+msgstr "COLOCAR"
+
+msgid "You don't have any habitats for #0# dragons. Build one to place this dragon"
+msgstr ""
+
+msgid " or "
+msgstr ""
+
+msgid "You don't have any habitats for #0# dragons. Reach level #1# to unlock the appropiate habitat!"
+msgstr ""
+
+msgid "Finish the habitat for #0# dragons that is in construction, first."
+msgstr ""
+
+msgid "Your habitats for #0# dragons are all full. Build another one or empty an existing one first."
+msgstr ""
+
+msgid "Are you sure you want to sell #0# for #1# gold? You won't be able to recover this dragon later."
+msgstr ""
+
+msgid "Are you sure you want to sell #0# for #1# gold?"
+msgstr "¿Estas seguro de querer vender #0# por #1# de Oro?"
+
+msgid "Congrats master, you found all the hidden objects!"
+msgstr ""
+
+msgid "Great, you found them! Play again to win the unique dragon prizes"
+msgstr ""
+
+msgid "Sorry, you failed this time. Play again to win the unique dragon prizes"
+msgstr ""
+
+msgid "Results"
+msgstr "Resultados"
+
+msgid "Finish"
+msgstr "Terminar"
+
+msgid "Wait"
+msgstr ""
+
+msgid "Try again now #0#"
+msgstr ""
+
+msgid "You won the #0#"
+msgstr "Has ganado el #0#"
+
+msgid "Congratulations, You won the #0#! \nNow you can enjoy your hard earned rest and come back in 12 hours."
+msgstr "¡Felicidades, has ganado #0#! \nAhora puedes disfrutar de un reposo merecido y volver en 12 horas."
+
+msgid "You lost the #0#"
+msgstr ""
+
+msgid "Sorry, this time you lost. Grow higher level Dragons to get more powerful attacks and come back in 12 hours."
+msgstr ""
+
+msgid "You found #0#"
+msgstr ""
+
+msgid "Your dragon #0# advanced in rank!"
+msgstr ""
+
+msgid "Your dragons #1# and #0# advanced in rank!"
+msgstr ""
+
+msgid "Reward:"
+msgstr "Recompensa:"
+
+msgid "Share"
+msgstr "Compartir"
+
+msgid "Wait #0# before you can play your next tournament or speed up the timer with gems and combat again now!"
+msgstr ""
+
+msgid "Wait #0# before you can play your next tournament"
+msgstr "Debes esperar #0# hasta poder volver a jugar el próximo torneo"
+
+msgid "Hurry Up for:"
+msgstr ""
+
+msgid "Wait:"
+msgstr "Esperar:"
+
+msgid "Wait #0#"
+msgstr "Esperar #0#"
+
+msgid "REVENUES"
+msgstr "INGRESOS"
+
+msgid "HABITAT"
+msgstr ""
+
+msgid "RANK"
+msgstr "NIVEL"
+
+msgid "Your food"
+msgstr "Tu comida"
+
+msgid "FEED"
+msgstr "ALIMENTAR"
+
+msgid "MOVE"
+msgstr "MOVER"
+
+msgid "SHARE"
+msgstr "COMPARTIR"
+
+msgid "COMPARTOR"
+msgstr "COMPARTIR"
+
+msgid "This dragon needs #0# victory to reach the next rank.\nThis will make #1# more powerful when attacking!"
+msgstr "Este dragón necesita #0# victoria más para alcanzar el siguiente nivel.\n¡Esto hará a #1# mas poderoso al atacar!"
+
+msgid "This dragon needs #0# victories to reach the next rank.\nThis will make #1# more powerful when attacking!"
+msgstr "Este dragón necesita #0# victorias para alcanzar el siguiente nivel.\n¡Esto hará a #1# mas poderoso al atacar!"
+
+msgid "This dragon has reached the maximum rank, congratulations!"
+msgstr "Este dragón ha alcanzado el nivel maximo, ¡felicidades!"
+
+msgid "You can't change the dragon's name in full-screen!"
+msgstr ""
+
+msgid "Maximum level! You can continue leveling up by getting a 'Temple' from the shop."
+msgstr ""
+
+msgid "LEVEL #0#"
+msgstr "NIVEL #0#"
+
+msgid "#0#/MIN"
+msgstr ""
+
+msgid "Dragons must be at least lvl #0# to be eligible for fighting"
+msgstr ""
+
+msgid "Okay"
+msgstr "OK"
+
+msgid "SELECT DRAGONS"
+msgstr "ELEGIR A DRAGONES"
+
+msgid "You need to have at least one dragon in your team, although its wiser to bring as many as you can!"
+msgstr ""
+
+msgid "SLOT EMPTY"
+msgstr "ESPACIO VACÍO"
+
+msgid "You won! Nice!"
+msgstr ""
+
+msgid "You lost! Keep trying harder!"
+msgstr ""
+
+msgid "Dragon Training Center"
+msgstr "Centro de Entrenamiento de Dragones"
+
+msgid "Currently Training:"
+msgstr "Entrenamiento actual:"
+
+msgid "An attack is currently in training."
+msgstr ""
+
+msgid "Choose a new attack for this dragon:"
+msgstr "Elige un nuevo ataque para este dragón:"
+
+msgid "Now choose the current attack you want to replace:"
+msgstr "Ahora elige el ataque actual que quieres reemplazar:"
+
+msgid "HURRY UP"
+msgstr ""
+
+msgid "START"
+msgstr "Acelerar"
+
+msgid "for #0#"
+msgstr "por #0#"
+
+msgid "FINISH TRAINING"
+msgstr ""
+
+msgid "Time remaining: #0#"
+msgstr "Tiempo restante: #0#"
+
+msgid "You're currently training this attack"
+msgstr ""
+
+msgid "You can only train one attack at a time"
+msgstr ""
+
+msgid "The dragon already has this attack."
+msgstr ""
+
+msgid "Changing #0# to #1# gives:"
+msgstr "Cambiar #0# por #1# y obtendras:"
+
+msgid "#0#% Damage"
+msgstr "#0#% de daño"
+
+msgid "Lvl #0# #1#"
+msgstr "Nivel #0# #1#"
+
+msgid "INFO"
+msgstr "INFO"
+
+msgid "Your dragon is growing!\nShare the good news with your friends!"
+msgstr ""
+
+msgid "You don't have enough food, want to buy some more?"
+msgstr ""
+
+msgid "DEFY"
+msgstr ""
+
+msgid "ENTER!"
+msgstr ""
+
+msgid "You are about to enter a combat! \nGood luck!"
+msgstr ""
+
+msgid "Congratulations!\n#0# has finished training a new attack!"
+msgstr ""
+
+msgid "INVITE FRIENDS"
+msgstr "INVITAR A AMIGOS"
+
+msgid "Invite new friends to play with you!"
+msgstr ""
+
+msgid "INVITE NEW FRIENDS"
+msgstr ""
+
+msgid "GET SOCIAL DRAGONS"
+msgstr ""
+
+msgid "HIRE FRIENDS!"
+msgstr "¡RECLUTAR A AMIGOS!"
+
+msgid "HIRE"
+msgstr "CONTRATAR"
+
+msgid "All your friends have been requested, wait a little before sending more requests."
+msgstr ""
+
+msgid "You lost..."
+msgstr ""
+
+msgid "Sorry, this time you lost. Grow higher level Dragons to get more powerful attacks and come back in #0# hours."
+msgstr ""
+
+msgid "Dragon released"
+msgstr ""
+
+msgid "YEY! You released #0# from evil spell! Find the egg in your storage!"
+msgstr ""
+
+msgid "PRIZE TIME!"
+msgstr ""
+
+msgid "Amazing! You showed your dragon mastery and won a #0# prize! Find the egg in your storage!"
+msgstr ""
+
+msgid "Congratz! You are truly a favorite of lady luck and you just unlocked the #0# prize! You can find it in your storage."
+msgstr ""
+
+msgid "Congrats on your #0#! You can find it in your storage!"
+msgstr ""
+
+msgid "TOURNAMENT"
+msgstr "TORNEO"
+
+msgid "You are about to enter a tournament. Pick your team of Dragons and you can win generous rewards."
+msgstr "Estás a punto de entrar en un torneo. Elige a tus equipo de Dragones y podrás ganar abundantes recompensas."
+
+msgid "Enter"
+msgstr "Entrar"
+
+msgid "FREE TRY"
+msgstr "INTENTO GRATIS"
+
+msgid "CRAFT IT "
+msgstr "CREAR: "
+
+msgid "To Continue"
+msgstr ""
+
+msgid "You are missing some resources:"
+msgstr ""
+
+msgid "Missing PLATINUM"
+msgstr ""
+
+msgid "Do you want more?"
+msgstr ""
+
+msgid "SHOP"
+msgstr "TIENDA"
+
+msgid "Missing GEMS"
+msgstr ""
+
+msgid "Missing CRYSTALS"
+msgstr ""
+
+msgid "GO CRAFTING"
+msgstr ""
+
+msgid "BACK"
+msgstr "ATRAS"
+
+msgid "This dragon is not able to breed"
+msgstr ""
+
+msgid "This dragon is too young to breed. Evolve it to level 2 first!"
+msgstr ""
+
+msgid "EVOLVE"
+msgstr "EVOLUCIONAR"
+
+msgid "Evolve"
+msgstr "EVOLUCIONAR"
+
+msgid "LEVEL"
+msgstr "NIVEL"
+
+msgid "Remaining Time:"
+msgstr "Tiempo restante:"
+
+msgid "None of your dragons have this element"
+msgstr ""
+
+msgid "Upgrade"
+msgstr "Mejorar"
+
+msgid "Crystals:"
+msgstr "Cristales:"
+
+msgid "Crystals Required"
+msgstr "Cristales necesarios"
+
+msgid "Max. Purity:"
+msgstr "Pureza máx:"
+
+msgid "Capacity:"
+msgstr ""
+
+msgid "Dragons:"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "Information"
+msgstr "Información"
+
+msgid "CONGRATULATIONS!"
+msgstr ""
+
+msgid "You have obtained"
+msgstr ""
+
+msgid "Would you like to share this with everyone?"
+msgstr ""
+
+msgid "SHARE IT"
+msgstr ""
+
+msgid "Rebuild the evolution building"
+msgstr ""
+
+msgid "GO MINING!"
+msgstr "¡IR A LA MINA!"
+
+msgid "EVOLUTION BUILDING"
+msgstr "SANTUARIO DE EVOLUCIÓN"
+
+msgid "CRAFTING BUILDING"
+msgstr "TALLER"
+
+msgid "BREEDING DOME"
+msgstr "CRUCE ANCESTRAL"
+
+msgid "You need to rebuild your Evolution Building first!"
+msgstr ""
+
+msgid "Rate:"
+msgstr "Puntuar:"
+
+msgid "hour"
+msgstr "hora"
+
+msgid "Upgrade "
+msgstr "Mejorar "
+
+msgid "Upgrading"
+msgstr "Mejorando"
+
+msgid "Amount crystals:"
+msgstr "Núm. Cristales:"
+
+msgid "Crystals Purity:"
+msgstr "Pureza de los cristales:"
+
+msgid "Platinum Capacity:"
+msgstr "Capacidad del platino:"
+
+msgid "Dragons Capacity:"
+msgstr "Capacidad de los dragones:"
+
+msgid "Already Summoning"
+msgstr ""
+
+msgid "You are summoning "
+msgstr ""
+
+msgid " at the Summoning Wall. Wait for Summoning to end or Speed Up to start new summoning"
+msgstr ""
+
+msgid "SHOW"
+msgstr ""
+
+msgid "SUMMON"
+msgstr "INVOCAR"
+
+msgid "More dragons coming soon!"
+msgstr ""
+
+msgid "Remaining Time"
+msgstr ""
+
+msgid "GET CRYSTALS FROM THE MINES"
+msgstr "OBTÉN CRISTALES DE LAS MINAS"
+
+msgid "SUMMON THE ANCIENT DRAGONS"
+msgstr "INVOCA A LOS DRAGONES ANCESTRALES"
+
+msgid "DRAGONS PRODUCE PLATINUM"
+msgstr "LOS DRAGONES PRODUCEN PLATINO"
+
+msgid "REBUILD THE MINES"
+msgstr "RECONSTRUYE LAS MINAS"
+
+msgid "CRAFT REFINED CRYSTALS"
+msgstr "CREA CRISTALES PULIDOS"
+
+msgid "USE YOUR REFINED CRYSTALS"
+msgstr "USA TUS CRISTALES PULIDOS"
+
+msgid "ANCIENT DRAGONS CAN BREED!"
+msgstr "¡LOS DRAGONES ANCESTRALES SE PUEDEN REPRODUCIR!"
+
+msgid "Collect crystals from the mines when they're ready"
+msgstr "Recauda cristales de las minas cuando estén listos."
+
+msgid "Use the crystals you've collected to summon the Ancient Dragons at the Summoning Building"
+msgstr "Usa los cristales que has recaudado para invocar a los dragones ancestrales en el Muro de Invocación"
+
+msgid "You'll need the platinum to restore buildings, upgrade habitats and improve the performance of your mines"
+msgstr "Usa el platino para recuperar los edificios en ruinas, sube de nivel los hábitats y mejora el rendimiento de tus minas.¡Mejora tu isla ancestral!"
+
+msgid "Rebuild and upgrade the mines to be able to get more types of crystals"
+msgstr "Reconstruye y mejora las minas para poder obtener más tipos de cristales."
+
+msgid "You can use your raw crystals to craft refined ones at the Crafting Building"
+msgstr "Puedes usar tus cristales sin pulir para crear cristales pulidos en el Taller."
+
+msgid "Refined crystals allow the Ancient Dragons to evolve at the Evolution Building. They'll produce more platinum!"
+msgstr "Los cristales pulidos permiten que los dragones ancestrales evolucionen en el Santuario de evolución.¡Producirán más platino!"
+
+msgid "Send eggs through the portal and discover the new amazing elements on Dragon City!!"
+msgstr "¡Envía huevos a través del portal y descubre nuevos elementos increibles en Dragon City!"
+
+msgid "PLAYING"
+msgstr ""
+
+msgid "WIN!"
+msgstr ""
+
+msgid "PRESS"
+msgstr ""
+
+msgid "UP"
+msgstr ""
+
+msgid "DOWN"
+msgstr ""
+
+msgid ""USE THE UP/DOWN ARROW KEYS OF YOUR KEYBOARD TO DODGE THE OBSTACLES AND REACH THE FINISH LINE TO BE ABDUCTED!""
+msgstr ""
+
+msgid "PLAY"
+msgstr ""
+
+msgid "YOU WIN!"
+msgstr ""
+
+msgid "ABDUCTION COMPLETED!"
+msgstr ""
+
+msgid "YOU LOSE!"
+msgstr ""
+
+msgid "ABDUCTION FAILED"
+msgstr ""
+
+msgid "PLAY NEXT #0#"
+msgstr ""
+
+msgid "TRY AGAIN #0#"
+msgstr ""
+
+msgid "WAIT"
+msgstr ""
+
+msgid "FINISH"
+msgstr ""
+
+msgid "ARCHAEOLOGIST BRUSH"
+msgstr ""
+
+msgid "AMBER WITH INSECT"
+msgstr ""
+
+msgid "TRILOBITE"
+msgstr ""
+
+msgid "PICK"
+msgstr ""
+
+msgid "FINDING ITEMS"
+msgstr ""
+
+msgid "Collect these items!"
+msgstr ""
+
+msgid "FIGHT MAP"
+msgstr ""
+
+msgid "Defeat a dragon on each step of the map. Face the #0# at the end of the road. Beat him and he'll be yours!"
+msgstr ""
+
+msgid "#0#"
+msgstr ""
+
+msgid "Beat me if you can!"
+msgstr ""
+
+msgid "FIGHT!"
+msgstr "¡El combate ha empezado!"
+
+msgid "CHOOSE THE DRAGON FOR THIS FIGHT"
+msgstr ""
+
+msgid "You must pick one dragon for the fight"
+msgstr ""
+
+msgid "Please wait until command finished."
+msgstr ""
+
+msgid "Command Finished"
+msgstr ""
+
+msgid "Small Mystery Egg"
+msgstr ""
+
+msgid "Medium Mystery Egg"
+msgstr ""
+
+msgid "Large Mystery Egg"
+msgstr ""
+
+msgid "Super Mystery Egg"
+msgstr ""
+
+msgid "DAILY BONUS"
+msgstr "BONUS DIARIO"
+
+msgid "TRY AGAIN"
+msgstr "INTÉNTALO DE NUEVO"
+
+msgid "Not enough gems! Do you want to buy more?"
+msgstr ""
+
+msgid "Are you sure you want to store this building? The workers will leave and you'll have to hire them again later!"
+msgstr ""
+
+msgid "You have #0# empty slot.\nClick to fill"
+msgstr ""
+
+msgid "You have #0# empty slots.\nClick to fill"
+msgstr ""
+
+msgid "Neighbors"
+msgstr ""
+
+msgid "Houses and resources"
+msgstr ""
+
+msgid "Defenses"
+msgstr ""
+
+msgid "Army"
+msgstr ""
+
+msgid "Gifts and Storage"
+msgstr ""
+
+msgid "Wonders"
+msgstr ""
+
+msgid "Trophies"
+msgstr ""
+
+msgid "Coming Soon"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Sound Effects"
+msgstr ""
+
+msgid "Take Photos: Coming soon ..."
+msgstr ""
+
+msgid "Toggle Fullscreen"
+msgstr ""
+
+msgid "Toggle Quality"
+msgstr ""
+
+msgid "Come back faster"
+msgstr ""
+
+msgid "Do you like the Game?"
+msgstr ""
+
+msgid "RETURN\nHOME"
+msgstr "VOLVER A\nCASA"
+
+msgid "OFF\nSALE"
+msgstr ""
+
+msgid "BONUS\nSALE"
+msgstr ""
+
+msgid "BUILD"
+msgstr "CONSTRUIR"
+
+msgid "ROTATE"
+msgstr "ROTAR"
+
+msgid "PUT IN STORE"
+msgstr "ALMACENAR"
+
+msgid "REMOVE"
+msgstr "VENDER"
+
+msgid "MULTI TOOL"
+msgstr "MULTIHERRAMIENTA"
+
+msgid "DRAGON\nBOOK"
+msgstr ""
+
+msgid "COMBAT\nWORLD"
+msgstr ""
+
+msgid "STORAGE"
+msgstr "ALMACEN"
+
+msgid "You need to reach level #0# to enter The Book of Dragons!"
+msgstr ""
+
+msgid "Play Monster Legends on your mobile!"
+msgstr ""
+
+msgid "Play Dragon City in your Android device!"
+msgstr ""
+
+msgid "Play Dragon City in your iPhone!"
+msgstr ""
+
+msgid "Play Monster Legends in your Android"
+msgstr ""
+
+msgid "Play Monster Legends in your iPhone"
+msgstr ""
+
+msgid "Play #0#!"
+msgstr ""
+
+msgid "ADD GEMS"
+msgstr "AÑADIR GEMAS"
+
+msgid "You have #0# of gold"
+msgstr "Tienes #0# de oro"
+
+msgid "You have #0# of food"
+msgstr "Tienes #0# de comida"
+
+msgid "You have #0# of gems"
+msgstr "Tienes #0# de gemas"
+
+msgid "You have no dragons"
+msgstr ""
+
+msgid "You have #0# dragon"
+msgstr "Tienes #0# dragon"
+
+msgid "You have #0# dragons"
+msgstr "Tienes #0# dragones"
+
+msgid "Add gems to your account!"
+msgstr ""
+
+msgid "You need #0# XP to reach level #1#"
+msgstr "Necesitas #0# de XP para alcanzar el nivel #1#"
+
+msgid "You have reached the max level"
+msgstr ""
+
+msgid "Multi Tool"
+msgstr "Multi-Herramienta"
+
+msgid "Storage, news and much more"
+msgstr "Almacén, novedades y mucho más"
+
+msgid "Discover the world and attack other players"
+msgstr ""
+
+msgid "Set fast recolect mode"
+msgstr ""
+
+msgid "Set Bulldozer Mode"
+msgstr ""
+
+msgid "Build and expand your Island"
+msgstr "Construye y expande tu isla"
+
+msgid "Travel to other islands"
+msgstr ""
+
+msgid "MAX LEVEL!"
+msgstr ""
+
+msgid "START!"
+msgstr ""
+
+msgid "GOALS"
+msgstr "OBJETIVOS"
+
+msgid "Goals"
+msgstr "Objetivos"
+
+msgid "Goals:"
+msgstr "Objetivos:"
+
+msgid "Goal:"
+msgstr "Objetivo:"
+
+msgid "Progress #0#/#1#"
+msgstr "Progreso #0#/#1#"
+
+msgid "NEW GOALS!"
+msgstr ""
+
+msgid "ANCIENT WORLD"
+msgstr ""
+
+msgid "ASSIST!"
+msgstr "¡AYUDAR!"
+
+msgid "points"
+msgstr ""
+
+msgid "XP: #0#"
+msgstr ""
+
+msgid "INVITE"
+msgstr "INVITAR"
+
+msgid "ADD A FRIEND\nAND GET #0# GEMS"
+msgstr "AÑADE A UN AMIGO\nY OBTEN #0# GEMAS"
+
+msgid "ADD FRIEND"
+msgstr ""
+
+msgid "REWARD"
+msgstr ""
+
+msgid "USE"
+msgstr "USAR"
+
+msgid "Requires Level #0#"
+msgstr "Se necesita: Nivel #0#"
+
+msgid "Requires: Level #0#"
+msgstr "Se necesita: Nivel #0#"
+
+msgid "You have reached the limit of buildings of this kind."
+msgstr ""
+
+msgid "Before using this habitat you need the #0#."
+msgstr ""
+
+msgid "Are you sure you want to sell this #0# for #1# gold? You won't be able to recover this dragon later."
+msgstr ""
+
+msgid "Are you sure you want to sell this #0# for #1# gold?"
+msgstr "¿Estás seguro de que lo quieres vender por #1# de oro?"
+
+msgid "LIMITED TIME OFFER!"
+msgstr ""
+
+msgid "#0# "
+msgstr ""
+
+msgid "#0# day left"
+msgstr ""
+
+msgid "#0# days left"
+msgstr ""
+
+msgid "You can't buy new islands before you complete the ones you have"
+msgstr ""
+
+msgid "DAILY HELP"
+msgstr ""
+
+msgid "Buy expansion with Gold"
+msgstr "Comprar expansión con oro"
+
+msgid "BUY EXPANSION WITH GOLD"
+msgstr "COMPRAR EXPANSIÓN CON ORO"
+
+msgid "Buy for"
+msgstr "Comprar por:"
+
+msgid "Requires: #0# neighbours\nYou have: #1# neighbours"
+msgstr "Se necesitan: #0# vecinos\nTienes: #1# vecinos"
+
+msgid "Buy expansion with Gems"
+msgstr "Comprar expansión con gemas"
+
+msgid "BUY EXPANSION WITH GEMS"
+msgstr "COMPRAR EXPANSIÓN CON GEMAS"
+
+msgid "Don't wait and buy an extra expansion right now!"
+msgstr "¡No esperes y compra una expansión extra ahora mismo!"
+
+msgid "Starter Island"
+msgstr ""
+
+msgid "Lush Island"
+msgstr ""
+
+msgid "Lava Island"
+msgstr ""
+
+msgid "Ivory Island"
+msgstr ""
+
+msgid "Desert Island"
+msgstr ""
+
+msgid "Creepy Island"
+msgstr ""
+
+msgid "Rainbow Island"
+msgstr ""
+
+msgid "Ice Island"
+msgstr ""
+
+msgid "Gothic Island"
+msgstr ""
+
+msgid "Unlock #0#"
+msgstr ""
+
+msgid "Unlock for"
+msgstr "Desbloquear por"
+
+msgid "Unlock your next island and fill it with dragons!"
+msgstr "¡Desbloquea tu siguiente isla y llénala de dragones!"
+
+msgid "You have already bought all the expansions you could, if you need more space try to reorganize your buildings!"
+msgstr ""
+
+msgid "Can't keep expanding"
+msgstr ""
+
+msgid "You need more neighbours to expand your base.\nWanna get some more?\n Easy, invite your friends!"
+msgstr ""
+
+msgid "Not enough neighbours!"
+msgstr ""
+
+msgid "It's time to buy an Island!"
+msgstr ""
+
+msgid "Not enough Gems to expand"
+msgstr ""
+
+msgid "You have already bought all you could, if you need more space try to reorganize your buildings!"
+msgstr ""
+
+msgid "Choose an expansion slot"
+msgstr "Elige una ranura de expansión."
+
+msgid "MONDAY\nREWARD"
+msgstr ""
+
+msgid "Congratulations on your #0#, find it on the map!"
+msgstr ""
+
+msgid "Congratulations on your #0#, find it in your storage!\nYou have reached the limit of habitats, raise your level or remove one of your existing habitats to use your reward!"
+msgstr ""
+
+msgid "Congratulations on your #0#, find it in your storage!"
+msgstr ""
+
+msgid "LOADING..."
+msgstr "CONECTANDO..."
+
+msgid "Oh no! An error occurred! Press ok to refresh the page and keep playing!"
+msgstr ""
+
+msgid "Oh no! Things must no longer be in sync! Press ok to refresh the page and keep playing!"
+msgstr ""
+
+msgid "Oh no! The connection with the server was lost! Press ok to refresh the page and keep playing!"
+msgstr ""
+
+msgid "Oh no! Your session has expired! Press ok to refresh the page and keep playing!"
+msgstr ""
+
+msgid "We're experiencing problems with our servers, please check back later."
+msgstr ""
+
+msgid "Illegal operation detected. Game will reload. If the problem persists contact our support team."
+msgstr ""
+
+msgid "\nOutdated version of the game. Game will reload"
+msgstr ""
+
+msgid "#0# GOLD"
+msgstr ""
+
+msgid "#0# GEMS"
+msgstr ""
+
+msgid "#0# FOOD"
+msgstr ""
+
+msgid "No room for this dragon in the dragonarium. Want to buy an extra slot for #0#?"
+msgstr ""
+
+msgid "Congratulations for your new #0#. You can find it in your storage. Do you want to see it now?"
+msgstr ""
+
+msgid "#0# (#1#) has been removed from your PVP team. Remember to check it before going into battle"
+msgstr ""
+
+msgid "HAPPY HOUR"
+msgstr ""
+
+msgid "Invite friends to the game and get gems!"
+msgstr ""
+
+msgid "REWARDS EVERY DAY!"
+msgstr ""
+
+msgid "Oh no! You don't have enough resources!"
+msgstr ""
+
+msgid "BREED"
+msgstr "CRUZAR"
+
+msgid "SEND GIFTS"
+msgstr ""
+
+msgid "FIGHT"
+msgstr ""
+
+msgid "You need the breeding mountain to start breeding"
+msgstr ""
+
+msgid "Sorry, your breeding buildings are full!"
+msgstr ""
+
+msgid "You need at least 2 dragons to start breeding"
+msgstr ""
+
+msgid "You need to have at least one young dragon to fight!!"
+msgstr ""
+
+msgid "You need the stadium to start a tournament"
+msgstr ""
+
+msgid "Get NEW dragons"
+msgstr ""
+
+msgid "NEW RECRUITMENT TAVERN"
+msgstr ""
+
+msgid "YOUR GEMS WILL BE AVAILABLE IN THE NEXT SESSION!"
+msgstr ""
+
+msgid "CONTINUE"
+msgstr ""
+
+msgid "Get free gems!"
+msgstr ""
+
+msgid "Get your Monday Bonus!"
+msgstr ""
+
+msgid "Play the new Daily Bonus game and win every time!"
+msgstr ""
+
+msgid "Deus the Dragon Master"
+msgstr ""
+
+msgid "Parsival the Old Wise Dragon"
+msgstr ""
+
+msgid "Aurelia the Fairy Princess"
+msgstr ""
+
+msgid "Cortesia the Unicorn"
+msgstr ""
+
+msgid "Nefus the Friendly Elf"
+msgstr ""
+
+msgid "Like this game!"
+msgstr ""
+
+msgid "Amazing promotion!"
+msgstr ""
+
+msgid "LIKE OUR FAN PAGE!"
+msgstr ""
+
+msgid "make like in our FB fan page to complete"
+msgstr ""
+
+msgid "SHARE WITH\nYOUR FRIENDS"
+msgstr ""
+
+msgid "share with your facebook friends"
+msgstr ""
+
+msgid "REACH #0# DEUS\n PIECES"
+msgstr ""
+
+msgid "BEST REWARD #0#"
+msgstr ""
+
+msgid "Daily Help!"
+msgstr ""
+
+msgid "Win daily resources sending help to new Dragon City masters!"
+msgstr ""
+
+msgid "Your help is being sent"
+msgstr ""
+
+msgid "You will receive the reward when all request have been sent"
+msgstr ""
+
+msgid "wait or keep playing, you will be notified when reward is ready"
+msgstr ""
+
+msgid "KEEP PLAYING!"
+msgstr ""
+
+msgid "Your help has been sent"
+msgstr ""
+
+msgid "You have received the reward"
+msgstr ""
+
+msgid "Day #0#"
+msgstr ""
+
+msgid "Check out this exclusive offer only for VIP players!"
+msgstr ""
+
+msgid "Check your storage!\nYou have new items in there!"
+msgstr ""
+
+msgid "Check your storage!\nYou have new items on there!"
+msgstr ""
+
+msgid "DEUS DAILY BONUS"
+msgstr "BONUS DIARIO DEUS"
+
+msgid "Shuffle the cards to win cool prizes"
+msgstr "Mezcla las cartas para ganar premios geniales"
+
+msgid "SHUFFLE"
+msgstr "MEZCLAR"
+
+msgid "SHUFFLE #0#"
+msgstr "MEZCLAR #0#"
+
+msgid "SUPER SHUFFLE #0#"
+msgstr "SUPER MEZCLA #0#"
+
+msgid "- You have one free draw per 24 hours\n\n- You can draw as many times a day as you want with gems to win cool dragons, food, free draw or gold"
+msgstr ""
+
+msgid "Pick one card"
+msgstr "Elige una carta"
+
+msgid "Last time you left without picking a prize, pick it now!"
+msgstr ""
+
+msgid "Shuffling..."
+msgstr "Mezclando..."
+
+msgid "Try again to get more prizes!"
+msgstr "¡Inténtalo de nuevo para ganar más premios!"
+
+msgid "Congratulations on your prize, keep shuffling the cards and earn more fabulous prizes!"
+msgstr "Felicidades por tu premio, continúa mezclando las cartas y ¡gana premios fabulosos!"
+
+msgid "Next free try in #0#"
+msgstr "Siguiente intento gratis en #0#"
+
+msgid "Next super shuffle try in #0#"
+msgstr ""
+
+msgid "NEED SOME GEMS?"
+msgstr ""
+
+msgid "GET FREE GEMS!"
+msgstr ""
+
+msgid "GEMS"
+msgstr ""
+
+msgid "LEVEL #0#!"
+msgstr "¡NIVEL #0#!"
+
+msgid "You've reached level #0#"
+msgstr "Has alcanzado el nivel #0#"
+
+msgid "You can now buy:"
+msgstr "Ahora puedes comprar:"
+
+msgid "unlocked"
+msgstr "desbloqueado"
+
+msgid "Level reward:"
+msgstr "Recompensa de nivel:"
+
+msgid "YEAH! Share your success with your friends!"
+msgstr "¡Sí! ¡Comparte tu éxito con tus amigos!"
+
+msgid "YEAH! Share your success\nwith your friends!"
+msgstr "¡Sí! ¡Comparte tu éxito\ncon tus amigos!"
+
+msgid "Congrats for your new level!"
+msgstr ""
+
+msgid "Now you have unlocked:"
+msgstr ""
+
+msgid "YOU RECEIVED"
+msgstr ""
+
+msgid "BONUS REWARD"
+msgstr ""
+
+msgid "unlocked"
+msgstr ""
+
+msgid "GET BONUS and share"
+msgstr ""
+
+msgid "Get it now for only:"
+msgstr ""
+
+msgid "Buy all #0#"
+msgstr ""
+
+msgid "You already have the maximum amount of #0#, if you buy it again you won't be able to use it but you can sell it. Are you sure you want to buy the package?"
+msgstr ""
+
+msgid "VIDEO REWARD"
+msgstr ""
+
+msgid "Calculating reward..."
+msgstr ""
+
+msgid "Wait or keep playing."
+msgstr ""
+
+msgid "Once ready, we’ll let you know."
+msgstr ""
+
+msgid ""
+msgstr ""
+
+msgid "You won:"
+msgstr ""
+
+msgid "ACCEPT"
+msgstr ""
+
+msgid "Something went wrong."
+msgstr ""
+
+msgid "We are working on our systems to prevent this in the future."
+msgstr ""
+
+msgid "Try another video until the reward is ready."
+msgstr ""
+
+msgid "Congratulations on your #0#!"
+msgstr "¡Felicidades por tu #0#!"
+
+msgid "Congratulations!"
+msgstr "¡Felicidades!"
+
+msgid "Share your new item with your friends!"
+msgstr "¡Comparte tu nuevo ítem con tus amigos!"
+
+msgid "Skip"
+msgstr ""
+
+msgid "Share!"
+msgstr "¡Compartir!"
+
+msgid "NEED SOME FOOD?"
+msgstr ""
+
+msgid "NEED SOME GOLD?"
+msgstr ""
+
+msgid "Get it instantantly and improve your Dragon City"
+msgstr ""
+
+msgid "Get it instantantly and keep your dragons growing!"
+msgstr ""
+
+msgid "GET FOR #0#"
+msgstr ""
+
+msgid "Daily bonus"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "#0# food"
+msgstr ""
+
+msgid "#0# gold"
+msgstr ""
+
+msgid "#0# gems"
+msgstr ""
+
+msgid "You won #0# food!"
+msgstr ""
+
+msgid "You won #0# gold!"
+msgstr ""
+
+msgid "You won #0# gems!"
+msgstr ""
+
+msgid "Goal achieved!"
+msgstr ""
+
+msgid "Reward"
+msgstr "Recompensa"
+
+msgid "Reward:"
+msgstr "Recompensa:"
+
+msgid "HELP YOUR FRIENDS"
+msgstr ""
+
+msgid "Everybody likes gifts! Send Mystery Eggs to your friends and they will receive a mysterious reward! The higher their level the better it will be!"
+msgstr ""
+
+msgid "#0#/100% Friends"
+msgstr ""
+
+msgid "Send Eggs!"
+msgstr ""
+
+msgid "RECRUITMENT"
+msgstr ""
+
+msgid "New Recruitment Tavern! Play with your friends and complete the Social Collection! Unique Dragons await you!"
+msgstr ""
+
+msgid "RECRUIT!"
+msgstr "¡Reclutar!"
+
+msgid "Recruit friends and get awesome Dragons! The more friends you bring to Dragon City the more dragons you'll be able to claim"
+msgstr "¡Recluta amigos y obtén increíbles Dragones! Mientras más amigos traigas a Dragon City, más dragones podrás reclamar"
+
+msgid "Required: Level #0#"
+msgstr ""
+
+msgid "Claim Dragon"
+msgstr ""
+
+msgid "Recruit!"
+msgstr "¡Reclutar!"
+
+msgid "Get a friend!"
+msgstr "¡Obtén a un amigo!"
+
+msgid "Villager"
+msgstr ""
+
+msgid "Invite friends to get the social dragons!"
+msgstr ""
+
+msgid "All the slots are filled.\nClaim a dragon first!"
+msgstr ""
+
+msgid "Congratulations on your new dragon, you can find it in the store"
+msgstr ""
+
+msgid "DEUS' VAULT"
+msgstr ""
+
+msgid "Find out Deus' secret formula by researching dragons! You can only breed these exclusive dragons by researching first."
+msgstr ""
+
+msgid "-Get access to normally unbreedable dragons by researching the secret formula of Deus\n\n-The formula gives you the correct elements, but doesn't reveal the specific dragons you need to use"
+msgstr ""
+
+msgid "RESEARCH"
+msgstr ""
+
+msgid "SHOW FORMULA"
+msgstr ""
+
+msgid "GET IT!"
+msgstr ""
+
+msgid "GET YOUR DRAGON"
+msgstr ""
+
+msgid "You need to reach level #0# in #1# to get this dragon. Do you want to play now?"
+msgstr ""
+
+msgid "PLAY NOW!"
+msgstr ""
+
+msgid "Monday Reward"
+msgstr ""
+
+msgid "Here is your monday reward!!\nChoose a box and get your mystery reward!!"
+msgstr ""
+
+msgid "You will find your prizes in your storage"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+msgid "YOUR REWARD!"
+msgstr ""
+
+msgid "Step #0# of #1#"
+msgstr "Paso #0# de #1#"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Invite friends and get"
+msgstr ""
+
+msgid "from each one!!"
+msgstr ""
+
+msgid "Ok!"
+msgstr ""
+
+msgid "HAPPY HOUR INVITES"
+msgstr ""
+
+msgid "Play Dragon City on your Android phone!\nNow available on Google Play!"
+msgstr ""
+
+msgid "Play Dragon City on your iPhone/iPad and get an awesome dragon for free!"
+msgstr ""
+
+msgid "GET IT NOW!"
+msgstr ""
+
+msgid "Need  more  Friends?"
+msgstr ""
+
+msgid "Ask more friends to play and combat with you and get more Gold, Food, Gifts and xp!"
+msgstr ""
+
+msgid "Invite"
+msgstr ""
+
+msgid "SPECIAL OFFER"
+msgstr ""
+
+msgid "YES"
+msgstr "SÍ"
+
+msgid "NO"
+msgstr "NO"
+
+msgid "DRAGON BOOK"
+msgstr "LIBRO DE DRAGONES"
+
+msgid "DRAGON\nBOOK"
+msgstr "LIBRO DE DRAGONES"
+
+msgid "The Book of Dragons"
+msgstr "El Libro de los Dragones"
+
+msgid "Total Collection Dragons: #0#/#1#"
+msgstr ""
+
+msgid "Total progress:"
+msgstr "Progreso Total:"
+
+msgid "Progress:"
+msgstr "PROGRESO:"
+
+msgid "Completed!"
+msgstr "¡COMPLETADO!"
+
+msgid "Get it now!"
+msgstr ""
+
+msgid "You can get this dragon in the following ways:"
+msgstr ""
+
+msgid "Breeding"
+msgstr "Criaderos"
+
+msgid "Shop"
+msgstr "Tienda"
+
+msgid "Black Market"
+msgstr ""
+
+msgid "Recruitment Tavern"
+msgstr ""
+
+msgid "Playing other SP games"
+msgstr ""
+
+msgid "Completing collections"
+msgstr ""
+
+msgid "Special Offers"
+msgstr ""
+
+msgid "Deus Cards"
+msgstr ""
+
+msgid "You have completed this collection!"
+msgstr ""
+
+msgid "Complete the collection and get this reward:"
+msgstr ""
+
+msgid "undiscovered dragon"
+msgstr ""
+
+msgid "This is a yet undiscovered dragon. Get on breeding new dragons to catch'em all!"
+msgstr ""
+
+msgid "WEAK AGAINST"
+msgstr "DEBILIDADES:"
+
+msgid "WEAKNESSES:"
+msgstr "DEBILIDADES:"
+
+msgid "STRONG AGAINST"
+msgstr ""
+
+msgid "ATTACKS"
+msgstr "ATAQUES"
+
+msgid "ATTACKS:"
+msgstr "ATAQUES:"
+
+msgid "TRAINABLE"
+msgstr ""
+
+msgid "COLLECTION COMPLETE"
+msgstr ""
+
+msgid "You have completed #0# and this is your reward:"
+msgstr ""
+
+msgid "CHECK THE DRAGON BOOK"
+msgstr ""
+
+msgid "#0# GEM"
+msgstr ""
+
+msgid "Hire Friends"
+msgstr "RECLUTA A AMIGOS"
+
+msgid "Collect in:"
+msgstr ""
+
+msgid "Earns:"
+msgstr "Ganancias:"
+
+msgid "Your friends can be very helpful (with) producing more gold and food for your Dragons to grow. Every filled position gives you +#0# of food or +#1# gold. Fill all Dragon Market positions and get the maximum profit! Remember that the workers go home after finishing the job."
+msgstr ""
+
+msgid "Get resources"
+msgstr ""
+
+msgid "All your staff is ready! Wait till the time ends to open your #0#!"
+msgstr ""
+
+msgid "Open Building"
+msgstr ""
+
+msgid "All your staff is ready! You can now open your #0#!"
+msgstr ""
+
+msgid "Hire friends as workers to be able to open your #0#."
+msgstr ""
+
+msgid "Fill for"
+msgstr ""
+
+msgid "Worker"
+msgstr ""
+
+msgid "Wants to help you!"
+msgstr ""
+
+msgid "Accept"
+msgstr ""
+
+msgid "Dragon Leagues"
+msgstr ""
+
+msgid "-Combat one competitors Island at a time, defeat them and win precious Gems\n-You can combat three times every 6 hours\n-Advance in leagues as you progress\n-You won't lose any dragons in combats"
+msgstr ""
+
+msgid "Go"
+msgstr ""
+
+msgid "Combat Help"
+msgstr ""
+
+msgid "- Win valuable Food by winning a tournament\n- You can participate a tournament every 12 hours\n- Level up your dragons to unlock more powerful attacks\n- You won't loose any dragons in tournaments\n- Beware that each element has weaknesses towards certain attacks\n- To learn more about the elemental weaknesses, check out The Book of Dragons (you can find it under the "world" icon over the "build")"
+msgstr ""
+
+msgid "- Win valuable XP by winning a tournament\n- You can participate a tournament every 12 hours\n- Level up your dragons to unlock more powerful attacks\n- You won't loose any dragons in tournaments\n- Beware that each element has weaknesses towards certain attacks\n- To learn more about the elemental weaknesses, check out The Book of Dragons (you can find it under the "world" icon over the "build")"
+msgstr ""
+
+msgid "- Win precious Gems and Gold by winning a tournament\n- You can participate a tournament every 12 hours\n- Level up your dragons to unlock more powerful attacks\n- You won't loose any dragons in tournaments\n- Beware that each element has weaknesses towards certain attacks\n- To learn more about the elemental weaknesses, check out The Book of Dragons (you can find it under the "world" icon over the "build")"
+msgstr ""
+
+msgid "CHOOSE PLANT"
+msgstr "ELIGE UNA PLANTA"
+
+msgid "Dragon Bell"
+msgstr "Campana de Dragón"
+
+msgid "Hot Dragon Chili"
+msgstr "Dragón Chili Picante"
+
+msgid "Caterpillar Lily"
+msgstr "Oruga del lirio"
+
+msgid "Unicorn Horns"
+msgstr "Cuernos Unicornio"
+
+msgid "Ladybird Blossom"
+msgstr "Flor con Mariquita"
+
+msgid "Rainbow Flower"
+msgstr "Flor Arcoíris"
+
+msgid "Spike Balls"
+msgstr "Bolas de Pinchos"
+
+msgid "Flesh Eaters"
+msgstr "Carnívoros"
+
+msgid "Star Shines"
+msgstr "Brillo de Estrella"
+
+msgid "time"
+msgstr "tiempo"
+
+msgid "collect"
+msgstr "recoger"
+
+msgid "price"
+msgstr "precio"
+
+msgid "xp"
+msgstr "xp"
+
+msgid "SELECT"
+msgstr "SELECCIONAR"
+
+msgid "DRAGON MARKET"
+msgstr "MERCADO DRAGÓN"
+
+msgid "Hire friends to get more out of the Market, and collect your reward when the time is up! And don't forget to use the Dragon Market every day, to get the most out of it."
+msgstr "¡Contrata amigos para obtener más del Mercado y recoge tu recompensa cuando se acabe el tiempo! Y no olvides utilizar cada día el Mercado Dragón para sacarle el Máximo provecho."
+
+msgid "CHOOSE REWARD:"
+msgstr "SELECCIONAR RECOMPENSA:"
+
+msgid "HIRE FRIENDS"
+msgstr ""
+
+msgid "Collect"
+msgstr "Recoger"
+
+msgid "Hire your friends at the Dragon Market!"
+msgstr "¡Recluta a tus amigos en el Mercado Dragón!"
+
+msgid "Discovery!"
+msgstr "¡Descubrimiento!"
+
+msgid "You found a Snail Wizard!"
+msgstr ""
+
+msgid "Tell your friends to help the Snail home and share bonus Gold with them!"
+msgstr ""
+
+msgid "You found a lost Baby Elf"
+msgstr "¡Has encontrado a un Bebé Elfo perdido!"
+
+msgid "Tell your friends to help the Baby Elf home and share bonus Gold with them!"
+msgstr "¡Pide a tus amigos que ayuden al Bebé Elfo a volver a casa y comparte tu bonus de Oro con ellos!"
+
+msgid "You found a lost Baby Unicorn"
+msgstr ""
+
+msgid "Tell your friends to help lost baby Unicorn home and share bonus Gold with them!"
+msgstr ""
+
+msgid "You found a Gold Tree!"
+msgstr "¡Has encontrado un Árbol de Oro!"
+
+msgid "Tell your friends about this incredible Gold Tree and share bonus Gold with them!"
+msgstr "¡Informa a tus amigos de este increíble Árbol de Oro y comparte el bonus de Oro con ellos!"
+
+msgid "You found an Ankh!"
+msgstr ""
+
+msgid "Share the news with your friends to add the Ankh to your reserve!"
+msgstr ""
+
+msgid "You found a key!"
+msgstr ""
+
+msgid "Share the news with your friends to add the Key to your reserve!"
+msgstr ""
+
+msgid "You found a greek vase!"
+msgstr ""
+
+msgid "Share the news with your friends to add the Vase to your reserve!"
+msgstr ""
+
+msgid "Congrats for your #0#!"
+msgstr ""
+
+msgid "Share your new Dragon with your friends!"
+msgstr ""
+
+msgid "Mystery Revealed!"
+msgstr ""
+
+msgid "The mystery Egg contains:"
+msgstr ""
+
+msgid "#0#!\nFind it on the storage."
+msgstr ""
+
+msgid "+#0# #1#!"
+msgstr ""
+
+msgid "Complete building?"
+msgstr "¿Completar edificio?"
+
+msgid "Finish instantly for"
+msgstr "Termina ahora mismo por"
+
+msgid "BUILDING UPGRADE"
+msgstr "MEJORAR EDIFICIO"
+
+msgid "Upgrade in #0# for"
+msgstr ""
+
+msgid "Upgrade for"
+msgstr "Mejorar por"
+
+msgid "Upgrade instantly for"
+msgstr ""
+
+msgid "You must be at level #0# to upgrade."
+msgstr ""
+
+msgid "Time remaining #0#"
+msgstr "Tiempo restante #0#"
+
+msgid "Visit"
+msgstr "Visitar"
+
+msgid "Send gift"
+msgstr "Enviar regalo"
+
+msgid "ATTACK"
+msgstr ""
+
+msgid "Uncle Sam Dragon"
+msgstr ""
+
+msgid "ELEMENTS:"
+msgstr ""
+
+msgid "REVENUES:"
+msgstr ""
+
+msgid "DESCRIPTION:"
+msgstr "DESCRIPCIÓN:"
+
+msgid "Get reward"
+msgstr ""
+
+msgid "All your new recruits are ready! Get your reward!"
+msgstr ""
+
+msgid "Invite 10 new friends and get the #0# for free!"
+msgstr ""
+
+msgid "Congratulations on your new dragon, you can find it in your storage!"
+msgstr ""
+
+msgid "Collect your food, gold and monsters anytime, anywhere!"
+msgstr ""
+
+msgid "Get Monster Legends on iOS!"
+msgstr ""
+
+msgid "PLAY MONSTER LEGENDS ON YOUR MOBILE"
+msgstr ""
+
+msgid "Play Dragon City any time, anywhere!"
+msgstr ""
+
+msgid "Pick up where you left off in Dragon City on your mobile!"
+msgstr ""
+
+msgid "Get it on your Apple device"
+msgstr ""
+
+msgid "Get it on your Android device"
+msgstr ""
+
+msgid "Download it and get the exclusive mobile gift pack!"
+msgstr ""
+
+msgid "10 Gems"
+msgstr ""
+
+msgid "Your island has"
+msgstr "¡Tu isla ha"
+
+msgid "GROWN!"
+msgstr "CRECIDO!"
+
+msgid "Share your expansion with your friends !"
+msgstr "¡Comparte la ampliación con tus amigos!"
+
+msgid "Special offer!"
+msgstr ""
+
+msgid "for a limited time only!"
+msgstr ""
+
+msgid "Buy it for only:"
+msgstr ""
+
+msgid "#0#%\nOFF!"
+msgstr ""
+
+msgid "This event will expire after the indicated time"
+msgstr ""
+
+msgid "ALIEN INVASION"
+msgstr ""
+
+msgid "Collect alien items, play the Space Trip minigame and fight to win the amazing unique dragons!"
+msgstr ""
+
+msgid "COMPLETE"
+msgstr ""
+
+msgid "Fight!"
+msgstr ""
+
+msgid "Fight Now"
+msgstr ""
+
+msgid "Play!"
+msgstr ""
+
+msgid "Play Now"
+msgstr ""
+
+msgid "Daily Collect"
+msgstr ""
+
+msgid "Send Gift"
+msgstr ""
+
+msgid "Help"
+msgstr ""
+
+msgid "- Collect items around Dragon City to win unique Dragon prizes!\n\n- Remember that you can collect more items on combats!\n\n- You can get items by collecting them daily, sending gifts, inviting new friends and winning combats.\n\n- To get the #0# you must collect a certain number of items.\n\n- To get the #1# you must collect all items of each type and win all fights!"
+msgstr ""
+
+msgid "COMPLETED!"
+msgstr ""
+
+msgid "GET IT FOR: "
+msgstr ""
+
+msgid "FOOD"
+msgstr ""
+
+msgid "BUY ALL: "
+msgstr ""
+
+msgid "CASTLE ISLAND"
+msgstr ""
+
+msgid "Join the Castle Quest to get TWO UNIQUE DRAGONS by fighting and collecting items around Dragon City!"
+msgstr ""
+
+msgid "START THE QUEST!"
+msgstr ""
+
+msgid "- Collect items around Dragon City to win unique Dragon prizes!\n\n- Remember that you can collect more items using speedups in farming, breeding and combats!\n\n- You can collect from breeding, farming, collecting daily items, collecting habitats and combat wins!\n\n- To get the White Knight Dragon you must collect a certain number of items.\n\n- To get the Black Knight Dragon you must collect all items of each type and win all Castle Fights!"
+msgstr ""
+
+msgid "Buy All:"
+msgstr ""
+
+msgid "Complete the Castle Quest by collecting these items.\nGet them all and claim your treasure!"
+msgstr ""
+
+msgid "Buy Item"
+msgstr ""
+
+msgid "Combat World"
+msgstr "Mundo de combates"
+
+msgid "Combat\nWorld"
+msgstr "Mundo de combates"
+
+msgid "COMBAT\nWORLD"
+msgstr "MUNDO DE COMBATES"
+
+msgid "COMBAT WORLD"
+msgstr "MUNDO DE COMBATES"
+
+msgid "- Collect items around Dragon City to win unique Dragon prizes!\n\n- Remember that you can collect more items using speedups in farming, breeding and combats!\n\n- You can collect from breeding, farming, collecting daily items, collecting habitats and combat wins!\n\n- To get the #0# you must collect a certain number of items.\n\n- To get the #1# you must collect all items of each type and win all fights!"
+msgstr ""
+
+msgid "Deus Magical Island has finished!\nYou had Dragoonies left when Deus returned home, but he doesn't want you to leave empty-handed..."
+msgstr ""
+
+msgid "EXPIRING"
+msgstr ""
+
+msgid "DEUS MAGICAL ISLAND"
+msgstr ""
+
+msgid "EXCHANGE"
+msgstr ""
+
+msgid "TUTORIAL"
+msgstr ""
+
+msgid "BUY FOR:"
+msgstr ""
+
+msgid "DINOSAUR MISION"
+msgstr ""
+
+msgid "Complete the dinosaur hunt by collecting these items.\nGet them all and claim your treasure!"
+msgstr ""
+
+msgid "BUY NOW"
+msgstr ""
+
+msgid "WELCOME CALENDAR"
+msgstr ""
+
+msgid "DAY "
+msgstr ""
+
+msgid "CLAIM"
+msgstr ""
+
+msgid "Come back tomorrow for another prize"
+msgstr ""
+
+msgid "- Welcome to Dragon City! Throughout the next 15 days, you will get a daily gift that will help you make progress in the game.\n- You will have the chance to obtain 6 exclusive dragons before everyone else to feed them and use them in the battles against your friends.\n- Don't forget to come back every day and claim these exceptional gifts!"
+msgstr ""
+
+msgid "ENTER STORAGE"
+msgstr ""
+
+msgid "SELECT YOUR BACKGROUND"
+msgstr ""
+
+msgid "STEP #0#"
+msgstr ""
+
+msgid "APPLY A CAPTION"
+msgstr ""
+
+msgid "This building will allow you to generate your own memes. Pick a picture from our gallery and personalize it! \nQuick, simple and easy. Don't miss the chance to create your own memes!"
+msgstr ""
+
+msgid "INSERT TEXT HERE"
+msgstr ""
+
+msgid "ERROR: Facebook feed not sent"
+msgstr ""
+
+msgid "STARTER PACK"
+msgstr ""
+
+msgid "Tons of Gold for you!"
+msgstr ""
+
+msgid "Produces HUGE amounts of gold!"
+msgstr ""
+
+msgid "Lots of gems to boost your progress!"
+msgstr ""
+
+msgid "Lots of food to grow your dragons!"
+msgstr ""
+
+msgid "Best deal in Dragon City! Now you can get..."
+msgstr ""
+
+msgid "Pack value #0#!!"
+msgstr ""
+
+msgid "Buy it now!"
+msgstr ""
+
+msgid "Offer valid until time expires"
+msgstr ""
+
+msgid "VIP AREA"
+msgstr ""
+
+msgid "Now you can multiply your gems in each purchase and obtain up to"
+msgstr ""
+
+msgid "Get +#0# gems for free"
+msgstr ""
+
+msgid "- Congratulations, Dragon Master, you have just entered the VIP area.\n- From now on, you can benefit from amazing bonuses every time you purchase gem packs.\n- After every purchase, you'll have 72 hours to multiply the gems of your next purchase up to x5.\n- If you don't purchase any gems within 72 hours, don't worry! Your bonus will be kept and applied to future purchases."
+msgstr ""
+
+msgid "ENERGY"
+msgstr ""
+
+msgid "BUY"
+msgstr ""
+
+msgid "Congratulations! You won #0# #1#"
+msgstr ""
+
+msgid "ACCEPT & SHARE"
+msgstr ""
+
+msgid "Congratulations! You won #0#, check your storage."
+msgstr ""
+
+msgid "Congratulations! Win #0# more battles for the next reward"
+msgstr ""
+
+msgid "Congratulations! Win another battle for the next reward"
+msgstr ""
+
+msgid "BUY ENERGY"
+msgstr ""
+
+msgid "ASK FOR ENERGY"
+msgstr ""
+
+msgid "SEND FREE"
+msgstr ""
+
+msgid "Invite your friends and get FREE ENERGY!"
+msgstr ""
+
+msgid "SELECT ENEMY"
+msgstr ""
+
+msgid "Fight NOW"
+msgstr ""
+
+msgid "Boost NOW"
+msgstr ""
+
+msgid "+#0#% Life"
+msgstr ""
+
+msgid "RANKING"
+msgstr ""
+
+msgid "VICTORIES"
+msgstr ""
+
+msgid "HELP"
+msgstr ""
+
+msgid "MILESTONE REWARDS"
+msgstr ""
+
+msgid "victory"
+msgstr ""
+
+msgid "victories"
+msgstr ""
+
+msgid "You won all the tier rewards!"
+msgstr ""
+
+msgid "more victory for the next reward"
+msgstr ""
+
+msgid "more victories for the next reward"
+msgstr ""
+
+msgid "STREAK SERIES"
+msgstr ""
+
+msgid "CLAIM REWARD"
+msgstr ""
+
+msgid "RANK #0##1#"
+msgstr ""
+
+msgid "RANK #0##1# - #0##2#"
+msgstr ""
+
+msgid "#0#-#1# victories"
+msgstr ""
+
+msgid "#0# or more"
+msgstr ""
+
+msgid "YOUR RANK:"
+msgstr ""
+
+msgid "Fight to get to the top of the rank and claim amazing prizes when the tournament ends"
+msgstr ""
+
+msgid "Score"
+msgstr ""
+
+msgid "Streak"
+msgstr ""
+
+msgid "Rank"
+msgstr ""
+
+msgid "Select team"
+msgstr ""
+
+msgid "CLAIM YOUR\nREWARD"
+msgstr ""
+
+msgid "Fights closed"
+msgstr ""
+
+msgid "YOUR PERFORMANCE"
+msgstr ""
+
+msgid "Milestone rewards"
+msgstr ""
+
+msgid "WIN DAILY REWARDS!"
+msgstr ""
+
+msgid "NOW YOU CAN CLAIM YOUR REWARD"
+msgstr ""
+
+msgid "\nWE ARE LOOKING FOR OPPONENTS, TRY AGAIN IN A FEW SECONDS"
+msgstr ""
+
+msgid "#0# more victory for the next reward"
+msgstr ""
+
+msgid "#0# more victories for the next reward"
+msgstr ""
+
+msgid "SUMMARY"
+msgstr ""
+
+msgid "TOURNAMENT RANKING"
+msgstr ""
+
+msgid "TOURNAMENT REWARDS"
+msgstr ""
+
+msgid "MAX ENERGY"
+msgstr ""
+
+msgid "\nWelcome to the Tournament Arena!\n\nIn the coming days you'll be able to show your worth by facing the best Dragon Masters of the universe.\n\nFight in as many combats as possible to obtain a variety of incredible prizes and reach the top spots of the Dragon City World Rankings!\n\nFight bravely!"
+msgstr ""
+
+msgid "ALICE'S ADVENTURE"
+msgstr ""
+
+msgid "Join the Wonder Quest to get TWO UNIQUE DRAGONS by fighting and collecting items around Dragon City!"
+msgstr ""
+
+msgid "Click on the mirrors below and start the adventure!\nThe unique WONDERLAND DRAGONS are waiting for you!"
+msgstr ""
+
+msgid "DRAGONARIUM"
+msgstr "DRAGONARIO"
+
+msgid "ELEMENTS"
+msgstr "ELEMENTOS"
+
+msgid "METAL"
+msgstr "METÁLICO"
+
+msgid "DARK"
+msgstr "OSCURO"
+
+msgid "LEGENDARY"
+msgstr "LEGENDARIO"
+
+msgid "PURE"
+msgstr "PURO"
+
+msgid "Move your dragons to the dragonarium to store them in the free slots!"
+msgstr "¡Coloca a tus dragones en el Dragonario para almacenarlos donde haya sitio!"
+
+msgid "Page #0#/#1#"
+msgstr "Página #0#/#1#"
+
+msgid "free"
+msgstr "libre"
+
+msgid "RELEASE"
+msgstr ""
+
+msgid "Breed"
+msgstr "Aparear"
+
+msgid "Clear"
+msgstr "Limpiar"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Breeding result will be known in a few seconds, please wait..."
+msgstr ""
+
+msgid "Recruitment"
+msgstr "Reclutamiento"
+
+msgid "Buy egg"
+msgstr "Comprar"
+
+msgid "Grow food"
+msgstr "Cultivar Comida"
+
+msgid "Speed Up"
+msgstr "Acelerar"
+
+msgid "Hatch"
+msgstr "Eclosionar"
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Cast spell"
+msgstr ""
+
+msgid "Access Vault"
+msgstr ""
+
+msgid "TRAIN"
+msgstr "ENTRENAR"
+
+msgid "Choose a dragon to train:"
+msgstr "Elige a un dragón y entrénalo:"
+
+msgid "You have to choose a dragon to train first"
+msgstr "Tienes que elegir a un dragón para entrenar primero"
+
+msgid "See dragons"
+msgstr "Ver dragones"
+
+msgid "Combat"
+msgstr "Combate"
+
+msgid "You need to have at least one young dragon to fight!"
+msgstr ""
+
+msgid "You've finished the contest and now you can play it again and keep winning prizes!!"
+msgstr ""
+
+msgid "CRAFT"
+msgstr "PULIR"
+
+msgid "SPEEDUP"
+msgstr "ACELERAR"
+
+msgid "MINE"
+msgstr "MINAR"
+
+msgid "UPGRADE"
+msgstr "MEJORAR"
+
+msgid "You need to be level #0# to buy this egg!"
+msgstr ""
+
+msgid "EARNINGS:"
+msgstr "GANANCIAS:"
+
+msgid "Buy for:"
+msgstr "Comprar por:"
+
+msgid "Requires:"
+msgstr "Se necesitan:"
+
+msgid "Before to buy this habitat you need to place the DungeonIsland."
+msgstr ""
+
+msgid "You need to buy and finish first the #0#"
+msgstr ""
+
+msgid "Level up to build more buildings of this kind."
+msgstr ""
+
+msgid "GET DRAGON!"
+msgstr ""
+
+msgid "Level #0# in #1#"
+msgstr ""
+
+msgid "Breeding Temple Lvl #0#"
+msgstr "Bovedad de Cría nivel #0#"
+
+msgid "UNLOCK"
+msgstr "DESBLOQUEAR"
+
+msgid "Unlock cost:"
+msgstr ""
+
+msgid "COLLECT"
+msgstr "RECOLECTAR"
+
+msgid "REBREED"
+msgstr "Volver a cruzar"
+
+msgid "NO EFFECT"
+msgstr ""
+
+msgid "WEAK"
+msgstr "DÉBIL"
+
+msgid "CRITICAL"
+msgstr "CRÍTICO"
+
+msgid "Opponent's turn"
+msgstr "Turno del oponente"
+
+msgid "Your turn"
+msgstr "Tu turno"
+
+msgid "#0# remaining dragon"
+msgstr ""
+
+msgid "#0# remaining dragons"
+msgstr ""
+
+msgid "Combat started!"
+msgstr "¡El combate ha empezado!"
+
+msgid "EXIT"
+msgstr "SALIR"
+
+msgid "Choose the attack you want your dragon to execute"
+msgstr "Elige el ataque que quieres que ejecute tu dragón"
+
+msgid "YOUR TURN"
+msgstr "TU TURNO"
+
+msgid "OPPONENT'S TURN"
+msgstr "TURNO DEL OPONENTE"
+
+msgid "Ready?"
+msgstr "¿Preparado?"
+
+msgid "Your must select a dragon before you can strike again!"
+msgstr ""
+
+msgid "Are you sure you want to quit?\nBy quitting you will lose the fight."
+msgstr ""
+
+msgid "Don't worry, to beat him I need only one attack!"
+msgstr ""
+
+msgid "YOUR DRAGONS"
+msgstr "TUS DRAGONES"
+
+msgid "#0# calls #1# (#2#) to the ring"
+msgstr "#0# llama #1# (#2#) al ring"
+
+msgid "This attack is only for Dragons above lvl 10"
+msgstr ""
+
+msgid "This attack is only for Dragons above lvl 15"
+msgstr ""
+
+msgid "LOCKED"
+msgstr ""
+
+msgid "#0# does a #1# attack"
+msgstr "#0# realiza un ataque #1#"
+
+msgid "#0# attack has NO EFFECT"
+msgstr ""
+
+msgid "#0# attack has a WEAK EFFECT"
+msgstr ""
+
+msgid "#0# attack scored #1# damage points"
+msgstr "El ataque #0# ha obtenido #1# puntos de daño"
+
+msgid "#0# attack is SUPER EFFECTIVE!!"
+msgstr ""
+
+msgid "Lvl:"
+msgstr "Nivel:"
+
+msgid "life: #0#/#1#"
+msgstr ""
+
+msgid "Rate: #0# / Min"
+msgstr "Ganancias: #0# / Min"
+
+msgid "Parents"
+msgstr ""
+
+msgid "League Progress"
+msgstr "Progreso en la Liga"
+
+msgid "Complete League and get your reward:"
+msgstr "Completa Liga y obtén tu recompensa:"
+
+msgid "Combats left"
+msgstr "Combates restantes"
+
+msgid "Loading World"
+msgstr "Cargando Mundo"
+
+msgid "More combats in"
+msgstr ""
+
+msgid "VISIT"
+msgstr "VISITAR"
+
+msgid "COMBAT"
+msgstr "COMBATE"
+
+msgid "Choose dragons"
+msgstr "Elige dragones"
+
+msgid "Refresh league"
+msgstr ""
+
+msgid "You are about to reset this league, all your opponents will refresh. It will cost you 1 combat"
+msgstr ""
+
+msgid "You have no more combats left.<br/>Please wait #0#:#1#:#2#."
+msgstr ""
+
+msgid "Need some help?"
+msgstr ""
+
+msgid "No players yet.."
+msgstr ""
+
+msgid "There was a problem loading combat information, please try again later. If the problem persists please report it in the support section."
+msgstr ""
+
+msgid "You can't attack same player more than once"
+msgstr ""
+
+msgid "You can't attack players in another league"
+msgstr ""
+
+msgid "Dragon League Mode"
+msgstr ""
+
+msgid "Reach level #0# to enable this mode and win large amounts of Gems"
+msgstr ""
+
+msgid "Dragon League Level #0#"
+msgstr "Nivel #0# de la Liga del Dragón"
+
+msgid "You can't attack yourself!"
+msgstr ""
+
+msgid "You have recently attacked this player."
+msgstr ""
+
+msgid "wait #0# hours to attack this player"
+msgstr ""
+
+msgid "This player is too weak for you."
+msgstr ""
+
+msgid "You have no more combats left.<br/>Please wait #0#"
+msgstr ""
+
+msgid "You need to select your team before defying.\nWould you like to do it now?"
+msgstr ""
+
+msgid "Loading..."
+msgstr ""
+
+msgid "Max dragons\n#0#"
+msgstr "Máx de dragones\n#0#"
+
+msgid "Clearing this obstacle will finish in #0#, do you want to clear it now for #1# gem?"
+msgstr "Se acabará de limpiar este obstáculo en #0#, ¿lo quieres limpiar ahora por #1# gema?"
+
+msgid "Clearing this obstacle will finish in #0#, do you want to clear it now for #1# gems?"
+msgstr "Se acabará de limpiar este obstáculo en #0#, ¿lo quieres limpiar ahora por #1# gemas?"
+
+msgid "You need level #0# to clear this obstacle"
+msgstr ""
+
+msgid "The breeding sanctuary is unlocked at level 25"
+msgstr ""
+
+msgid "#0# is currently training!"
+msgstr ""
+
+msgid "You need at least 2 dragons that can breed"
+msgstr ""
+
+msgid "#0# is currently breeding!"
+msgstr ""
+
+msgid "CLICK ON ME!"
+msgstr ""
+
+msgid "Max gold\n#0#"
+msgstr "Máx de oro\n#0#"
+
+msgid "FULL"
+msgstr ""
+
+msgid "Max eggs: #0#"
+msgstr ""
+
+msgid "This egg will finish incubating in #0#. Finish it now for #1# gem?"
+msgstr "Este huevo eclosionará en #0#. ¿Quieres que acabe ahora por #1# gemas?"
+
+msgid "This egg will finish incubating in #0#. Finish it now for #1# gems?"
+msgstr "Este huevo eclosionará en #0#. ¿Quieres que acabe ahora por #1# gemas?"
+
+msgid "#0# is resting in the dragonarium!"
+msgstr ""
+
+msgid "An unexpected error occurred and game needs to be restarted. If this problem persists, contact the support team"
+msgstr ""
+
+msgid "Check out the new dragons in the Deus Vault!"
+msgstr ""
+
+msgid "Check it!"
+msgstr ""
+
+msgid "PIRATE ISLAND"
+msgstr ""
+
+msgid "Join the pirate hunt to get TWO UNIQUE DRAGONS by fighting and collecting items around Dragon City!"
+msgstr ""
+
+msgid "Complete the Pirate Quest by collecting these items.\nGet them all and claim your treasure!"
+msgstr ""
+
+msgid "You need to be level #0# to upgrade this building!"
+msgstr ""
+
+msgid "Missing GOLD"
+msgstr ""
+
+msgid "Coming soon"
+msgstr ""
+
+msgid "This habitat will be available soon"
+msgstr ""
+
+msgid "It takes a lot of power to restore this building!\nYou will be strong enough to unlock it when you reach level "
+msgstr ""
+
+msgid "Get more dragons"
+msgstr ""
+
+msgid "You need at least 2 dragons to be able to breed."
+msgstr ""
+
+msgid "Deus Magical Island"
+msgstr ""
+
+msgid "Recruit your friends to get some extra goods"
+msgstr ""
+
+msgid "No available buildings at this time."
+msgstr ""
+
+msgid "An error has occurred while loading this description"
+msgstr ""
+
+msgid "Trade goods with your allies to get rid of some extra goods and get some needed ones"
+msgstr ""
+
+msgid "EGGS BREAKER"
+msgstr ""
+
+msgid "INVITE FRIENDS TO BREAK EGGS AND GET EXCLUSIVE DRAGONS!"
+msgstr ""
+
+msgid "Meme Generator"
+msgstr ""
+
+msgid "Hatchery full"
+msgstr ""
+
+msgid "GO TO HATCHERY"
+msgstr ""
+
+msgid "GO"
+msgstr ""
+
+msgid "DRAGON CITY IOS"
+msgstr ""
+
+msgid "DRAGON CITY ANDROID"
+msgstr ""
+
+msgid "SOCIAL EMPIRES"
+msgstr ""
+
+msgid "SOCIAL WARS"
+msgstr ""
+
+msgid "MONSTER LEGENDS"
+msgstr ""
+
+msgid "\nThe Tournament Arena is over.\nThank you for playing"
+msgstr ""
+
+msgid "\nOoohh!\nYour last combat ran out of time!"
+msgstr ""
+
+msgid "Join the tournament Arena!"
+msgstr ""
+
+msgid "You don't have Farms ready to collect"
+msgstr ""
+
+msgid "You don't have a #0# ready to be collected"
+msgstr ""
+
+msgid "You do not have any obstacles to clear at this time."
+msgstr ""
+
+msgid "You don't have the gold to clear the #0#!\nDo you want to get more gold for free?"
+msgstr ""
+
+msgid "You need to have a couple of dragons breeding to complete this goal"
+msgstr ""
+
+msgid "You don't have the gold to buy the dragon!\nDo you want to get more gold for free?"
+msgstr ""
+
+msgid "You have to be level #0# to buy #1#"
+msgstr ""
+
+msgid "Hatch your egg first or upgrade your hatchery."
+msgstr ""
+
+msgid "You don't have the gold to buy the food!\nDo you want to get more gold for free?"
+msgstr ""
+
+msgid "You don't have Farms available"
+msgstr ""
+
+msgid "You need to upgrade an existing farm to grow this kind of food, or buy a bigger farm in the store."
+msgstr ""
+
+msgid "You don't have enough food to feed that dragon.\nDo you want to get more food for free?"
+msgstr ""
+
+msgid "You need a #0# dragon below level #1# to complete this goal"
+msgstr ""
+
+msgid "You need a dragon below level #0# to complete this goal"
+msgstr ""
+
+msgid "You need to have a #0# first!"
+msgstr ""
+
+msgid "You don't havey any #0# being cleared at the moment!"
+msgstr ""
+
+msgid "You can only buy a new island if you buy all the expansions in the former island first."
+msgstr ""
+
+msgid "You don't have enough resources."
+msgstr ""
+
+msgid "Collect a Habitat"
+msgstr ""
+
+msgid "Collecting habitats will provide you gold"
+msgstr ""
+
+msgid "Select the habitat and then click on the collect button at the bottom"
+msgstr ""
+
+msgid "Cool, you earned some gold"
+msgstr ""
+
+msgid "Build a Flame Habitat"
+msgstr ""
+
+msgid "Building a Flame Habitat will enable you to get Flama Dragons"
+msgstr ""
+
+msgid "Click "Build", click on the habitats button, and click on the Flame Habitat button"
+msgstr ""
+
+msgid "Nice, you're on fire!"
+msgstr ""
+
+msgid "Get a Flame Dragon egg"
+msgstr ""
+
+msgid "This elemental dragon is a must have in every island"
+msgstr ""
+
+msgid "Click "Build", select Dragons and then select Flame"
+msgstr ""
+
+msgid "Congrats! Your dragon is on its way."
+msgstr ""
+
+msgid "Speed up hatching Flame Dragon"
+msgstr ""
+
+msgid "Speed up hatching to get new dragons faster!"
+msgstr ""
+
+msgid "Click the "Hatchery", select "hatch" and say Yes to the speed up"
+msgstr ""
+
+msgid "Very hot. What a cute dragon!"
+msgstr ""
+
+msgid "Put a Flame Dragon into a Habitat"
+msgstr ""
+
+msgid "Your Dragon will enjoy its own habitat!"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select Flame habitat"
+msgstr ""
+
+msgid "Awesome! Your dragon will be happy here."
+msgstr ""
+
+msgid "Grow Dragon Bells at the farm"
+msgstr ""
+
+msgid "The more you feed your Dragons, the faster they will grow!"
+msgstr ""
+
+msgid "Click a Farm, then click "Grow food" button, select "Dragon Bells" and wait."
+msgstr ""
+
+msgid "Great. Dragons love eating!"
+msgstr ""
+
+msgid "Collect from Farm"
+msgstr ""
+
+msgid "Dragons have a big appetite, grow as much food as possible!"
+msgstr ""
+
+msgid "When the time is up, a food icon will appear. Click it and get food!"
+msgstr ""
+
+msgid "Mm-mm! That looks good."
+msgstr ""
+
+msgid "Feed a Dragon to level 4"
+msgstr ""
+
+msgid "Growing your dragons will allow you to earn more gold, amongst other things."
+msgstr ""
+
+msgid "Click a habitat, select a dragon and then start clicking the "feed" button under the dragon image. You can get more food by building new farms"
+msgstr ""
+
+msgid "Well done! That's one big dragon."
+msgstr ""
+
+msgid "Buy a second Farm"
+msgstr ""
+
+msgid "Click "Build", select Buildings and then select Farms"
+msgstr ""
+
+msgid "Buy the Breeding Mountain"
+msgstr ""
+
+msgid "This is where you breed your exotic Dragons!"
+msgstr ""
+
+msgid "Click "Build", select Buildings and then select "Breeding Mountain""
+msgstr ""
+
+msgid "Colossal! This mountain is magical!"
+msgstr ""
+
+msgid "Breed Terra with Flame"
+msgstr ""
+
+msgid "Breeding will give you the most exciting results! Breed more dragons to get more combinations."
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Terra and Flame. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Exciting! I wonder what will come out..."
+msgstr ""
+
+msgid "Finish breeding Terra & Flame"
+msgstr ""
+
+msgid "Wait or speed up the breeding to get the egg into the Hatchery"
+msgstr ""
+
+msgid "Wait for the heart icon to appear or click the Breeding Mountain or Ultra Breeding Tree, click "incubate" and then say "Yes" to the speed up."
+msgstr ""
+
+msgid "Nice! That egg looks promising!"
+msgstr ""
+
+msgid "Speed up Flame & Terra hatching"
+msgstr ""
+
+msgid "Speed up hatch to get new Dragons faster!"
+msgstr ""
+
+msgid "Click Breeding Mountain or Ultra Breeding Tree, click "hatch" and then say "Yes" to the speed up"
+msgstr ""
+
+msgid "Great! That egg looks promising."
+msgstr ""
+
+msgid "Place Flame & Terra hybrid"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select a habitat that matches one of the elements of the dragon"
+msgstr ""
+
+msgid "Clear two bushes"
+msgstr ""
+
+msgid "You gain xp and get more space for dragons by clearing obstacles "
+msgstr ""
+
+msgid "Click a bush. Then choose "clear" from the menu and wait. When the xp icon appears, you can click the tree away"
+msgstr ""
+
+msgid "Well done! Now you can build more."
+msgstr ""
+
+msgid "Visit Deus"
+msgstr ""
+
+msgid "You can make extra Gold by visiting other islands!"
+msgstr ""
+
+msgid "Click Deus the dragon Master on the lower interface and choose "visit". Then collect Gold from up to 5 buildings in Deus' island"
+msgstr ""
+
+msgid "Nice! You can get rich with friends."
+msgstr ""
+
+msgid "Collect from two habitats"
+msgstr ""
+
+msgid "Get Gold from habitats"
+msgstr ""
+
+msgid "When the Gold icon appears over the habitat, click it and earn Gold! The lvl and the amount of Dragons affect your income."
+msgstr ""
+
+msgid "Cha ching! Keep the gold coming."
+msgstr ""
+
+msgid "Build the Sea Habitat"
+msgstr ""
+
+msgid "Building a Sea Habitat will enable you to get Dragons with Sea element"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select Sea"
+msgstr ""
+
+msgid "Nice! Things will go swimmingly from now on."
+msgstr ""
+
+msgid "Get a Sea Dragon egg"
+msgstr ""
+
+msgid "Click "Build", select Dragons and then select Sea."
+msgstr ""
+
+msgid "Speed up the Sea Dragon hatching"
+msgstr ""
+
+msgid "Speed up hatching to get new Dragons faster!"
+msgstr ""
+
+msgid "Click the Hatchery, select "Hatch" and say "Yes" to the speed up."
+msgstr ""
+
+msgid "Wow! What a cool dragon."
+msgstr ""
+
+msgid "Place the Sea Dragon into a habitat"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select a Sea Habitat"
+msgstr ""
+
+msgid "Feed Sea Dragon to lvl 4"
+msgstr ""
+
+msgid "Your Dragon will make more money when it grows!"
+msgstr ""
+
+msgid "Wow! Your Dragon is growing up!"
+msgstr ""
+
+msgid "Build a new Flame Habitat"
+msgstr ""
+
+msgid "Building a Flame Habitat will enable you to get Dragons with Flame element"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select Flame"
+msgstr ""
+
+msgid "Great! Your dragons will love this."
+msgstr ""
+
+msgid "Breed Sea and Flame Dragon"
+msgstr ""
+
+msgid "Getting new Dragons will allow you to breed more combinations!"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Sea and Flame. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Speed up Sea & Flame hatching"
+msgstr ""
+
+msgid "Place the Sea+Flame hybrid"
+msgstr ""
+
+msgid "Build a Terra Habitat"
+msgstr ""
+
+msgid "Building a Terra habitat will enable you to get Dragons with Terra element"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select Terra"
+msgstr ""
+
+msgid "Breed Sea and Terra Dragon"
+msgstr ""
+
+msgid "Getting new Dragons will allow you to breed more exotic dragons!"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Sea and Terra. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Place the Sea+Terra hybrid"
+msgstr ""
+
+msgid "Build a Recruitment Tavern"
+msgstr ""
+
+msgid "You can get a lot more Gold and Food with this Tavern!"
+msgstr ""
+
+msgid "Click "Build", click "Buildings", then "Specials" and then click "Recruitment Tavern". "
+msgstr ""
+
+msgid "Nice! Now invite your friends to help!"
+msgstr ""
+
+msgid "Open Recruitment Tavern"
+msgstr ""
+
+msgid "Get special Dragons by asking your friends to help!"
+msgstr ""
+
+msgid "Click the "Recruitment Tavern", then click "recruitment" on the lower interface. Choose a dragon and ask 3 of your friends to help."
+msgstr ""
+
+msgid "Cool! You can become rich with this!"
+msgstr ""
+
+msgid "Collect from 2 farms"
+msgstr ""
+
+msgid "Collect from two farms during the same session to get more Gold"
+msgstr ""
+
+msgid "When the Food icon appears over the Farm, click it and get food. You can also speed up the growing by clicking the Speed up button and saying "Yes" to the speedup"
+msgstr ""
+
+msgid "Colossal! Your dragons will eat this up."
+msgstr ""
+
+msgid "Collect from 2 habitats"
+msgstr ""
+
+msgid "Collect from two habitats during the same session to get more Gold"
+msgstr ""
+
+msgid "When the Gold icon appears over the Habitat, click it and get gold. You can also collect by clicking the gold button on the lower interface before the gold icon appears."
+msgstr ""
+
+msgid "Build another Farm"
+msgstr ""
+
+msgid "Feed 6 dragons to lvl 4"
+msgstr ""
+
+msgid "Your Dragons will make more money when they grow!"
+msgstr ""
+
+msgid "Clear a big tree"
+msgstr ""
+
+msgid "Click a Big Tree on your island. Then choose "clear" from the menu and wait. When the xp icon appears, you can click the tree away"
+msgstr ""
+
+msgid "Speed up Big Tree clearing"
+msgstr ""
+
+msgid "You can clear obstacles much faster with the speed up!"
+msgstr ""
+
+msgid "Click a Big Tree on your island. Then choose "clear" from the menu. After that select the speed up button on the lower interface and say "Yes" to the speedup."
+msgstr ""
+
+msgid "Collect from 4 habitats"
+msgstr ""
+
+msgid "Get more Gold by collecting more habitats"
+msgstr ""
+
+msgid "Put dragons into a habitat, wait for the Gold icon to appear and collect 4 habitats. The more Dragons you have in a habitat, the more Gold you will get. The higher lvl of dragons will also increase the income."
+msgstr ""
+
+msgid "Nice! You can get a lot with Gold!"
+msgstr ""
+
+msgid "Build a Nature Habitat"
+msgstr ""
+
+msgid "Building a Nature Habitat will enable you to get Dragons with Nature element"
+msgstr ""
+
+msgid "Click "Build", click on the habitats button, and click on the Nature Habitat button"
+msgstr ""
+
+msgid "Nice, how green!"
+msgstr ""
+
+msgid "Grow Catepillar Lilies"
+msgstr ""
+
+msgid "Click a Farm, then click "Grow food" button, select "Catepillar Lily" and wait."
+msgstr ""
+
+msgid "Get a Nature Dragon egg"
+msgstr ""
+
+msgid "Click "Build", select Dragons and then select Nature"
+msgstr ""
+
+msgid "Speed up Nature hatching"
+msgstr ""
+
+msgid "Speed up breeding to get new Dragons faster!"
+msgstr ""
+
+msgid "Click "Hacthery", click "hatch" and then say "Yes" to the speed up"
+msgstr ""
+
+msgid "Place Nature in habitat"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select Nature Habitat"
+msgstr ""
+
+msgid "Feed Nature Dragon to lvl 4"
+msgstr ""
+
+msgid "Breed Nature with Flame"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Nature and Flame. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Place the Nature+Flame hybrid"
+msgstr ""
+
+msgid "Build a Dragon Market"
+msgstr ""
+
+msgid "Get more Gold and Food with the help of your friends"
+msgstr ""
+
+msgid "Click "Build", then click "Specials" and select "Dragon Market""
+msgstr ""
+
+msgid "Yey! You can get rich with this."
+msgstr ""
+
+msgid "Ask help for Dragon Market"
+msgstr ""
+
+msgid "Aks your friends to help to get more Gold and Food"
+msgstr ""
+
+msgid "Click the Dragon Market and select Food or Gold. Then ask your friends to help!"
+msgstr ""
+
+msgid "Nice! Enjoy the wealth."
+msgstr ""
+
+msgid "Expand to make more room for your new Dragons and buildings"
+msgstr ""
+
+msgid "Click "Build", select "Expand" and choose to get it with either Gold or Gems. Then select the expansion slot you want and click it."
+msgstr ""
+
+msgid "Amazing! So much space for new dragons."
+msgstr ""
+
+msgid "Clear 3 small rocks"
+msgstr ""
+
+msgid "Click a small rock. Then choose "clear" from the menu. After that select the speed up button and say "Yes" to the speedup."
+msgstr ""
+
+msgid "Breed Nature and Terra"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Nature and Terra. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Place Nature+Terra hybrid in habitat"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select Nature or Terra Habitat"
+msgstr ""
+
+msgid "Buy another Farm"
+msgstr ""
+
+msgid "Feed 9 dragons to lvl 4"
+msgstr ""
+
+msgid "Breed Nature and Sea"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Nature and Sea. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Place Nature+Sea hybrid in habitat"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select Nature or Sea Habitat"
+msgstr ""
+
+msgid "Clear a Medium Rock"
+msgstr ""
+
+msgid "Click a medium rock. Then choose "clear" from the menu. After that select the speed up button and say "Yes" to the speedup."
+msgstr ""
+
+msgid "Upgrade a Farm"
+msgstr ""
+
+msgid "You can get more food by upgrading your Farms"
+msgstr ""
+
+msgid "Click a Farm, then choose "upgrade" and click the Upgrade button in the pop-up"
+msgstr ""
+
+msgid "Nice! Dragons love food."
+msgstr ""
+
+msgid "Grow Unicorn Horns"
+msgstr ""
+
+msgid "Click a Farm, then click "Grow food" button, select "Unicorn Horns" and wait."
+msgstr ""
+
+msgid "Collect from Dragon Market"
+msgstr ""
+
+msgid "You can get a lot of Gold or Food with the help of your friends"
+msgstr ""
+
+msgid "Click the Dragon Market and select Food or Gold. Then ask your friends to help and wait for the Food/Gold icon to appear and collect."
+msgstr ""
+
+msgid "Well done! Enjoy the wealth."
+msgstr ""
+
+msgid "Upgrade Terra Habitat"
+msgstr ""
+
+msgid "Upgrage your habitats to fit more dragons"
+msgstr ""
+
+msgid "Click the Terra Habitat, select Upgrade and make sure there is room top left of the habitat to expand!"
+msgstr ""
+
+msgid "Nice! Now get breedin'."
+msgstr ""
+
+msgid "Feed a dragon to lvl 10"
+msgstr ""
+
+msgid "Dragons make more money when they grow!"
+msgstr ""
+
+msgid "Great! That dragon is big!"
+msgstr ""
+
+msgid "Expand again"
+msgstr ""
+
+msgid "Build Stadium"
+msgstr ""
+
+msgid "Buy the Stadium to participate in Tournaments and win big prizes"
+msgstr ""
+
+msgid "Click "Build", select "Specials" and then select the "Stadium" and place it on the map."
+msgstr ""
+
+msgid "Cool! Now invite some friends to play with!"
+msgstr ""
+
+msgid "Open the Stadium"
+msgstr ""
+
+msgid "Open your Stadium by inviting friends or with gems so that you can participate in Tournaments and win great prizes!"
+msgstr ""
+
+msgid "Click the Stadium then ask Friends for help or fill positions with gems"
+msgstr ""
+
+msgid "Nice! You're ready to fight!"
+msgstr ""
+
+msgid "Win a tournament"
+msgstr ""
+
+msgid "Win a tournament to get amazing prices!"
+msgstr ""
+
+msgid "Click the Stadium, then click "Enter", choose dragons for battle and start making attacks"
+msgstr ""
+
+msgid "Congrats! You're a winner!"
+msgstr ""
+
+msgid "Build an Electric Habitat"
+msgstr ""
+
+msgid "Building an Electric habitat will enable you to get Dragons with Electric element"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select Electric"
+msgstr ""
+
+msgid "Get an Electric Egg"
+msgstr ""
+
+msgid "Click "Build", select Dragons and then select Electric"
+msgstr ""
+
+msgid "Get Electric dragon"
+msgstr ""
+
+msgid "Hatch an Electric Dragon"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select Electric Habitat"
+msgstr ""
+
+msgid "Feed Electric Dragon to lvl 4"
+msgstr ""
+
+msgid "Breed Electric with Terra"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Electric and Terra. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Place Electric+Terra hybrid"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select Electric or Terra Habitat"
+msgstr ""
+
+msgid "Breed Electric with Flame"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Electric and Flame. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Place Electric+Flame hybrid"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select Electric or Flame Habitat"
+msgstr ""
+
+msgid "Feed a Dragon to lvl 10"
+msgstr ""
+
+msgid "Click a habitat, select a dragon and then start clicking the "feed" button under the dragon image. You can get more food by building new farms."
+msgstr ""
+
+msgid "Win 2nd tournament"
+msgstr ""
+
+msgid "Win a tournament to get amazing prizes!"
+msgstr ""
+
+msgid "Click the Stadium, then click "Enter", choose dragons for combat and start making attacks"
+msgstr ""
+
+msgid "Build new Electric Habitat"
+msgstr ""
+
+msgid "Building a electric habitat will enable you to get Dragons with Electric element"
+msgstr ""
+
+msgid "Breed Electric with Sea"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Electric and Sea. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Place Electric+Sea hybrid"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select Electric or Sea Habitat"
+msgstr ""
+
+msgid "Beat a player"
+msgstr ""
+
+msgid "Enter into the Combat World and win a fellow player to win prizes"
+msgstr ""
+
+msgid "Click the World icon in the lower right interface, then click "Combat World". Click "Choose Dragons" to select your dragon team and then "enter" to combat and start choosing attacks"
+msgstr ""
+
+msgid "Nice! You're on a roll!"
+msgstr ""
+
+msgid "Clear 3 Big Trees"
+msgstr ""
+
+msgid "Click a Big Tree. Then choose "clear" from the menu. After that select the speed up button and say "Yes" to the speedup."
+msgstr ""
+
+msgid "Clear a Huge Rock"
+msgstr ""
+
+msgid "Click a Huge Rock. Then choose "clear" from the menu. After that select the speed up button and say "Yes" to the speedup."
+msgstr ""
+
+msgid "Clear a Giant Rock"
+msgstr ""
+
+msgid "Click a Giant Rock. Then choose "clear" from the menu. After that select the speed up button and say "Yes" to the speedup."
+msgstr ""
+
+msgid "Win the Sea Tournament"
+msgstr ""
+
+msgid "Breed Star with Nature"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Star and Nature. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Win the League 1"
+msgstr ""
+
+msgid "Win a Dragon League to get great prizes"
+msgstr ""
+
+msgid "Build an Ice Habitat"
+msgstr ""
+
+msgid "Building an Ice habitat will enable you to get Dragons with Ice element"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select Ice"
+msgstr ""
+
+msgid "Get an Ice egg"
+msgstr ""
+
+msgid "This ice dragon is a must have in every island"
+msgstr ""
+
+msgid "Click "Build", select Dragons and then select Ice"
+msgstr ""
+
+msgid "Hatch and place an Ice Dragon"
+msgstr ""
+
+msgid "When the egg is ready in the Hatchery, click "hatch" button in the lower interface and then select "place" and select Ice Habitat"
+msgstr ""
+
+msgid "Congrats! Your dragon looks happy."
+msgstr ""
+
+msgid "Feed 16 Dragons to lvl 4"
+msgstr ""
+
+msgid "Breed Ice with Terra"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Ice and Terra. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Win the Emerald Cup"
+msgstr ""
+
+msgid "Win the League 2"
+msgstr ""
+
+msgid "Win a Dragon League to get great prices"
+msgstr ""
+
+msgid "Build a Sea Habitat"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select "Sea""
+msgstr ""
+
+msgid "Breed Ice with Sea"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree, then click "Breed" and select Ice and Sea. Remember you can't breed dragons under the lvl 4."
+msgstr ""
+
+msgid "Win the Nature Tournament"
+msgstr ""
+
+msgid "Build a Big Sea Habitat"
+msgstr ""
+
+msgid "Click "Build", select "Habitats" and then select "Big Sea Habitat""
+msgstr ""
+
+msgid "Build a Terra Crystal"
+msgstr ""
+
+msgid "Get +20% more income per each Dragon with a Terra element by building this Crystal"
+msgstr ""
+
+msgid "Click "Build", select "Crystals" and select "Terra Crystal""
+msgstr ""
+
+msgid "Wow! That looks amazing."
+msgstr ""
+
+msgid "Get Gummy dragon"
+msgstr ""
+
+msgid "Hatch a Gummy Dragon"
+msgstr ""
+
+msgid "Go to "Build", then "Dragons" and choose a Gummy Dragon. Then wait for it to hatch or speed it up with gems."
+msgstr ""
+
+msgid "Great! What a curious creature!"
+msgstr ""
+
+msgid "Get Dandelion dragon"
+msgstr ""
+
+msgid "Hatch a Dandelion Dragon"
+msgstr ""
+
+msgid "Go to "Build", then "Dragons" and choose a Dandelion Dragon. Then wait for it to hatch or speed it up with gems."
+msgstr ""
+
+msgid "Great! What a charming creature!"
+msgstr ""
+
+msgid "Build a Metal Habitat"
+msgstr ""
+
+msgid "Building a metal habitat will enable you to get Dragons with Metal element"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select Metal"
+msgstr ""
+
+msgid "Get a Metal egg"
+msgstr ""
+
+msgid "This metal dragon is a must have in every island"
+msgstr ""
+
+msgid "Click "Build", select Dragons and then select Metal"
+msgstr ""
+
+msgid "Get Cool Fire Dragon"
+msgstr ""
+
+msgid "Hatch a Cool Fire Dragon"
+msgstr ""
+
+msgid "Click the Breeding Mountain or Ultra Breeding Tree and breed dragons until you get the desired result"
+msgstr ""
+
+msgid "Great! You will love this dragon!"
+msgstr ""
+
+msgid "Build a Big Nature Habitat"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select Nature"
+msgstr ""
+
+msgid "Win the Electric Tournament"
+msgstr ""
+
+msgid "Win the League 4"
+msgstr ""
+
+msgid "Build Huge Treat Farm"
+msgstr ""
+
+msgid "Go to "Build", select Buildings and then select Farms"
+msgstr ""
+
+msgid "Build a Legend Habitat"
+msgstr ""
+
+msgid "Building a legend habitat will enable you to get Dragons with Legend element"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select Legend"
+msgstr ""
+
+msgid "Get 10 Dragons to lvl 10"
+msgstr ""
+
+msgid "Wow! Your Dragons are grown up!"
+msgstr ""
+
+msgid "Get Armadillo dragon"
+msgstr ""
+
+msgid "Hatch an Armadillo Dragon"
+msgstr ""
+
+msgid "Enter Breeding Mountain and breed dragons until you get the desired result or get it from "Build" -> "Dragons""
+msgstr ""
+
+msgid "Great! What a cool dragon."
+msgstr ""
+
+msgid "Get 25 Dragons"
+msgstr ""
+
+msgid "Get 25 dragons in you park to get more Gold and admiration!"
+msgstr ""
+
+msgid "Breed 25 dragons by buying Eggs and breeding dragons"
+msgstr ""
+
+msgid "Colossal! You're a true Dragon Master now!"
+msgstr ""
+
+msgid "Build Flame Crystal"
+msgstr ""
+
+msgid "Get +20% more income per each Dragon with a Flame element by building this Crystal"
+msgstr ""
+
+msgid "Click "Build", select "Crystals" and select "Flame Crystal""
+msgstr ""
+
+msgid "Build a Big Electric Habitat"
+msgstr ""
+
+msgid "Building an electric habitat will enable you to get Dragons with Electric element"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select "Electric""
+msgstr ""
+
+msgid "Buy the first island"
+msgstr ""
+
+msgid "Complete all the expansions in the first island"
+msgstr ""
+
+msgid "Win the Sapphire Cup"
+msgstr ""
+
+msgid "Build a Dark Habitat"
+msgstr ""
+
+msgid "Building a dark habitat will enable you to get Dragons with Dark element"
+msgstr ""
+
+msgid "Click "Build", select Habitats and then select Dark"
+msgstr ""
+
+msgid "Get a Dark egg"
+msgstr ""
+
+msgid "This dark dragon is a must have in every island"
+msgstr ""
+
+msgid "Go to Build, select Dragons and then select Dark"
+msgstr ""
+
+msgid "Get Medieval dragon"
+msgstr ""
+
+msgid "Hatch a Medieval Dragon"
+msgstr ""
+
+msgid "Enter Breeding Mountain or Ultra Breeding Tree and breed dragons until you get the desired result or get it from "Build""
+msgstr ""
+
+msgid "Great! Impressive dragon!"
+msgstr ""
+
+msgid "Build a Temple"
+msgstr ""
+
+msgid "Build a temple to get your Dragons to higher level immediately"
+msgstr ""
+
+msgid "Go to "Build", click "Buildings", then "Temples" and choose the one you want"
+msgstr ""
+
+msgid "Nice! Your dragons will lvl up!"
+msgstr ""
+
+msgid "Get a lvl 15 Dragon"
+msgstr ""
+
+msgid "Feed you Dragon to lvl 15 to get more Gold and unlock new attacks"
+msgstr ""
+
+msgid "Wow! Your Dragon is big now!"
+msgstr ""
+
+msgid "Get Mercury dragon"
+msgstr ""
+
+msgid "Hatch a Mercury Dragon"
+msgstr ""
+
+msgid "Enter Breeding Mountain and breed dragons until you get the desired result"
+msgstr ""
+
+msgid "Win the League 6"
+msgstr ""
+
+msgid "wow! You're a winner."
+msgstr ""
+
+msgid "Buy 2nd Island"
+msgstr ""
+
+msgid "Unlock all the expansion in 1 Island to unlock the 2nd Island"
+msgstr ""
+
+msgid "Click "Build", select "2nd Island" and choose to get it with either Gold or Gems. Then select the expansion slot you want and click it."
+msgstr ""
+
+msgid "Build a Big Ice Habitat"
+msgstr ""
+
+msgid "Building an ice habitat will enable you to get Dragons with Ice element"
+msgstr ""
+
+msgid "Build Sea Crystal"
+msgstr ""
+
+msgid "Get +20% more income per each Dragon with a Sea element by building this Crystal"
+msgstr ""
+
+msgid "Click "Build", select "Crystals" and select "Sea Crystal""
+msgstr ""
+
+msgid "Get three lvl 15 Dragons"
+msgstr ""
+
+msgid "Feed you Dragons to lvl 15 to get more Gold and unlock new attacks"
+msgstr ""
+
+msgid "Great. What a big dragon!"
+msgstr ""
+
+msgid "Get Gold dragon"
+msgstr ""
+
+msgid "Hatch a Gold Dragon"
+msgstr ""
+
+msgid "Great! Impressive dragon."
+msgstr ""
+
+msgid "Win the Dark Tournament"
+msgstr ""
+
+msgid "Build a Big Metal Habitat"
+msgstr ""
+
+msgid "Build Nature Crystal"
+msgstr ""
+
+msgid "Get +20% more income per each Dragon with an Nature element by building this Crystal"
+msgstr ""
+
+msgid "Click "Build", select "Crystals" and select "Nature Crystal""
+msgstr ""
+
+msgid "Expand 2 Island"
+msgstr ""
+
+msgid "Get 30 Dragons"
+msgstr ""
+
+msgid "Get 30 dragons in you park to get more Gold and admiration!"
+msgstr ""
+
+msgid "Breed 30 dragons by buying Eggs and breeding dragons"
+msgstr ""
+
+msgid "Get Jade dragon"
+msgstr ""
+
+msgid "Hatch a Jade Dragon"
+msgstr ""
+
+msgid "Click "Build", then "Dragons" and choose an Jade Dragon. "
+msgstr ""
+
+msgid "Build another Temple"
+msgstr ""
+
+msgid "Build another temple to get your Dragons to higher level immediately"
+msgstr ""
+
+msgid "Click "Build", click "Temples" and choose the one you want"
+msgstr ""
+
+msgid "Build a Big Dark Habitat"
+msgstr ""
+
+msgid "Get 2 Dragons to lvl 20"
+msgstr ""
+
+msgid "Feed 2 Dragons to lvl 20 to get more Gold and unlock new attacks"
+msgstr ""
+
+msgid "Win the League 8"
+msgstr ""
+
+msgid "Cool! You're a winner!"
+msgstr ""
+
+msgid "Get Vampire dragon"
+msgstr ""
+
+msgid "Hatch a Vampire Dragon"
+msgstr ""
+
+msgid "Go to "Build", then "Dragons" and choose an Vampire Dragon. Then wait for it to hatch or speed up with gems."
+msgstr ""
+
+msgid "Win the Diamond Cup"
+msgstr ""
+
+msgid "Build Electric Crystal"
+msgstr ""
+
+msgid "Get +20% more income per each Dragon with an Electric element by building this Crystal"
+msgstr ""
+
+msgid "Click "Build", select "Crystals" and select "Electric Crystal""
+msgstr ""
+
+msgid "Get 2 Dragons to lvl 25"
+msgstr ""
+
+msgid "Feed 2 Dragons to lvl 25 to get more Gold and unlock new attacks"
+msgstr ""
+
+msgid "Get Pirate dragon"
+msgstr ""
+
+msgid "Hatch a Pirate Dragon"
+msgstr ""
+
+msgid "Click "Build", then "Dragons" and choose a Pirate Dragon. Then wait for it to hatch or speed up with gems."
+msgstr ""
+
+msgid "Buy 3rd Island"
+msgstr ""
+
+msgid "Unlock all the expansion in 3 Islands to unlock the 4th Island"
+msgstr ""
+
+msgid "Click "Build", select "3rd Island" and choose to get it with either Gold or Gems. Then select the expansion slot you want and click it."
+msgstr ""
+
+msgid "Build an Ice Crystal"
+msgstr ""
+
+msgid "Get +20% more income per each Dragon with an Ice element by building this Crystal"
+msgstr ""
+
+msgid "Click "Build", select "Crystals" and select "Ice Crystal""
+msgstr ""
+
+msgid "Build a Metal Crystal"
+msgstr ""
+
+msgid "Get +20% more income per each Dragon with an Metal element by building this Crystal"
+msgstr ""
+
+msgid "Click "Build", select "Crystals" and select "Metal Crystal""
+msgstr ""
+
+msgid "Get Carnivore dragon"
+msgstr ""
+
+msgid "Hatch a Carnivore Dragon"
+msgstr ""
+
+msgid "Go to "Build", then "Dragons" and choose a Carnivore Dragon. Wait for it to hatch or speed up with gems."
+msgstr ""
+
+msgid "Great! That Dragon looks great!"
+msgstr ""
+
+msgid "Win the Sea Tournament Lv. 2"
+msgstr ""
+
+msgid "Get Penguin dragon"
+msgstr ""
+
+msgid "Hatch a Penguin Dragon"
+msgstr ""
+
+msgid "Click "Build", then "Dragons" and choose a Penguin Dragon. Wait for it to hatch or speed up with gems. "
+msgstr ""
+
+msgid "Great! What a cute dragon!"
+msgstr ""
+
+msgid "Build a Dark Crystal"
+msgstr ""
+
+msgid "Get +20% more income per each Dragon with an Dark element by building this Crystal"
+msgstr ""
+
+msgid "Click "Build", select "Crystals" and select "Dark Crystal""
+msgstr ""
+
+msgid "Build a Legend Crystal"
+msgstr ""
+
+msgid "Get +20% more income per each Dragon with an Legend element by building this Crystal"
+msgstr ""
+
+msgid "Click "Build", select "Crystals" and select "Legend Crystal""
+msgstr ""
+
+msgid "Buy 4th Island"
+msgstr ""
+
+msgid "Click "Build", select "4th Island" and choose to get it with either Gold or Gems. Then select the expansion slot you want and click it."
+msgstr ""
+
+msgid "Get Legendary dragon"
+msgstr ""
+
+msgid "Hatch a Legendary Dragon"
+msgstr ""
+
+msgid "Click "Build", then "Dragons" and choose a Legendary Dragon. Wait for it to hatch or speed up with gems."
+msgstr ""
+
+msgid "Congrats! That dragon is incredible!"
+msgstr ""
+
+msgid "Get 2 Dragons to lvl 30"
+msgstr ""
+
+msgid "Feed 2 Dragons to lvl 30 to get more Gold and unlock new attacks"
+msgstr ""
+
+msgid "Win the League 10"
+msgstr ""
+
+msgid "Nice! You're a winner!"
+msgstr ""
+
+msgid "Get Crystal Dragon"
+msgstr ""
+
+msgid "Hatch a Crystal Dragon"
+msgstr ""
+
+msgid "Click "Build", then "Dragons" and choose a Crystal Dragon. "
+msgstr ""
+
+msgid "Amazing dragon!"
+msgstr ""
+
+msgid "Get Wind Dragon"
+msgstr ""
+
+msgid "Hatch a Wind Dragon"
+msgstr ""
+
+msgid "Click "Build", then "Dragons" and choose a Wind Dragon. "
+msgstr ""
+
+msgid "Rename a dragon"
+msgstr ""
+
+msgid "Personalize your dragons with unique and fun names!"
+msgstr ""
+
+msgid "Click a habitat and select a dragon. Click the pencil icon on the right corner of the dragon picture and change the name. When ready, click the floppy disk icon that has replaced the pencil and you name will be saved."
+msgstr ""
+
+msgid "Nice! Your dragon can be proud of its name."
+msgstr ""
+
+msgid "Remove a farm"
+msgstr ""
+
+msgid "Remove a farm to practice clearing objects!"
+msgstr ""
+
+msgid "Click the "Multi Tool" arrow icon in the lower interface, then select "remove". A red cross will appear. Click a farm and say "yes" to the remove confirmation."
+msgstr ""
+
+msgid "Well done!"
+msgstr ""
+
+msgid "Feed another dragon to level 4"
+msgstr ""
+
+msgid "You don't have any building of this kind to collect."
+msgstr ""
+
+msgid "Egg not finished yet!"
+msgstr ""
+
+msgid "You don't have #0# in your Hatchery"
+msgstr ""
+
+msgid "You don't have the right egg in your Hatchery"
+msgstr ""
+
+msgid "You don't have any habitats for #0# dragons. Build one to place this dragon."
+msgstr ""
+
+msgid "You don't have dragons with #0# in the Hatchery."
+msgstr ""
+
+msgid "You don't have enough resources to build the #0#.\nDo you want to get more for free?"
+msgstr ""
+
+msgid "You have to be level #0# to build #1#"
+msgstr ""
+
+msgid "You have reached the limit for #0#. Level up to build more."
+msgstr ""
+
+msgid "You have reached the limit for #0#."
+msgstr ""
+
+msgid "You do not have any buildings to upgrade at this time."
+msgstr ""
+
+msgid "You are not high enough level to upgrade at this time."
+msgstr ""
+
+msgid "You do not have enough resources to upgrade this building."
+msgstr ""
+
+msgid "You have no combats left!"
+msgstr ""
+
+msgid "You have no dragons to fight with!"
+msgstr ""
+
+msgid "You have no available dragons to fight with!"
+msgstr ""
+
+msgid "You don't have #0# ready to breed."
+msgstr ""
+
+msgid "All of your breeding buildings are currently busy!"
+msgstr ""
+
+msgid "You don't have a breeding building!"
+msgstr ""
+
+msgid "Break all pieces to reveal the secret picture and defeat the #0#!"
+msgstr ""
+
+msgid "Break all pieces to reveal the secret picture and claim "
+msgstr ""
+
+msgid "Complete all "
+msgstr ""
+
+msgid "Beat the Dragon!"
+msgstr ""
+
+msgid "Fight now! "
+msgstr ""
+
+msgid "SEND GIFT!"
+msgstr ""
+
+msgid "INVITE FRIENDS!"
+msgstr ""
+
+msgid "Ready in"
+msgstr ""
+
+msgid "Speed up"
+msgstr "Acelerar"
+
+msgid "Complete the quest and get the "
+msgstr ""
+
+msgid "BUY ALL\n"
+msgstr ""
+
+msgid "BREAKING NEWS!"
+msgstr ""
+
+msgid "NEW TOURNAMENT ARENA"
+msgstr ""
+
+msgid "NEW DRAGON MARKET"
+msgstr ""
+
+msgid "#0# is DEFEATED"
+msgstr "#0# está DERROTADO"
+
+msgid "RECRUIT"
+msgstr ""
+
+msgid "FILL ALL"
+msgstr ""
+
+msgid "Fill for #0#"
+msgstr ""
+
+msgid "You've reached the maximum number of selected dragons. Unselect one first by clicking on it"
+msgstr ""
+
+msgid "Dragon must be above level #0# to be eligible for training"
+msgstr ""
+
+msgid "This dragon is currently busy"
+msgstr ""
+
+msgid "This dragon is injured. You need to heal him first"
+msgstr ""
+
+msgid "Choose a dragon"
+msgstr ""
+
+msgid "You have to choose a dragon first"
+msgstr ""
+
+msgid "gem"
+msgstr ""
+
+msgid "experience"
+msgstr ""
+
+msgid "candies"
+msgstr ""
+
+msgid "candy"
+msgstr ""
+
+msgid "Dragon picker"
+msgstr "Elige dragones"
+
+msgid "Not enough space!"
+msgstr ""
+
+msgid "There is not enough room in your habitats to place this dragon. Keep playing to upgrade your habitats!"
+msgstr ""
+
+msgid "Gift Calendar"
+msgstr ""
+
+msgid "REDEEM NOW"
+msgstr ""
+
+msgid "REDEEM A FACEBOOK GIFT CARD"
+msgstr ""
+
+msgid "*Gems are added to your account after reloading the game"
+msgstr ""
+
+msgid "INVITE FRIENDS TO GET EXCLUSIVE DRAGONS! THE MORE FRIENDS YOU INVITE, THE MORE CHANCES TO WIN THE THREE DRAGONS."
+msgstr ""
+
+msgid "Select none"
+msgstr "No seleccionar ninguno"
+
+msgid "Select all"
+msgstr ""
+
+msgid "#0# out of #1# friends"
+msgstr "#0# de #1# amigos"
+
