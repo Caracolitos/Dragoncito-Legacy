@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'org.localflash.viewer'
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+    defaultConfig {
+        applicationId 'org.localflash.viewer.isla'
+        minSdk 24
+        targetSdk 35
+        versionCode 100
+        versionName '1.0.0'
+    }
+    sourceSets { main.assets.srcDirs = [file('../../app')] }
+}
+dependencies {}

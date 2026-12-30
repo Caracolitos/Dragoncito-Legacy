@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; worker-src 'self' blob:">
+<title>Legacy local</title><link rel="stylesheet" href="/app/viewer.css">
+<script src="/app/viewer.js" defer></script><script src="/app/catalog.js" defer></script><script src="/app/dependencies.js" defer></script><script src="/app/runtime.js" defer></script><script src="/app/engine.js" defer></script></head>
+<body><main id="layout"><section id="stage"><p id="empty">Abre una carpeta, elige un archivo o inicia un proyecto guardado.</p></section><aside>
+<header><span class="version">FLASH LOCAL · 0.17.0</span><button id="expand" type="button">Ampliar</button></header>
+<details id="catalogbox" open><summary>Catálogo local <span id="catalog-total"></span></summary>
+<p id="catalog-status" role="status">Esperando selección de Android…</p>
+<div class="filters"><input id="catalog-query" type="search" placeholder="Buscar por ruta o nombre" aria-label="Buscar archivos"><select id="catalog-type" aria-label="Tipo de archivo"><option value="all">Todos</option><option value="swf">SWF</option><option value="image">Imágenes</option><option value="data">Datos</option></select></div>
+<div class="controls"><button id="catalog-prev" disabled>Anterior</button><span id="catalog-page"></span><button id="catalog-next" disabled>Siguiente</button></div>
+<ul id="catalog-list"></ul>
+<div class="controls"><button id="catalog-back" hidden>Volver al catálogo</button><button id="catalog-refresh">Actualizar</button></div>
+<details id="batchbox"><summary>Inspección por lotes</summary><p>Analiza SWF coincidentes con la búsqueda, sin reproducirlos. Procesamiento secuencial y cancelable.</p>
+<label for="batch-start">Comenzar desde el archivo</label><input id="batch-start" type="number" value="1" min="1" max="10000">
+<label for="batch-limit">Máximo por lote</label><select id="batch-limit"><option value="25">25</option><option value="100" selected>100</option><option value="250">250</option><option value="1000">1.000</option><option value="2000">2.000</option></select>
+<div class="controls"><button id="batch-run" disabled>Inspeccionar lote</button><button id="batch-stop" disabled>Cancelar</button></div><progress id="batch-progress" value="0" max="1"></progress><p id="batch-state" role="status">Sin lote ejecutado.</p><div id="batch-summary" class="results"></div><ul id="batch-list"></ul><button id="batch-copy" disabled>Mostrar informe del lote</button><textarea id="batch-report" rows="6" hidden readonly></textarea></details>
+</details>
+<h1 id="name">Sin archivo</h1><p id="state" role="status">Sin archivo seleccionado</p>
+<div id="metadata" class="metadata" aria-live="polite">Esperando archivo.</div>
+<details id="basebox" hidden><summary>Base de rutas relativas</summary>
+<label for="basemode">Buscar dependencias desde</label><select id="basemode"><option value="automatic">Automática de Ruffle</option><option value="file">Carpeta del SWF</option><option value="root">Raíz de la selección (datos/imágenes)</option></select><p id="basepath"></p>
+<label for="docmode">Contexto del documento</label><select id="docmode"><option value="isolated">Visor aislado</option><option value="root">Raíz local seleccionada</option><option value="file">Carpeta local del SWF</option></select><p id="docpath"></p>
+<button id="applybase" type="button">Aplicar y recargar</button>
+<div class="profile"><label for="profile-name">Perfil de rutas</label><input id="profile-name" maxlength="60" placeholder="Nombre del perfil"><div class="controls"><button id="profile-save">Guardar perfil</button><button id="profile-delete" disabled>Eliminar perfil</button></div><select id="profile-list" aria-label="Perfiles guardados"><option value="">Elegir perfil</option></select><p id="profile-status" role="status"></p></div></details>
+<div class="controls"><button id="toggle" disabled>Reproducir</button><button id="restart" disabled>Reiniciar</button><button id="save-session" disabled>Guardar informe</button></div>
+<p id="session-feedback" role="status"></p>
+<div class="counts"><div><strong id="ok">0</strong><span>Leídas</span></div><div><strong id="missing">0</strong><span>Ausentes</span></div><div><strong id="blocked">0</strong><span>Bloqueadas</span></div></div>
+<details id="runtimebox" open><summary>Ejecución y compatibilidad</summary>
+<div id="runtime-state" class="results" role="status">Esperando diagnóstico…</div>
+<label for="runtime-engine">Motor Flash</label><select id="runtime-engine"><option value="nightly">Ruffle 0.9.0 nightly (nuevo)</option><option value="stable">Ruffle 0.8.0 estable</option></select>
+<label for="runtime-fonts">Fuentes genéricas</label><select id="runtime-fonts"><option value="builtin">Predeterminadas del motor</option><option value="local">Local Sans / Serif / Mono</option></select>
+<label for="runtime-renderer">Renderizador preferido</label><select id="runtime-renderer"><option value="auto">Automático</option><option value="wgpu-webgl">WGPU-WebGL</option><option value="webgl">WebGL</option><option value="canvas">Canvas</option></select>
+<label for="runtime-quality">Calidad</label><select id="runtime-quality"><option value="auto">Automática</option><option value="low">Baja</option><option value="medium">Media</option><option value="high">Alta</option></select>
+<label for="runtime-logLevel">Nivel del motor</label><select id="runtime-logLevel"><option value="error">Errores</option><option value="warn">Advertencias y errores</option><option value="info">Información</option><option value="debug">Depuración</option></select>
+<label class="trace-check"><input type="checkbox" id="runtime-trace"> Capturar trazas ActionScript</label>
+<div class="controls"><button id="runtime-apply">Aplicar y reiniciar</button><button id="runtime-reset">Restablecer</button></div>
+<div class="controls"><select id="runtime-filter" aria-label="Filtrar ejecución"><option value="all">Todos los mensajes</option><option value="issues">Incidencias</option><option value="unsupported">No compatible</option><option value="avm-error">AVM / ActionScript</option><option value="renderer">Renderizador</option><option value="font">Fuentes</option><option value="load-error">Errores de carga</option><option value="as-trace">Trazas AS</option></select><button id="runtime-refresh">Actualizar</button></div>
+<ul id="runtime-list"></ul><p>Preferencias globales del visor. No se altera el SWF. Los mensajes visibles pueden ser advertencias no fatales. Revisa los datos antes de exportar.</p></details>
+<details id="dependencybox" open><summary>Mapa de dependencias (<span id="graph-count">0</span>)</summary>
+<div id="graph-session" class="results">Abre un documento para observar sus solicitudes.</div>
+<div id="graph-summary" class="graph-summary"></div>
+<div class="filters"><select id="graph-filter" aria-label="Filtrar mapa"><option value="all">Todas las solicitudes</option><option value="problems">Con incidencias</option><option value="local">Archivos locales</option><option value="shared">Compartidas con otros documentos</option></select><input id="graph-query" type="search" placeholder="Buscar dependencia" aria-label="Buscar dependencia"></div>
+<ul id="graph-list"></ul><div class="controls"><button id="graph-refresh">Actualizar mapa</button><button id="graph-copy">Ver JSON del mapa</button></div><textarea id="graph-report" hidden readonly rows="8"></textarea>
+<p>La relación es documento–solicitud observada, no una traza del código interno. Las coincidencias en el catálogo se muestran sin crear alias ni respuestas de servicios.</p></details>
+<details id="structurebox" hidden><summary>Inspección SWF</summary><p>Analiza cabecera y etiquetas sin extraer contenido.</p><button id="inspect" type="button">Inspeccionar</button><div id="structure" class="results" role="status">Sin inspección.</div></details>
+<details id="performancebox"><summary>Rendimiento</summary><p>Cadencia del navegador, no FPS reales del SWF.</p><button id="measure">Medir 5 segundos</button><div id="performance-result" class="results" role="status">Sin medición.</div></details>
+<details id="resourcebox"><summary>Dependencias observadas (<span id="resourcecount">0</span>)</summary><div class="filters"><select id="resourcefilter" aria-label="Filtrar dependencias"><option value="all">Todas</option><option value="problems">Último resultado no satisfactorio</option><option value="local">Archivos locales</option></select><input id="resourcequery" type="search" placeholder="Buscar ruta" aria-label="Buscar ruta"></div><ul id="resourcelist"></ul></details>
+<details id="missingbox"><summary>Archivos ausentes únicos (<span id="uniquecount">0</span>)</summary><ul id="uniquelist"></ul></details><details><summary>Registro de carga</summary><ol id="log"></ol></details>
+<details id="historybox"><summary>Informes guardados (<span id="historycount">0</span>)</summary><p>Se guardan en el teléfono; no incluyen archivos.</p><div id="historylist"></div><textarea id="saved-report" aria-label="Informe guardado" readonly rows="6" hidden></textarea><div class="controls"><button id="select-saved" hidden>Seleccionar texto</button><button id="clear-history" disabled>Borrar historial</button></div></details>
+<details id="reportbox"><summary>Informe copiable</summary><p>Selecciona el texto para copiarlo. No incluye contenido del SWF.</p><textarea id="report" aria-label="Informe" readonly rows="7"></textarea><button id="copy">Seleccionar informe</button><p>Usa EXPORTAR en la barra de Android para guardar el JSON consolidado.</p></details>
+</aside><button id="restore" type="button" hidden>Mostrar registro</button></main></body></html>

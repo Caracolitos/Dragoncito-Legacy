@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; frame-src 'self'; base-uri 'self'">
+<title>Dragon City Legacy</title>
+<link rel="stylesheet" href="/app/legacy/home.css">
+<script src="/app/legacy/session.js" defer></script>
+<script src="/app/legacy/launch-vars.js" defer></script>
+<script src="/app/engine.js" defer></script>
+<link rel="stylesheet" href="/app/legacy/panels.css">
+<script src="/app/legacy/home.js" defer></script>
+<script src="/app/legacy/panels.js" defer></script>
+<link rel="stylesheet" href="/app/legacy/island.css">
+<script src="/app/legacy/island.js" defer></script>
+<link rel="stylesheet" href="/app/legacy/launch.css">
+<script src="/app/legacy/gestures.js" defer></script>
+<script src="/app/legacy/developer.js" defer></script>
+<script src="/app/legacy/launch.js" defer></script>
+</head><body>
+<main id="home">
+ <nav id="quick" hidden><button id="saves" data-icon="book">Partidas</button><button id="settings" data-icon="gear">Ajustes</button></nav>
+ <div id="center">
+  <h1>Dragon City <b>Legacy</b></h1>
+  <section id="setup">
+   <img class="crest1" src="/app/legacy/emblem.png" alt="">
+   <h2 id="welcome">Bienvenido</h2>
+   <p id="message" role="status">Preparando el juego…</p>
+   <progress id="scan" aria-label="Buscando archivos"></progress>
+   <button id="choose" data-icon="folder" class="primary" hidden>Seleccionar carpeta del juego</button>
+  </section>
+  <section id="menu" hidden>
+   <div id="profiles">
+    <span class="heroIcon"><img id="avatar" src="/app/legacy/emblem.png" alt=""></span>
+    <div id="newname"><label for="name">Nombre</label><input id="name" placeholder="Domador" maxlength="24" autocomplete="off" spellcheck="false"></div>
+    <select id="profile" aria-label="Seleccionar partida" hidden></select>
+    <span id="levelChip" hidden></span>
+    <button id="add" aria-label="Nueva partida" hidden>+</button>
+    <button id="cancel" aria-label="Cancelar" hidden>×</button>
+   </div>
+   <button id="play" class="primary" data-icon="play">Jugar</button>
+   <div id="extras"><button id="land" data-icon="isle">Mi isla</button><button id="arena" data-icon="cup">Torneos</button><button id="challenge" data-icon="bolt">Desafíos</button><button id="market" data-icon="market">Mercado</button></div>
+   <p id="receipt" role="status" hidden>Huevo en la Torre Nidal. Pulsa Jugar para continuar.</p>
+  </section>
+ </div>
+ <button id="admin" hidden data-icon="tools">Desarrollador</button>
+</main>
+<dialog id="options1" aria-labelledby="optionTitle">
+ <div class="spread"><h2 id="optionTitle">Ajustes</h2><button id="closeOptions" aria-label="Cerrar ajustes">×</button></div>
+ <div id="prefBody"><div id="prefTabs"></div><div id="prefContent">
+  <section data-pref="game">
+   <label>Idioma del juego<select id="lang"><option value="es">Español</option><option value="en">English</option></select></label>
+   <label>Pantalla completa<input type="checkbox" id="full1"></label>
+   <label>Zoom con dos dedos<input type="checkbox" id="pinch1"></label>
+   <label>Sensibilidad<select id="speed1"><option value="0.7">Suave</option><option value="1">Normal</option><option value="1.45">Rápida</option></select></label>
+   <p>Separa los dedos para acercar y júntalos para alejar. Arrastra con un dedo para recorrer la isla.</p>
+  </section>
+  <section data-pref="av" hidden>
+   <label>Música de la isla<input type="checkbox" id="music1"></label>
+   <label>Efectos de sonido<input type="checkbox" id="fx1"></label>
+   <label>Volumen del juego<input type="range" id="volume1" min="0" max="100" step="5"></label>
+   <label>Calidad gráfica<select id="quality1"><option value="low">Baja</option><option value="medium">Media</option><option value="high">Alta</option></select></label>
+   <label>Reducir animaciones<input type="checkbox" id="reduced1"></label>
+   <p>La calidad baja reduce la carga gráfica. Los cambios de audio y calidad se aplican al abrir la isla.</p>
+  </section>
+  <section data-pref="files" hidden>
+   <h3>Archivos del juego</h3>
+   <p id="infoFiles" role="status"></p>
+   <button id="verify1" data-icon="check">Verificar archivos</button>
+   <button id="change" data-icon="folder">Cambiar carpeta</button>
+   <p>Selecciona la carpeta del juego con los archivos SWF y sus recursos descomprimidos. Los archivos originales se conservan intactos.</p>
+  </section>
+  <section data-pref="saves" hidden>
+   <h3>Partidas en este dispositivo</h3>
+   <p id="infoSaves"></p>
+   <button id="openSaves" data-icon="book">Copiar o importar</button>
+   <button id="create1" data-icon="plus">Crear partida</button>
+   <p>Guarda una copia antes de borrar datos o cambiar de teléfono.</p>
+  </section>
+  <section data-pref="about" hidden>
+   <h3>Dragon City Legacy</h3><p>Versión 1.0.0 · Android</p>
+   <p>Juego original de Socialpoint. Adaptación local de Dragon City Legacy. Reproducción Flash con Ruffle y ejecución local con Pyodide.</p>
+   <p>Los recursos se leen desde tu carpeta. Las invitaciones y las funciones sociales en línea del juego clásico no están disponibles sin conexión.</p>
+  </section>
+ </div></div>
+</dialog>
+<section id="field" hidden></section>
+<button id="pause" hidden aria-label="Menú de partida"></button>
+<dialog id="pauseBox"><div class="zoomHint">Dos dedos para acercar o alejar · Un dedo para mover</div>
+ <h2 id="title">Partida local</h2>
+ <p id="stats"></p><p id="saved" role="status"></p>
+ <p id="tip">Para colocar un objeto, toca la casilla y vuelve a tocarla cuando se marque en verde.</p>
+ <button id="moveEgg" hidden>Llevar huevo a la Torre Nidal</button>
+ <button id="resume" class="primary">Continuar</button><button id="leave">Volver al inicio</button>
+</dialog>
+<div id="panel" hidden><header><button id="back">‹ Volver</button><strong id="section-title"></strong><span id="balance"></span></header><div id="tabs23" hidden></div><section id="hub" hidden>
+ <div id="feedback" role="status" hidden></div>
+ <main id="content"></main>
+</section></div>
+<dialog id="confirmBox"><h2 id="confirmTitle">Confirmar</h2><p id="confirmText"></p>
+ <form method="dialog"><button id="no" value="cancel" autofocus>Cancelar</button><button class="primary" id="yes" value="accept">Confirmar</button></form></dialog>
+<div id="busy" hidden><img class="crest1" src="/app/legacy/emblem.png" alt=""><progress id="launchBar" aria-label="Preparando el juego"></progress><span id="progress" role="status">Abriendo la partida…</span><button id="interrupt" hidden>Volver al inicio</button></div>
+<p id="warning" role="alert" hidden></p>
+</body></html>
