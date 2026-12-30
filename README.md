@@ -31,6 +31,8 @@ La aplicación funciona sin servidores externos, sin conexión permanente a Inte
 
 Disponible desde la sección [**Releases**](https://github.com/Caracolitos/Dragoncito-Legacy/releases) del repositorio.
 
+Los recursos del juego solicitados: [**Descargar Recursos**](https://github.com/Caracolitos/Dragoncito-Legacy/releases/download/v1.0.0/recursos-swf.zip)
+
 ## Instalación
 
 ### Requisitos
