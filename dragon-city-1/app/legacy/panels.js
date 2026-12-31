@@ -23,7 +23,8 @@ function confirm20(title,msg){
   dlg.onclose=()=>resolve(dlg.returnValue==='accept');dlg.showModal();
  });
 }
-function qty(q){return Number(q).toLocaleString('es-CR');}
+const amountFormat11=new Intl.NumberFormat('es-CR');
+function qty(q){return amountFormat11.format(Number(q));}
 function cost(obj){
  const units={g:'oro',gold:'oro',c:'gemas',cash:'gemas',f:'comida',food:'comida',xp:'XP',x:'XP',points:'puntos'};
  return Object.entries(obj||{}).filter(([k,v])=>units[k]&&v>0).map(([k,v])=>qty(v)+' '+(v===1&&units[k]==='gemas'?'gema':units[k])).join(' · ');
@@ -59,12 +60,12 @@ async function requestPanel(op='view',info={},success=''){
   if(success)feedback(success);
  }finally{window.pendingHub=false;content.inert=false;el('tabs23').inert=false;el('back').disabled=false;}
 }
-async function showHub(sectionName){
+async function showHub(sectionName,recovery=null){
  const titles={saves:'Partidas',admin:'Desarrollador',land:'Mi isla',arena:'Torneos'};
  el('section-title').textContent=titles[sectionName]+(session?' · '+session.opts.name:'');
  el('panel').hidden=false;el('hub').hidden=false;
  if(sectionName==='admin')adminLock();
- else if(sectionName==='saves')savesView();
+ else if(sectionName==='saves')savesView(recovery);
  else await requestPanel();
 }
 
@@ -114,9 +115,10 @@ function adminView(data){
  content.append(box('cols',box('card',node('span','eyebrow','MODO DESARROLLADOR'),section(qty(data.balance)+' gemas'),box('horizontal',kind,amount),preview,apply,undo),history));
 }
 
-function savesView(){
+function savesView(recovery){
+ const full=book.list.length>=12;
  const pick=node('input');pick.id='importFile';pick.type='file';pick.accept='.json,application/json';pick.hidden=true;
- const left=box('card',section('Copia local',session?'Guarda una copia JSON de la partida seleccionada en tu teléfono.':'Elige una partida en el inicio para exportarla.'));
+ const left=box('card',section('Copia local',recovery?'Recuperación de '+recovery.name:session?'Guarda una copia JSON de la partida seleccionada en tu teléfono.':'Elige una partida en el inicio para exportarla.'));
  if(session){
   left.append(section(session.opts.name,'Nivel '+stats.level+' · '+qty(stats.xp)+' XP · '+qty(stats.cash)+' gemas'));
   const prepare=action('Preparar copia',async()=>{
@@ -131,6 +133,10 @@ function savesView(){
   left.append(prepare);
  }
  const right=box('card',section('Importar como otra partida','Selecciona un JSON de jugador compatible o una copia de esta versión. Los informes del visor no contienen la isla.'),pick,action('Elegir archivo JSON',()=>pick.click(),'','chooseSave'));
+ if(full){
+  right.querySelector('#chooseSave').disabled=true;
+  right.prepend(node('p','note23','12 de 12 perfiles ocupados. Importar y restaurar requieren una plaza libre. Puedes exportar las copias sin sobrescribir partidas.'));
+ }
  const reader=async raw=>{
   if(book.list.length>=12)throw new Error('Ya hay doce partidas. No se reemplazó ninguna.');
   let obj;
@@ -157,7 +163,7 @@ function savesView(){
  };
  const root=new LegacySession(catalog,{swf:version,lang:el('lang').value});
  const saved=[...root.files].filter(k=>k.startsWith(root.prefix)&&/^web\/srv\/(\d{6,15})\/\1\.json$/.test(k.slice(root.prefix.length)));
- for(const k of saved.slice(0,12)){
+ for(const k of full?[]:saved.slice(0,12)){
   const f=k.slice(root.prefix.length);
   right.append(action('Importar partida de la carpeta · '+(saved.indexOf(k)+1),async()=>{
    const r=await root.nativeFetch(root.resource(f));if(!r.ok)throw new Error('No se pudo abrir la partida.');
@@ -165,37 +171,41 @@ function savesView(){
   },'quiet'));
  }
  content.append(box('cols',left,right));
- if(session)showRestore(left,reader);
+ if(session||recovery)showRestore(left,reader,recovery?.id||session.opts.id,full);
 }
 
 function landView(d){
+ data23=d;viewTime=Date.now();
+ const tutorialDone=Number(stats.completed_tutorial)>0;
  const refresh=action('Actualizar',()=>requestPanel(),'quiet','refreshLand');
  const left=box('card',box('spread',section('Nivel '+d.level,d.next?qty(d.xp)+' / '+qty(d.next)+' XP':'Nivel máximo'),refresh),
   node('p','money',qty(stats.gold)+' oro · '+qty(stats.food)+' comida'),
   node('p','muted','Granjas '+d.counts.FARM+'/'+d.limits.FARM+' · Hábitats '+d.counts.HABITAT+'/'+d.limits.HABITAT),
   section('Expansiones',d.slots+' parcelas propias'));
  const groups=new Map();
+ if(!tutorialDone)left.append(node('p','note23','Termina el tutorial en Jugar para comprar parcelas y mejorar edificios.'));
  for(const opt of d.choices){
   if(!groups.has(opt.id))groups.set(opt.id,box('prices'));
   const price=cost({[opt.currency]:opt.price});
   const buy=action(price,async()=>{
    if(await confirm20('Comprar parcela '+opt.id,'Se descontarán '+price+' de '+session.opts.name+'.'))await requestPanel('expand',{choice:opt},'Parcela '+opt.id+' guardada. Entra en Jugar para verla.');
   },'pay');
-  buy.disabled=(opt.currency==='g'?stats.gold:stats.cash)<opt.price;groups.get(opt.id).append(buy);
+  buy.disabled=!tutorialDone||(opt.currency==='g'?stats.gold:stats.cash)<opt.price;groups.get(opt.id).append(buy);
  }
  if(!groups.size)left.append(node('p','muted','No hay parcelas disponibles.'));
  for(const [id,actions] of groups)left.append(line('Parcela '+id,'Isla '+(d.choices.find(t=>t.id===id).zone+1),actions));
  const right=box('card',section('Construcción y mejoras','Los precios y requisitos corresponden a tu isla.'));
  for(const row of d.rows){
-  const price=cost(row.price);const op=row.end?'finish_building':'upgrade';
-  const button=action(row.end?(row.left?clock(row.left):'Terminar'):'Mejorar',async()=>{
-   if(row.end||await confirm20(row.upgrade,'Se descontarán '+price+' de '+session.opts.name+'.'))await requestPanel(op,{id:row.id,model:row.model},'Cambios guardados.');
+  const price=cost(row.price)||'Gratis';const op=row.end?'finish_building':'upgrade';
+  const button=action(row.end?'Terminar':row.model===175?'Activar':'Mejorar',async()=>{
+   if(row.end||await confirm20(row.upgrade,price+' · '+session.opts.name))await requestPanel(op,{id:row.id,model:row.model},'Cambios guardados.');
   });
-  button.disabled=row.end?row.left>0:d.level<row.level||stats.gold<(row.price?.g||0)||stats.cash<(row.price?.c||0);
+  if(row.end)timed23(button,row.end,tutorialDone);
+  else button.disabled=!tutorialDone||d.level<row.level||stats.gold<(row.price?.g||0)||stats.cash<(row.price?.c||0);
   const desc=row.end?'En construcción':'Niv. '+row.level+' · '+price;
   right.append(line(row.name+' · '+row.id,desc,button));
  }
- content.append(box('cols',left,right));
+ content.append(box('cols',left,right));watch23();
 }
 
 function portrait(d){
@@ -240,9 +250,26 @@ function arenaView(d){
   if(await confirm20('Cerrar sin premio','Se cerrará el combate Flash interrumpido. Los tiempos de espera siguen vigentes.'))await requestPanel('abandonFlash');
  }));
  events.append(enter('Entrenar sin premios','practice','practice'),enter('Entrar al Coliseo','cup','cup'));
- if(d.locked)events.append(node('p','muted',d.locked+(d.wait?' '+clock(d.wait):'')));
+ if(d.locked){
+  const label=node('p','muted',d.locked);
+  events.append(label);
+  if(d.wait){
+   const start=Date.now();label.dataset.ready='cup';
+   label.tick=()=>{
+    const remaining=Math.max(0,d.wait-Math.floor((Date.now()-start)/1000));
+    if(!remaining){
+     if(d.cooling)d.locked='';
+     label.textContent=d.locked;update();return false;
+    }
+    const text=d.locked+' '+clock(remaining);
+    if(label.textContent!==text)label.textContent=text;
+    return true;
+   };
+   label.tick();
+  }
+ }
  events.append(enter('Liga local '+d.league+' · '+d.wins+'/7','league','league'),node('p','muted','El Coliseo y la liga requieren dragones de nivel 4 o superior.'));
- content.append(box('cols',teams,events));update();
+ content.append(box('cols',teams,events));update();watch23();
 }
 function encounter(f){
  const me=f.us[f.u],enemy=f.them[f.v],ticket={key:f.key,turn:f.turn};

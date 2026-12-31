@@ -15,8 +15,47 @@ def _inventory(p):
 def _flag(row,db,prop):
     return db.get(row[0],{}).get('properties',{}).get(prop)
 
+def _busy_dragons(p):
+    return {n for j in (p['map'].get('work') or {}).values() for n in j[:1 if len(j)==4 else 2]}
+
+def _training_time(c,attack):
+    attacks=c.get('attacks',{})
+    info=attacks.get(str(attack)) or attacks.get(attack)
+    need(info and 'training_time' in info,'Ataque de entrenamiento desconocido.')
+    return integer(info['training_time'])
+
+def _training(p,c,db,cmd,a,now):
+    m=p['map'];key=str(integer(a[0],1));row=m['items'].get(key)
+    need(row and row[0]==22 and not props(row).get('tb'),'Centro de entreno no disponible.')
+    if m.get('work')==[]:m['work']={}
+    jobs=m.setdefault('work',{});job=jobs.get(key)
+    if cmd=='start_training':
+        uid=integer(a[1],1);attack=integer(a[2],1);slot=integer(a[3],0,3)
+        if job and len(job)==4 and job[:2]==[uid,attack] and job[3]==slot:return
+        need(not job and uid in _free23(p),'El centro o el dragón está ocupado.')
+        dragon=next(u for u in m['dragons'] if u['id']==uid)
+        need(attack in db[dragon['type']].get('trainable_attacks',[]),'El dragón no puede aprender ese ataque.')
+        _training_time(c,attack)
+        jobs[key]=[uid,attack,now,slot]
+        dragon['work_id']=int(key)
+        return
+    if not job:return
+    need(len(job)==4,'El trabajo no es un entrenamiento.')
+    uid,attack,start,slot=job
+    dragon=next((u for u in m['dragons'] if u['id']==uid),None)
+    need(dragon is not None,'Falta el dragón del entrenamiento.')
+    left=start+_training_time(c,attack)-now
+    if left>0:
+        need(cmd=='speed_training','El entrenamiento sigue en curso.')
+        money(p,{'c':(left+3599)//3600},-1)
+    if not isinstance(dragon.get('attack'),list):dragon['attack']=list(db[dragon['type']].get('attacks') or [])
+    while len(dragon['attack'])<=slot:dragon['attack'].append(-1)
+    dragon['attack'][slot]=attack
+    dragon['work_id']=[]
+    del jobs[key]
+
 def _free23(p):
-    blocked={q for job in (p['map'].get('work') or {}).values() for q in job[:2]}
+    blocked=_busy_dragons(p)
     f=local(p).get('fight')
     if f and f.get('phase')=='active':blocked.update(q['id'] for q in f['us'])
     return {d['id'] for d in p['map'].get('dragons',[]) if not d.get('work_id') and d['id'] not in blocked}
@@ -42,24 +81,32 @@ def _uid23(p,building_id=False):
     while pos in used:pos+=1
     return pos
 
-def _income23(p,db,k,now):
+def _residents11(p):
+    groups={}
+    for d in p['map'].get('dragons',[]):
+        groups.setdefault(str(d.get('habitatId',0)),[]).append(d)
+    return groups
+
+def _income23(p,db,k,now,residents=None,display=False):
     row=_items23(p)[k];a=props(row)
     limit=int(_flag(row,db,'max_gold') or 0)
-    if not limit or a.get('tb'):return 0,0
+    if not limit or a.get('tb'):return (0,0,0) if display else (0,0)
     rate=0;first=now
-    for d in p['map'].get('dragons',[]):
-        if str(d.get('habitatId',0))!=k:continue
+    for d in (p['map'].get('dragons',[]) if residents is None else residents.get(k,())):
+        if residents is None and str(d.get('habitatId',0))!=k:continue
         obj=db.get(d['type'],{})
         rate+=int(obj.get('starting_coins',0))+int(obj.get('coins_added',0))*(level_from_xp(d.get('xp'))-1)
         first=min(first,d.get('ts') or now)
     since=max(a.get('lat') or first,row[3] or 0)
     bank=local(p).get('bank23',{}).get(k,0)
-    return min(limit, max(0,bank+int(max(0,now-since)*rate/60))),rate
+    earned,part=divmod(max(0,now-since)*rate,60)
+    amount=min(limit,max(0,bank+int(earned)))
+    return (amount,rate,part) if display else (amount,rate)
 
-def _settle23(p,db,k,now):
+def _settle23(p,db,k,now,income=None):
     row=_items23(p).get(str(k))
     if not row or db.get(row[0],{}).get('group_type')!='HABITAT':return
-    value,_=_income23(p,db,str(k),now)
+    value=income if income is not None else _income23(p,db,str(k),now)[0]
     if len(row)==6:row.append({})
     if not isinstance(row[6],dict):row[6]={}
     row[6].update(lat=now)
@@ -68,6 +115,19 @@ def _settle23(p,db,k,now):
 def _validate23(p,c,db,cmd,a,tutorial,now):
     m=p['map'];rows=m['items'];z=p['playerInfo']
     if cmd in ('store_item','place_stored_item','place_stored_egg'):_inventory(p)
+    if cmd in ('sell_dragon','dragonarium_push'):
+        unit=next((u for u in m.get('dragons',[]) if u['id']==integer(a[0])),None)
+        if unit:
+            need(unit['id'] in _free23(p),'Ese dragón está ocupado.')
+            _settle23(p,db,unit.get('habitatId'),now)
+    if cmd=='dragonarium_pull':
+        group,index=integer(a[1]),integer(a[2])
+        tabs=p['privateState'].get('dragonarium',[])
+        need(group<len(tabs) and index<len(tabs[group]),'El dragón ya no está en el Dragonario.')
+        unit=tabs[group][index]
+        need(str(unit['id'])==str(a[0]),'La selección del Dragonario cambió.')
+        habitat(p,db,a[3],unit['type'])
+        _settle23(p,db,a[3],now)
     if cmd=='feed_dragon':
         unit=next((x for x in m.get('dragons',[]) if x['id']==integer(a[0])),None)
         need(unit and unit['id'] in _free23(p),'El dragón está ocupado o no se encuentra.')
@@ -177,18 +237,20 @@ def _panel_view23(p,c,db,mode,page,now):
                    day=day['date'],goals=goals,points=p['privateState'].get('achievement_points',0))
     if page in ('dragons','eggs'):
         free=_free23(p);units=[];sites=[];jobs=[]
+        residents=_residents11(p);occupied={}
         for d in m.get('dragons',[]):
             it=db.get(d['type'])
             if not it:continue
-            units.append(dict(**_dragon23(it),id=d['id'],nickname=d.get('name',''),home=str(d.get('habitatId',0)),
+            home=str(d.get('habitatId',0));occupied[home]=occupied.get(home,0)+1
+            units.append(dict(**_dragon23(it),id=d['id'],nickname=d.get('name',''),home=home,
                               lv=level_from_xp(d.get('xp')),xp=d.get('xp',0),food=_food23(c,d),
                               free=d['id'] in free,breed=bool(it.get('can_breed',1))))
         for k,row in rows.items():
             it=db.get(row[0],{})
             if it.get('group_type')!='HABITAT' or props(row).get('tb'):continue
-            balance,rate=_income23(p,db,k,now)
+            balance,rate,part=_income23(p,db,k,now,residents,display=True)
             sites.append(dict(key=k,name=it['name'],element=it['element_type'],capacity=_flag(row,db,'capacity'),
-                              occupied=sum(u['home']==k for u in units),amount=balance,rate=rate,limit=_flag(row,db,'max_gold')))
+                              occupied=occupied.get(k,0),amount=balance,rate=rate,part=part,limit=_flag(row,db,'max_gold')))
         for k,row in _centers23(p,db):
             job=(m.get('work') or {}).get(k)
             jobs.append(dict(key=k,name=db[row[0]]['name'],end=job[2]+job[3] if job else None,
@@ -196,8 +258,14 @@ def _panel_view23(p,c,db,mode,page,now):
         out.update(sites=sites,units=units,centers=jobs,maxlv=_maxlv(p,db),capacity=_incubator23(p,db)[1])
         if page=='eggs':
             out['eggs']=[dict(**_dragon23(db[e['type']]),id=e['id'],nickname=e.get('name'),end=e['ts']+db[e['type']].get('hatching_time',0)) for e in m.get('eggs',[]) if e['type'] in db]
-            stock=[x['iid'] for x in _inventory(p)['dragons'] if x.get('lvl',0)==0 and x.get('iid') in db]
-            out['stock']=[dict(**_dragon23(db[n]),count=stock.count(n)) for n in sorted(set(stock))]
+            stock={}
+            for x in _inventory(p)['dragons']:
+                n=x.get('iid')
+                if x.get('lvl',0)==0 and n in db:stock[n]=stock.get(n,0)+1
+            out['stock']=[dict(**_dragon23(db[n]),count=stock[n]) for n in sorted(stock)]
+            # Give the shop enough data to warn before charging for an egg.
+            out['habitats']=[dict(model=i['id'],name=i['name'],element=i['element_type'],lv=i.get('min_level',1))
+                             for i in db.values() if i.get('group_type')=='HABITAT' and i.get('in_store') and i.get('costs')]
             out['shop']=[dict(**_dragon23(q),price=q['costs']) for q in db.values() if q.get('group_type')=='DRAGON' and q.get('in_store') and q.get('costs') and z['level']>=q.get('in_store_min_level',0)]
 
     if page=='farms':
@@ -214,6 +282,12 @@ def _panel_view23(p,c,db,mode,page,now):
     if page=='build':
         store=_inventory(p)['items']
         out['tiles']=m['expansions'];out['objects']=[];out['models']=[]
+        counts={};totals={};built=set();limits=val(c,'LIMITS',{})
+        for r in rows.values():
+            group=db.get(r[0],{}).get('group_type')
+            totals[group]=totals.get(group,0)+1
+            counts[r[0]]=counts.get(r[0],0)+1
+            if not props(r).get('tb'):built.add(r[0])
         for k,row in rows.items():
             it=db.get(row[0],{})
             w,h=it.get('width',1),it.get('height',1)
@@ -225,7 +299,21 @@ def _panel_view23(p,c,db,mode,page,now):
             if group not in ('DECO','HABITAT','BUILDING','BOOSTER','FARM','SOCIAL BUILDING'):continue
             qty=store.get(str(n),0)
             if not qty and not (it.get('in_store') and it.get('costs')):continue
-            out['models'].append(dict(model=n,group=group,name=it['name'],art=it.get('img_name',''),count=qty,
+            unavailable=''
+            limit=it.get('building_limit_same_id',-1)
+            missing=[v for v in it.get('properties',{}).get('required_items',[]) if v not in built]
+            if missing:
+                unavailable='Construye primero '+', '.join(db.get(v,{}).get('name',str(v)) for v in missing)+'.'
+            elif limit>0 and counts.get(n,0)>=limit:
+                unavailable='Límite de este edificio · '+str(counts[n])+'/'+str(limit)
+            elif group in limits:
+                cap=get_element_limit(c,group,z['level'])
+                used=totals.get(group,0)
+                if used>=cap:
+                    following=min((int(k) for k,v in limits[group].items() if int(k)>z['level'] and v>used),default=0)
+                    unavailable='Límite alcanzado · '+str(used)+'/'+str(cap)
+                    if following:unavailable+=' · Siguiente plaza en nivel '+str(following)
+            out['models'].append(dict(model=n,group=group,name=it['name'],art=it.get('img_name',''),count=qty,blocked=unavailable,
                                       lv=it.get('min_level',1),price=it.get('costs',{}),seconds=it.get('build_time',0),
                                       w=it.get('width',1),h=it.get('height',1)))
     return out
@@ -249,7 +337,10 @@ def _timers23(p,c,db,now):
         if cp and db.get(r[0],{}).get('group_type')=='FARM':
             add('farm',k,title,r[3]+int(val(c,'COLLECT_MINUTES')[cp-1]*60))
     for k,j in (p['map'].get('work') or {}).items():
-        add('breed',k,'Cruce · '+db.get(j[4],{}).get('name',''),j[2]+j[3])
+        if len(j)==4:
+            add('training',k,'Entrenamiento · '+db[22]['name'],j[2]+_training_time(c,j[1]))
+        else:
+            add('breed',k,'Cruce · '+db.get(j[4],{}).get('name',''),j[2]+j[3])
     for e in p['map'].get('eggs',[]):
         it=db.get(e['type'],{})
         add('egg',e['id'],it.get('name','Huevo'),e.get('ts',0)+it.get('hatching_time',0))
@@ -282,7 +373,7 @@ def _admin23(p,c,db,a,now):
     elif op=='dragonLevel':
         key=integer(a['key'],1)
         dragon=next((q for q in m.get('dragons',[]) if q['id']==key),None)
-        need(dragon and key in _free23(p) and key not in {x for t in (m.get('work') or {}).values() for x in t[:2]},'Ese dragón está ocupado.')
+        need(dragon and key in _free23(p),'Ese dragón está ocupado.')
         need(dragon.get('xp',0)==a['xp'] and dragon['type'] in db,'El dragón ha cambiado.')
         lv=integer(a['level'],1,40)
         old=level_from_xp(dragon.get('xp',0))
@@ -341,6 +432,9 @@ def _adjust1(p,c,db,row,left,now):
             if not left:building(p,c,'finish_building',[key,0],db,now,False)
         if kind=='farm':
             r=rows[key];r[3]=end-int(val(c,'COLLECT_MINUTES')[props(r)['cp']-1]*60)
+        if kind=='training':
+            j=m['work'][key];j[2]=end-_training_time(c,j[1])
+            if not left:_training(p,c,db,'finish_training',[key],now)
         if kind=='breed':
             j=m['work'][key];j[2]=end-j[3];rows[key][3]=j[2]
         if kind=='egg':
@@ -369,13 +463,13 @@ def _play23(p,c,db,a,now):
         need(price and z['food']>=price*qty,'Comida insuficiente.')
         return _cmd23(p,'feed_dragon',[[u['id']] for _ in range(qty)])
     if op=='collectGold':
-        total=0
+        total=0;residents=_residents11(p) if key=='all' else None
         for k,r in rows.items():
             if key not in ('all',k) or db.get(r[0],{}).get('group_type')!='HABITAT':continue
-            gold,_=_income23(p,db,k,now)
+            gold,_=_income23(p,db,k,now,residents)
             if not gold:continue
             note_gather(p,'HABITAT',k)
-            _settle23(p,db,k,now);local(p)['bank23'].pop(k,None);props(r).pop('ar',None);r[3]=now;total+=gold
+            _settle23(p,db,k,now,income=gold);local(p)['bank23'].pop(k,None);props(r).pop('ar',None);r[3]=now;total+=gold
         need(total>0,'Todavía no hay oro disponible.')
         money(p,{'g':total})
     elif op=='cross':

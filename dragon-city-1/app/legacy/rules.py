@@ -18,8 +18,16 @@ def local(p):
 def props(row):
     return row[6] if len(row)>6 and isinstance(row[6],dict) else {}
 
+# Never put derived data inside the signed or saved configuration.
+_catalog_rows = None
+_catalog_index = None
 def catalog(c):
-    return {int(v['id']):v for v in c['items']}
+    global _catalog_rows, _catalog_index
+    rows = c['items']
+    if _catalog_rows is None or rows is not _catalog_rows[0] or len(rows) != _catalog_rows[1]:
+        _catalog_index = {int(v['id']):v for v in rows}
+        _catalog_rows = (rows,len(rows))
+    return _catalog_index
 
 def val(c,k,default=None):
     return c['globals'].get(k,{}).get('value',default)
@@ -112,9 +120,16 @@ def check_save(p,uid=None):
             seen.add(num)
     need(isinstance(ps.get('goals',[]),list) and isinstance(ps.get('local20',{}),dict),'Estado de objetivos inválido.')
     need(isinstance(m.get('work',{}),dict) or m.get('work')==[],'Registro de cría inválido.')
-    for job in (m.get('work') or {}).values():
-        need(isinstance(job,list) and len(job)>=5,'Registro de cría incompleto.')
-        for x in job[:5]:integer(x)
+    for key,job in (m.get('work') or {}).items():
+        row=m['items'].get(str(key))
+        if row and row[0]==22:
+            need(isinstance(job,list) and len(job)==4,'Registro de entrenamiento incompleto.')
+            for x in job[:3]:integer(x)
+            integer(job[3],0,3)
+            need(any(u['id']==job[0] for u in m.get('dragons',[])),'Falta el dragón del entrenamiento.')
+        else:
+            need(isinstance(job,list) and len(job)>=5,'Registro de cría incompleto.')
+            for x in job[:5]:integer(x)
     _verify_extension(ps.get('local20'))
     return True
 
@@ -185,6 +200,53 @@ def expansion(p,c,cmd,args):
     money(p,{choice['currency']:choice['price']},-1)
     p['map']['expansions'].append(key)
 
+# Ruins have a fixed, floating position outside the purchasable plots.
+_SANCTUARY=(175,176,177,178,179,180,197,198,199)
+
+def _sync_sanctuary(p):
+    # Older saves may have paid for activation without advancing the map ID.
+    # Reconcile in memory and persist only on the next normal save.
+    row=p.get('map',{}).get('items',{}).get('152')
+    if not row or row[0] not in _SANCTUARY:return
+    ps=p['privateState'];state=ps.get('breedingSanctuary') or {}
+    if not state.get('activated') and row[0]==175:return
+    level=max(_SANCTUARY.index(row[0]),int(state.get('level') or 1))
+    level=min(level,len(_SANCTUARY)-1)
+    row[0]=_SANCTUARY[level]
+    state.update(activated=1,level=level)
+    ps['breedingSanctuary']=state
+
+def _sanctuary_price(p,c,row):
+    if row[0]==175:return catalog(c)[176]['costs']
+    state=p['privateState'].get('breedingSanctuary') or {}
+    config=c.get('sanctuary_breeding',{}).get('upgrades_config',[])
+    step=next((x for x in config if x['id']==state.get('level') and x['item_id']==row[0]),None)
+    if not step:return None
+    total=integer(step['rebuild_cost'])
+    discount=int(state.get('stepsBought',0)*(total/integer(step['num_steps'],1)))
+    return {'c':max(0,total-discount)}
+
+def _sanctuary(p,c,activate):
+    row=p['map']['items'].get('152')
+    need(row and row[0] in _SANCTUARY,'No se encontró el santuario.')
+    if activate and row[0]!=175:return
+    need(activate==(row[0]==175),'Activa primero el santuario.')
+    need(not props(row).get('tb') and '152' not in (p['map'].get('work') or {}),'Santuario ocupado.')
+    db=catalog(c);current=db[row[0]];nxt=db.get(current.get('upgrades_to'))
+    price=_sanctuary_price(p,c,row)
+    need(nxt and price is not None,'Santuario al nivel máximo disponible.')
+    need(p['playerInfo']['level']>=nxt.get('min_level',1),'Falta nivel para el santuario.')
+    money(p,price,-1)
+    state=p['privateState'].setdefault('breedingSanctuary',{})
+    if activate:
+        state.update(activated=1,level=1,stepsBought=0,userLevelLastStep=1,percentGoldLastStep=1)
+    else:
+        money(p,{'x':current.get('xp',0)})
+        percent=c['sanctuary_breeding'].get('general_config',{}).get('PERCENT_OF_ACCUMULATED_GOLD',5)
+        state.update(level=state['level']+1,stepsBought=0,userLevelLastStep=p['playerInfo']['level'],
+                     percentGoldLastStep=round(p['playerInfo']['gold']*(percent/100)))
+    row[0]=nxt['id']
+
 def building(p,c,cmd,a,db,now,tutorial):
     m=p['map'];rows=m['items'];key=str(integer(a[0],1));level=p['playerInfo']['level']
     row=rows.get(key)
@@ -229,6 +291,9 @@ def building(p,c,cmd,a,db,now,tutorial):
             row[1],row[2],row[4]=x,y,frame
             return
         need(not attrs.get('cp') and key not in (m.get('work') or {}),'El edificio está ocupado.')
+        if key=='152' and row[0] in _SANCTUARY:
+            _sanctuary(p,c,row[0]==175)
+            return
         nxt=db.get(model.get('upgrades_to'))
         need(nxt and 'costs' in nxt and nxt['id']!=row[0],'Mejora no disponible.')
         need(level>=nxt.get('min_level',1),'Falta nivel para mejorar.')
@@ -300,6 +365,7 @@ def _proof(p,c,g):
         elements={target,g.get('goal_target_id_2')}
         if '-' in elements:return None
         for job in (m.get('work') or {}).values():
+            if len(job)<5:continue
             attrs={a for d in units if d['id'] in job[:2] for a in db.get(d['type'],{}).get('attributes',[])}
             if elements<=attrs:return 1
         return int(any(elements<=set(db.get(d['type'],{}).get('attributes',[])) for d in units+m.get('eggs',[])))
@@ -339,7 +405,26 @@ def _message():
 
 def _before20(p,c,db,cmd,a,tutorial,now):
     m=p['map'];z=p['playerInfo'];ps=p['privateState'];st=local(p)
+    if cmd in ('start_training','finish_training','speed_training'):
+        _training(p,c,db,cmd,a,int(time.time()))
+        return True
+    if cmd=='speed_breeding':
+        key=str(integer(a[0],1))
+        job=(m.get('work') or {}).get(key)
+        if not job:return True
+        need(len(job)>=5 and key in m['items'],'Ese trabajo no es una cría.')
+        clock=int(time.time())
+        left=job[2]+job[3]-clock
+        if left>0:
+            money(p,{'c':(left+3599)//3600},-1)
+            job[2]=clock-job[3]
+        # Even an old, already accelerated job can have two different timestamps.
+        m['items'][key][3]=job[2]
+        return True
     _validate23(p,c,db,cmd,a,tutorial,now)
+    if cmd in ('breeding_sanctuary_activate','breeding_sanctuary_upgrade'):
+        _sanctuary(p,c,cmd=='breeding_sanctuary_activate')
+        return True
     if cmd in ('expand_island','expand_gold','expand_cash'):
         expansion(p,c,cmd,a);return True
     if cmd in ('buy','move','orient','finish_building','upgrade'):
@@ -400,7 +485,7 @@ def _before20(p,c,db,cmd,a,tutorial,now):
             elif type(a[1]) in (int,float):
                 capacity=cfg.get('properties',{}).get('max_gold',0)
                 need(0<=a[1]<=capacity and capacity>0,'Cantidad de oro inválida.')
-                if attrs.get('lat',0)>=now:return True
+                if attrs.get('lat',0)>=now and not st.get('bank23',{}).get(str(a[0])):return True
         if cmd=='speed_collect' and (not crop or int(row[3])+int(val(c,'COLLECT_MINUTES')[crop-1]*60)<=now):return True
     if cmd=='buy_egg':
         if any(str(d['id'])==str(a[0]) for d in m.get('dragons',[])+m.get('eggs',[])):return True
@@ -413,11 +498,12 @@ def _before20(p,c,db,cmd,a,tutorial,now):
         need(not job and key in m['items'] and not props(m['items'][key]).get('tb'),'La montaña no está disponible.')
         parents={int(d['id']) for d in m.get('dragons',[]) if int(d.get('xp',0))>=12}
         wanted={integer(a[1]),integer(a[2])}
-        need(len(wanted)==2 and wanted<=parents and not any(wanted.intersection(t[:2]) for t in (m.get('work') or {}).values()),'La cría requiere dos padres disponibles de nivel 4.')
+        need(len(wanted)==2 and wanted<=parents and wanted.isdisjoint(_busy_dragons(p)),'La cría requiere dos padres disponibles de nivel 4.')
         if m.get('work')==[]:m['work']={}
     if cmd=='finish_breeding2':
         job=(m.get('work') or {}).get(str(a[0]))
         if not job:return True
+        need(len(job)>=5,'Ese trabajo no es una cría.')
         need(int(time.time())>=job[2]+job[3]-1 and _room(p,db),'Tiempo de cría pendiente o torre llena.')
         need(not any(str(d['id'])==str(a[1]) for d in m.get('dragons',[])+m.get('eggs',[])),'Huevo repetido.')
     if cmd in ('hatch_egg','speed_hatch'):
@@ -491,9 +577,13 @@ def _land_view(p,c):
         if group in counts:counts[group]+=1
         end=props(row).get('tb');new=db.get(obj.get('upgrades_to'))
         if not end and not new:continue
+        price=new and new.get('costs',{})
+        if k=='152' and row[0] in _SANCTUARY and not end:
+            price=_sanctuary_price(p,c,row)
+            if price is None:continue
         rows.append(dict(id=k,model=row[0],name=obj.get('name',k),end=end,left=max(0,int(end or 0)-now),
-                         upgrade=new and new['name'],level=new and new['min_level'],price=new and new.get('costs',{})))
-    return dict(rows=rows,slots=len(p['map']['expansions']),choices=unlocks(p,c),counts=counts,
+                         upgrade=new and new['name'],level=new and new['min_level'],price=price))
+    return dict(now=now,rows=rows,slots=len(p['map']['expansions']),choices=unlocks(p,c),counts=counts,
                 limits={g:get_element_limit(c,g,lv) for g in counts},level=lv,xp=z['xp'],
                 next=next((r['xp_required'] for r in c['levels'] if r['level']==lv+1),None))
 
@@ -506,6 +596,7 @@ def _panel_action(text):
             if mode=='admin':_gem_edit(p,a)
             elif mode=='arena':p=_battle_action(p,c,a)
             elif mode=='land':
+                need(int(p['playerInfo'].get('completed_tutorial',0))>0,'Termina el tutorial en Jugar antes de modificar la isla.')
                 if op=='expand':
                     opt=a['choice']
                     need(opt in unlocks(p,c),'La oferta cambió. Actualiza el panel.')
@@ -515,8 +606,7 @@ def _panel_action(text):
                     need(p['map']['items'][a['id']][0]==a['model'],'El edificio cambió.')
                     building(p,c,op,[a['id'],0],catalog(c),int(time.time()),False)
             else:raise RuleError('Sección desconocida.')
-            check_save(p,_uid)
-            save_player(p,_uid)
+            save_player(p,_uid)  # validates before writing
         if mode=='arena':out=_arena_view(p,c)
         elif mode=='admin':out=dict(version=st.get('gemVersion',0),events=st.get('gems',[]),balance=p['playerInfo']['cash'])
         elif mode=='land':out=_land_view(p,c)

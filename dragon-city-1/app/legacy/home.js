@@ -3,7 +3,16 @@ const el=id=>document.getElementById(id);
 const PROFILE_KEY='legacy-profiles-1';
 const version='Base_sec_2.1.2c.swf';
 let catalog=[],book,session,game,stats,busy=false,mode='home',timer;
-let eggTimer;
+let eggTimer,warmDelay11;
+function warmOnIdle11(){
+ // Never run an extra VM while the user is playing or looking at an unlinked folder.
+ clearTimeout(warmDelay11);
+ if(!launchRoot || !(navigator.deviceMemory>=4))return;
+ warmDelay11=setTimeout(()=>{
+  if(mode==='home'&&!busy&&!document.hidden&&!parked11)warm11();
+ },420);
+}
+window.addEventListener('pagehide',releaseIdle11);
 function notice(message){
  el('warning').hidden=!message;
  el('warning').textContent=message;
@@ -12,15 +21,15 @@ function showSetup(message){
  el('menu').hidden=true;el('quick').hidden=true;el('admin').hidden=true;el('scan').hidden=true;el('setup').hidden=false;
  el('message').textContent=message;el('choose').hidden=false;
 }
-function renderProfiles(adding=false){
+function renderProfiles(adding=false,preview=true){
  el('receipt').hidden=true;
  const fresh=adding||!book.list.length;
  el('newname').hidden=!fresh;el('profile').hidden=fresh;
  el('cancel').hidden=!fresh||!book.list.length;
  el('add').hidden=fresh||book.list.length>=12;
  el('profile').replaceChildren(...book.list.map(p=>new Option(p.name,p.id,false,p.id===book.active)));
- profilePreview();
- if(adding){el('name').value='';el('name').focus();}
+ if(preview)profilePreview();
+ if(adding){releaseIdle11();el('name').value='';el('name').focus();}
 }
 function current(){
  const newProfile=!el('newname').hidden;
@@ -33,7 +42,7 @@ function current(){
   book.list.push({id,name});book.active=id;
  }else book.active=el('profile').value;
  book.lang=el('lang').value;
- renderProfiles();
+ renderProfiles(false,false);
  return {...book.list.find(p=>p.id===book.active),lang:book.lang,swf:version,newProfile,existing:!newProfile};
 }
 function keepBook(value){
@@ -74,6 +83,7 @@ async function init(){
   el('setup').hidden=true;el('menu').hidden=false;el('quick').hidden=false;el('admin').hidden=false;
   if(book.active&&sessionStorage.getItem('transferred')===book.active)el('receipt').hidden=false;
   sessionStorage.removeItem('transferred');
+  warmOnIdle11();
  }catch(e){showSetup(/^(Falta|Elige|Selecciona|Índice|Los archivos)/.test(e.message)?e.message:'No se pudo leer la carpeta. Vuelve a seleccionarla.');}
 }
 function ready(){
@@ -104,7 +114,6 @@ function refresh(st){
 }
 async function launchIsland(){
  const base=document.createElement('base');base.href=session.resource('');document.head.prepend(base);
- window.FlashLabRuntime={settings:()=>({engine:'nightly'})};
  window.fetch=(...args)=>session.route(...args);
  el('progress').textContent='Abriendo la isla…';
  el('launchBar').value=.15;
@@ -113,13 +122,22 @@ async function launchIsland(){
   if(n===2)el('progress').textContent='Cargando tus dragones…';
   if(n===40)el('progress').textContent='Preparando la isla…';
  };
- await FlashLabEngine.load();
  // The desktop movie positions several dialogs against a 600-unit stage.
  // Set a minimum layout height, retaining the actual display aspect ratio.
  const w=window.innerWidth,h=window.innerHeight;
  const width=Math.ceil(Math.max(1024,w,626*w/h));
  document.querySelector('meta[name=viewport]').content='width='+width+',initial-scale='+(w/width).toFixed(5)+',user-scalable=no,viewport-fit=cover';
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ // Ruffle sizes the backing buffer from CSS pixels. Here the logical Flash
+ // stage is deliberately larger than the mobile viewport. Avoid rendering
+ // those pixels twice. High quality keeps the original supersampling.
+ if(prefs.quality!=='high'&&window.visualViewport){
+  const syncScale=()=>{
+   const scale=window.visualViewport.scale;
+   window.legacySurfaceScale=(scale>0&&scale<1)?scale:1;
+  };
+  syncScale();window.visualViewport.addEventListener('resize',syncScale,{passive:true});
+ }
  const player=RufflePlayer.newest().createPlayer();
  player.id='DCLoader';el('field').hidden=false;el('field').append(player);game=player.ruffle();
  const {id,swf,lang}=session.opts;
@@ -162,7 +180,7 @@ async function start(section){
  if(busy||mode!=='home')return;
  waitFor('Abriendo la partida local…');
  try{
-  mode=section;
+  clearTimeout(warmDelay11);mode=section;
   if(section==='saves'&&!el('newname').hidden){
    await showHub(section);el('home').hidden=true;ready();return;
   }
@@ -170,7 +188,21 @@ async function start(section){
   session=new LegacySession(catalog,{...profile,section,audio:{music:prefs.music,fx:prefs.fx}},refresh);
   session.onWarning=msg=>{notice(msg);clearTimeout(window.warnTime);window.warnTime=setTimeout(()=>notice(''),6500);};
   session.onError=()=>notice('Error al procesar la partida local. Abre el menú antes de salir.');
-  await session.open();
+  if(section==='play'){
+   // Start the player bundle alongside profile loading. The SWF still waits for a committed profile.
+   window.FlashLabRuntime={settings:()=>({engine:'nightly'})};
+   await Promise.all([session.open(),FlashLabEngine.load()]);
+  }else if(section==='saves'){
+   try{await session.open();}
+   catch(e){
+    // The import picker and independent checkpoints must not require a readable save.
+    session.close();session=null;stats=null;
+    await showHub('saves',profile);
+    el('home').hidden=true;ready();
+    feedback('No se pudo abrir '+profile.name+'. Puedes recuperar una copia en otro perfil. El original se conserva.',true);
+    return;
+   }
+  }else await session.open();
   keepBook(book);
   if(session.recovered)session.onWarning('Se recuperó la copia anterior de esta partida.');
   if(section==='play')await launchIsland();
@@ -207,9 +239,21 @@ async function moveEgg(){
   el('progress').textContent='No se confirmó el traslado. Vuelve al inicio para abrir el último guardado.';
  }
 }
+function returnHome11(){
+ // Only the internal, unmounted panels take this path. Flash and external frames
+ // are still unloaded by a document navigation to stop all timers and listeners.
+ clearInterval(clock23);clearTimeout(eggTimer);clearTimeout(window.warnTime);
+ session=null;stats=null;data23=null;focus23={};hubPage='base';mode='home';
+ window.__exportBuffer=null;el('confirmBox').onclose=null;
+ el('panel').hidden=true;el('hub').hidden=true;el('tabs23').hidden=true;
+ el('tabs23').replaceChildren();content.replaceChildren();el('hub').scrollTop=0;
+ el('section-title').textContent='';el('balance').textContent='';
+ el('back').disabled=false;feedback();notice('');el('home').hidden=false;
+ book=readBook();renderProfiles();ready();
+}
 async function leave(){
  if(busy||window.pendingHub)return;
- if(!session){location.reload();return;}
+ if(!session){if(mode==='saves')returnHome11();else location.reload();return;}
  if(mode==='play'&&!Number(stats?.completed_tutorial)&&!el('leave').dataset.confirm){
   el('leave').dataset.confirm='yes';el('leave').textContent='Salir y perder el avance del tutorial';
   return;
@@ -217,7 +261,9 @@ async function leave(){
  el('pauseBox').close();waitFor('Cerrando la partida…');
  try{
   // The worker serializes changes. Wait for the last IndexedDB transaction.
-  if(mode==='admin')await session.call('adminSwitch',false);
+  if(['admin','land','saves','arena'].includes(mode)){
+   await session.park();returnHome11();return;
+  }
   await session.call('stats');
   controls?.close();session.close();location.reload();
  }catch(e){
@@ -242,5 +288,5 @@ el('add').onclick=()=>renderProfiles(true);el('cancel').onclick=()=>renderProfil
 for(const id of ['play','market','challenge','arena','land','saves','admin'])el(id).onclick=()=>start(id);
 el('pause').onclick=pause;el('resume').onclick=resume;el('leave').onclick=el('back').onclick=leave;
 el('moveEgg').onclick=moveEgg;
-el('profile').onchange=()=>{el('receipt').hidden=true;book.active=el('profile').value;keepBook(book);profilePreview();};
+el('profile').onchange=()=>{releaseIdle11();el('receipt').hidden=true;book.active=el('profile').value;keepBook(book);profilePreview();};
 el('interrupt').onclick=()=>location.reload();

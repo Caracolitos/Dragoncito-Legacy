@@ -762,7 +762,7 @@
         // refill
         updateRefill(s.nextRefillAt);
         // start button
-        document.getElementById('startBtn').disabled = (s.available <= 0);
+        document.getElementById('startBtn').disabled = s.available <= 0 || gamePhase === 'playing' || gamePhase === 'saving';
     }
 
     function updateRefill(nextAt) {
@@ -802,6 +802,7 @@
 
     /* ── Start ──────────────────────────────── */
     function startGame() {
+        if (gamePhase === 'playing' || gamePhase === 'saving') return;
         if (getStatus().available <= 0) { showNoAtt(); return; }
 
         document.getElementById('resultPanel').style.display = 'none';
@@ -824,18 +825,19 @@
         if (gamePhase !== 'playing') return;
         cancelAnimationFrame(animFrame);
         animFrame = null;
-        gamePhase = 'stopped';
+        gamePhase = 'saving';
 
         document.getElementById('trackWrapper').className = 'stopped';
 
         var zone = getZone(markerPos);
         recordUsed();
         updateUI();
+        startTick();
 
         claimGems(zone.gems,zone);
 
         var s = getStatus();
-        document.getElementById('startBtn').disabled = (s.available <= 0);
+        document.getElementById('startBtn').disabled = s.available <= 0 || gamePhase === 'playing' || gamePhase === 'saving';
         if (s.available <= 0) showNoAtt();
     }
 
@@ -852,6 +854,9 @@
         })
         .catch(function(){
             setInstruction('No se pudo guardar la recompensa.');
+        }).finally(function(){
+            gamePhase='stopped';
+            updateUI();
         });
     }
 
@@ -889,18 +894,23 @@
 
     /* ── Tick (live countdown + auto-refill) ─── */
     function startTick() {
-        if (tickTimer) clearInterval(tickTimer);
-        tickTimer = setInterval(function() {
-            var s = getStatus();
+        clearInterval(tickTimer);
+        var previous=getStatus().available;
+        if (previous === MAX_ATTEMPTS) return;
+        tickTimer=setInterval(function(){
+            if (document.hidden) return;
+            var s=getStatus();
             updateRefill(s.nextRefillAt);
-            if (s.available > 0) {
-                clearInterval(tickTimer);
-                document.getElementById('noAttPanel').style.display = 'none';
-                document.getElementById('startBtn').disabled = false;
-                updateUI();
-                setInstruction(t('mg_attemptRestored'));
+            if (s.available>previous) {
+                document.getElementById('noAttPanel').style.display='none';
+                if (gamePhase !== 'playing' && gamePhase !== 'saving') {
+                    updateUI();
+                    setInstruction(t('mg_attemptRestored'));
+                }
             }
-        }, 1000);
+            previous=s.available;
+            if (!s.nextRefillAt) clearInterval(tickTimer);
+        },1000);
     }
 
     /* ── Tabs ───────────────────────────────── */

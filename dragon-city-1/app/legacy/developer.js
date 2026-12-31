@@ -14,14 +14,20 @@ function checkpoint(id,raw){
   };
  });
 }
-async function showRestore(card,reader){
- const id=session.opts.id;
+async function showRestore(card,reader,id,full){
  try{
   const point=await checkpoint(id);
   if(!point||!card.isConnected)return;
-  card.append(section('Punto de restauración',new Date(point.ts).toLocaleString('es-CR')+' · Se abrirá en otra partida.'),
-   action('Restaurar como copia',()=>reader(point.raw),'','restore1'));
- }catch(e){feedback(e.message,true);}
+  const date=new Date(point.ts).toLocaleString('es-CR');
+  card.append(section('Punto de restauración',date+(full?'':' · Se abrirá en otra partida.')));
+  if(!full)card.append(action('Restaurar como copia',()=>reader(point.raw),'','restore1'));
+  else{
+   const download=node('a','primary','Guardar punto en JSON');
+   download.id='exportPoint';download.href='/app/legacy/backup';
+   download.onclick=()=>{window.__exportBuffer=point.raw;};
+   card.append(download);
+  }
+ }catch(e){if(card.isConnected)feedback(e.message,true);}
 }
 async function makePoint(){
  if(mode!=='admin'||window.pendingHub||hubPage!=='lab')return;

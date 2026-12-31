@@ -5,11 +5,11 @@ def tournament_wait(p,c):
     ps=p['privateState']
     return max(0,int(ps.get('beginTournamentTs',0))+int(val(c,'TOURNAMENT_COOLDOWN',12)*3600)-int(time.time()))
 
-def can_enter(p,c):
+def can_enter(p,c,ignore_wait=False):
     level=catalog(c)[20]['min_level']
     if p['playerInfo']['level']<level:return 'Se desbloquea en el nivel '+str(level)+' con el Coliseo.'
     if not any(row[0]==20 and not props(row).get('tb') for row in p['map']['items'].values()):return 'Construye y termina el Coliseo.'
-    if tournament_wait(p,c):return 'Espera a que termine el descanso del Coliseo.'
+    if not ignore_wait and tournament_wait(p,c):return 'Espera a que termine el descanso del Coliseo.'
     return ''
 
 def _unit(d,c,db):
@@ -40,7 +40,7 @@ def _damage(unit,target,move,c):
 
 def _roster(p,c):
     db=catalog(c);out=[]
-    busy={n for j in (p['map'].get('work') or {}).values() for n in j[:2]}
+    busy=_busy_dragons(p)
     for d in p['map'].get('dragons',[]):
         if d['id'] in busy or d.get('work_id'):continue
         try:out.append(_unit(d,c,db))
@@ -64,7 +64,7 @@ def _arena_view(p,c):
     return dict(roster=_roster(p,c),number=idx,title=t.get('name','Serie terminada'),
                 rivals=[catalog(c).get(q['type'],{}).get('name','Sin datos') for q in t.get('dragons',[])],
                 reward=t.get('reward',{}).get('resources',{}),locked=can_enter(p,c) if t else 'Serie terminada.',
-                wait=tournament_wait(p,c),pending=pending.get('mode'),league=p['playerInfo'].get('pvpLevel',1),
+                cooling=bool(t and not can_enter(p,c,True)),wait=tournament_wait(p,c),pending=pending.get('mode'),league=p['playerInfo'].get('pvpLevel',1),
                 wins=len(p['map'].get('universAttackWin',[])))
 
 def _local_packet(cmd,args):

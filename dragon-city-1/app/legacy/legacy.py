@@ -1,4 +1,4 @@
-"""Android adaptation of the community-provided Dragon City.py"""
+"""Android adaptation of the community-provided Dragon City.py. See ORIGIN.md."""
 
 import sys,os,math,random,time,traceback,json,hmac,hashlib,re,base64,shutil,threading,copy
 
@@ -722,7 +722,7 @@ def check_and_update_kompu_event(player_data, user_id, game_config):
             user_config_path = os.path.join(user_dir, filename)
             
             with open(user_config_path, 'w', encoding='utf-8') as f:
-                json.dump(game_config, f, indent=2, ensure_ascii=False)
+                f.write(json.dumps(game_config, ensure_ascii=False, separators=(',', ':')))
 
             sync_config_progress_across_languages(user_id, game_config, exclude_filename=filename)
             
@@ -1178,12 +1178,12 @@ def sign_packet(payload_dict):
     ).hexdigest()
     return f"{signature};{json_payload}"
 
+# The item list is immutable inside the worker. Loading a new language,
+# restoring data or replacing this list automatically invalidates the index.
 def get_item_config(config, model_id):
-    model_id_str = str(model_id)
-    for item in config.get('items', []):
-        if str(item.get('id')) == model_id_str:
-            return item
-    return None
+    # One canonical record per ID for shop, validation, payment and hatching.
+    try:return catalog(config).get(int(model_id))
+    except (TypeError,ValueError):return None
 
 def get_element_limit(game_config, group_type, level):
     limits_table = game_config.get('globals', {}).get('LIMITS', {}).get('value', {}).get(group_type, {})
@@ -1224,6 +1224,8 @@ def get_user_language(user_id):
 
 def set_user_language(user_id, language):
     user_dir = os.path.join(SRV_DIR, str(user_id))
+    if get_user_language(user_id) == language:
+        return
     os.makedirs(user_dir, exist_ok=True)
     with open(os.path.join(user_dir, '_lenguajeUsado'), 'w', encoding='utf-8') as f:
         f.write(language)
@@ -1322,7 +1324,7 @@ def migrate_legacy_user_config(user_id, target_filename):
                     for campo, valor in progreso_rescatado.items():
                         variant_data[campo] = valor
                     with open(variant_path, 'w', encoding='utf-8') as f:
-                        json.dump(variant_data, f, indent=2, ensure_ascii=False)
+                        f.write(json.dumps(variant_data, ensure_ascii=False, separators=(',', ':')))
                     _GAME_CONFIG_CACHE.pop(variant_path, None)
                 except Exception as e:
                     print(f"   [!] No se pudo reinyectar progreso en {nombre} para {user_id}: {e}")
@@ -1373,7 +1375,7 @@ def sync_config_progress_across_languages(user_id, data, exclude_filename=None):
 
             if changed:
                 with open(variant_path, 'w', encoding='utf-8') as f:
-                    json.dump(variant_data, f, indent=2, ensure_ascii=False)
+                    f.write(json.dumps(variant_data, ensure_ascii=False, separators=(',', ':')))
                 _GAME_CONFIG_CACHE.pop(variant_path, None)
         except Exception as e:
             print(f"   [!] No se pudo sincronizar progreso en {variant_path}: {e}")
@@ -1425,7 +1427,7 @@ def save_game_config(data, user_id, language=None):
     os.makedirs(user_dir, exist_ok=True)
     path = os.path.join(user_dir, filename)
     with open(path, 'w', encoding='utf-8') as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 
     _GAME_CONFIG_CACHE.pop(path, None)
     sync_config_progress_across_languages(user_id, data, exclude_filename=filename)
@@ -1467,6 +1469,7 @@ def load_player(user_id, swf_version=None):
             player_data = json.load(f)
 
     player_data['timestamp'] = int(time.time())
+    _sync_sanctuary(player_data)
     return player_data
 
 def save_player(state, user_id):
@@ -1475,7 +1478,7 @@ def save_player(state, user_id):
     path = os.path.join(user_dir, f"{user_id}.json")
     check_save(state,user_id)
     with open(path, 'w', encoding='utf-8') as f:
-        json.dump(state, f, indent=2, ensure_ascii=False)
+        f.write(json.dumps(state, ensure_ascii=False, separators=(',', ':')))
 
 def level_from_xp(xp, dragon_type=None):
     if not xp or xp <= 0:
@@ -1514,6 +1517,9 @@ def srv_handler(filename):
 
     if filename in ('get_game_config.json', 'get_game_config.php'):
         config_data = load_game_config(user_id)
+        index=catalog(config_data)
+        if len(index)!=len(config_data['items']):
+            config_data=dict(config_data,items=[v for v in config_data['items'] if index[int(v['id'])] is v])
         signed = sign_packet(config_data)
         response = app.response_class(
             response=signed,
@@ -1638,12 +1644,11 @@ def packet_handler():
             player_data = load_player(user_id)
             player_data['privateState'].setdefault('achievement_points',0)
             game_config = load_game_config(user_id)
-            items_index = build_items_index(game_config)
             commands = payload.get('commands', [])
 
             response_results = []
 
-            comandos_añadidos = ['buy','buy_egg','hatch_egg','feed_dragon','set_goals','complete_goal','breed_dragon','move','store_item','place_stored_egg','place_stored_dragon','dragonarium_place_stored','sell','sell_egg','sell_dragon','sell_stored_item','sell_stored_dragon','set_quality','orient','level_up','complete_tutorial','collect','expand_gold', 'expand_cash','activate','finish_building','upgrade','rename_dragon','speed_collect','speed_hatch','sync','ping','finish_breeding2','expand_island','move_dragon','buy_treasure_new','set_attack_team','deus_cards_generate','deus_cards_claim','begin_tournament','end_tournament','admin_speed_tournament','start_training','speed_training','finish_training','weekly_reward','place_stored_item','buy_treasure_popup','complete_collection','dragonarium_push','dragonarium_pull','dragonarium_add','dragonarium_hatch','set_help_map','attack_player','end_attack_f','assist_neighbor','clean_received_assists','assist_receive','kompu_boxes_new_list','kompu_boxes_open_box','kompu_boxes_claim_prize','collect_game_add_item','collect_game_add_items_container','lost_item_found','collect_game_begin_attack','collect_game_end_attack','spinning_try','spin_hallo_wheel','kompu_hurry_up','breeding_sanctuary_activate','breeding_sanctuary_buy_step','breeding_sanctuary_upgrade','change_world','deity_world_mine_start_production','deity_world_mine_collect_speed_up','deity_world_mine_collect','deity_world_building_upgrade','deity_world_building_upgrade_finish','deity_world_building_upgrade_speed_up','deity_world_summoning_start','deity_world_summoning_place_dragon','deity_world_habitat_collect','deity_world_craft','deity_world_craft_filling_with_gems','deity_world_fusion','deity_world_breeding_start','deity_world_breeding_speed_up','deity_world_breeding_finish','IslandTournamentStartBattle','IslandTournamentEndBattle','combat_leagues_initialize','combat_leagues_start_combat']
+            comandos_añadidos = ['buy','buy_egg','hatch_egg','feed_dragon','set_goals','complete_goal','breed_dragon','move','store_item','place_stored_egg','place_stored_dragon','dragonarium_place_stored','sell','sell_egg','sell_dragon','sell_stored_item','sell_stored_dragon','set_quality','orient','level_up','complete_tutorial','collect','expand_gold', 'expand_cash','activate','finish_building','upgrade','rename_dragon','speed_collect','speed_hatch','speed_breeding','sync','ping','finish_breeding2','expand_island','move_dragon','buy_treasure_new','set_attack_team','deus_cards_generate','deus_cards_claim','begin_tournament','end_tournament','admin_speed_tournament','start_training','speed_training','finish_training','weekly_reward','place_stored_item','buy_treasure_popup','complete_collection','dragonarium_push','dragonarium_pull','dragonarium_add','dragonarium_hatch','set_help_map','attack_player','end_attack_f','assist_neighbor','clean_received_assists','assist_receive','kompu_boxes_new_list','kompu_boxes_open_box','kompu_boxes_claim_prize','collect_game_add_item','collect_game_add_items_container','lost_item_found','collect_game_begin_attack','collect_game_end_attack','spinning_try','spin_hallo_wheel','kompu_hurry_up','breeding_sanctuary_activate','breeding_sanctuary_buy_step','breeding_sanctuary_upgrade','change_world','deity_world_mine_start_production','deity_world_mine_collect_speed_up','deity_world_mine_collect','deity_world_building_upgrade','deity_world_building_upgrade_finish','deity_world_building_upgrade_speed_up','deity_world_summoning_start','deity_world_summoning_place_dragon','deity_world_habitat_collect','deity_world_craft','deity_world_craft_filling_with_gems','deity_world_fusion','deity_world_breeding_start','deity_world_breeding_speed_up','deity_world_breeding_finish','IslandTournamentStartBattle','IslandTournamentEndBattle','combat_leagues_initialize','combat_leagues_start_combat']
             nombres_dragon = ["Roxy", "Horacio", "Sergi", "Kasia", "Xavi", "Draco", "Ignis", "Gabriel", "Abdona", "Adolfina", "Agripina", "Aleja", "Altagracia", "Amadora", "Amelia", "Anatolia", "Aniceta", "Antolina", "Apolonia", "Arcadia", "Argimira", "Atanasia", "Áurea", "Balbina", "Baltasara", "Basilisa", "Bercia", "Bernabea", "Bernarda", "Blacina", "Blasina", "Brígida", "Bonifacia", "Calista", "Casilda", "Castora", "Cayetana", "Celedonia", "Celestina", "Celina", "Cesárea", "Clementa", "Crisanta", "Crisóstoma", "Críspula", "Cristeta", "Dámasa", "Demetria", "Diega", "Dionisia", "Dominga", "Dominica", "Dorotea", "Dosinda", "Edelmira", "Edicta", "Eduvigis", "Efigenia", "Eleuteria", "Elicia", "Emerenciana", "Emeteria", "Ermisinda", "Escolástica", "Esmaragda", "Esmerencia", "Estanislá", "Etelvina", "Eudosia", "Eulogia", "Eustaquia", "Ezequiela", "Evarista", "Facunda", "Fausta", "Felicia", "Felisa", "Feliciana", "Froilana", "Fulgencia", "Gaspara", "Gelsumina", "Genoveva", "Getrudis", "Gertrudis", "Gervasia", "Gliceria", "Gracia", "Graciana", "Gregoria", "Guillerma", "Gumersinda", "Felicia", "Fidela", "Froilana", "Hermelinda", "Herminia", "Hilaria", "Humildad", "Indalecia", "Ilora", "Isidora", "Isidra", "Jacoba", "Jerónima", "Jesusa", "Jorja", "Juliana", "Laureana", "Leocadia", "Leoncia", "Liberata", "Librada", "Lopa", "Lorenza", "Luciana", "Lucrecia", "Mamesa", "Marciala", "Marciana", "Matea", "Matiasa", "Máxima", "Melchora", "Melitona", "Micaela", "Miguela", "Montserrate", "Nazaria", "Nemesia", "Nestora", "Nicanora", "Nicasia", "Jacinta", "Jesusa", "Olalla", "Olaya", "Orosia", "Parda", "Paspasia", "Patrocinia", "Peregrina", "Perpétua", "Petra", "Petrola", "Petrona", "Petronila", "Pia", "Polonia", "Pomposa", "Potencia", "Práxedes", "Preciosa", "Prisca", "Priscila", "Quintina", "Quiteria", "Ramira", "Reparada", "Ricarda", "Romualda", "Rudesinda", "Rufa", "Rufina", "Salvadora", "Sancia", "Sandalia", "Santas", "Santiaga", "Saturia", "Saturnina", "Sebastiana", "Segunda", "Semproniana", "Serapia", "Sergia", "Silvestra", "Simeona", "Simona", "Socorro", "Sotera", "Teodomira", "Teodora", "Teodosia", "Tiburcia", "Tomasa", "Toribia", "Úrsula", "Abundio", "Acacio", "Agapito", "Amalio", "Ambrosio", "Aniceto", "Anselmo", "Apolonio", "Aquilino", "Argimiro", "Arquimimo", "Arsenio", "Ascensio", "Asterio", "Atanasio", "Atilano", "Áureo", "Avelino", "Bartolo", "Basilio", "Baudilio", "Belarmino", "Benigno", "Bonifacio", "Buenaventura", "Calisto", "Calixto", "Casiano", "Casildo", "Castiano", "Casimiro", "Cecilio", "Celdonio", "Celedonio", "Cesáreo", "Cipriaco", "Cipriano", "Cipriniano", "Ciriaco", "Cirilo", "Clemente", "Cleto", "Columbano", "Conrado", "Crescencio", "Crisóstomo", "Crispín", "Críspulo", "Cruz", "Deogracias", "Dionisio", "Domiciano", "Doroteo", "Eleuterio", "Eliodoro", "Eliseo", "Emerico", "Emeterio", "Emmanuel", "Epafrodito", "Epifanio", "Escolástico", "Estanislao", "Eufrasio", "Eulogio", "Evelio", "Fabriciano", "Faustina", "Feliciano", "Florencio", "Floro", "Froilán", "Fructuoso", "Frutos", "Fulgencio", "Gregorio", "Guadalupe", "Gumersindo", "Helimenas", "Hermenegildo", "Herminio", "Hermógenes", "Higinio", "Hilario", "Hilarión", "Hipólito", "Indalecio", "Inocente", "Isabelo", "Isidoro", "Juvernón", "Laureano", "Leandro", "Leocadio", "León", "Leovigildo", "Lesmes", "Lisardo", "Lope", "Lupicinio", "Macabeo", "Macario", "Macedonio", "Margarito", "Magin", "Mauro", "Maximino", "Medardo", "Melitón", "Minervino", "Minervo", "Natalio", "Nemesio", "Nicanor", "Niceto", "Nicomedes", "Norberto", "Odón", "Orencio", "Pantaleón", "Paulilo", "Paulino", "Patricio", "Perfecto", "Petrolino", "Petronilo", "Pío", "Policarpo", "Polonio", "Pomposo", "Ponciano", "Primitivo", "Protasio", "Prudencio", "Regino", "Remigio", "Restituto", "Rinaldo", "Robustiano", "Romualdo", "Rómulo", "Rosalino", "Ruperto", "Rufino", "Rufo", "Sabas", "Sabiniano", "Salvio", "Sandalio", "Saturio", "Saturnino", "Serapio", "Servando", "Serbando", "Severo", "Silverio", "Silvestre", "Silvio", "Simeón", "Sinforosio", "Sinforoso", "Sofío", "Sofronio", "Sotero", "Teódulo", "Telesforo", "Teopisto", "Tereso", "Tiburcio", "Timoteo", "Toribio", "Trifón", "Trinitario", "Ulpiano", "Valeriano", "Venancio", "Victoriano", "Zoilo"]
 
             comando_valido_procesado = False
@@ -1679,11 +1684,7 @@ def packet_handler():
                         egg_uid = args[0]
                         dragon_id = args[1]
                         
-                        item_cfg = None
-                        for item in game_config.get('items', []):
-                            if str(item.get('id')) == str(dragon_id):
-                                item_cfg = item
-                                break
+                        item_cfg = get_item_config(game_config, dragon_id)
                         
                         if item_cfg:
                             costs = item_cfg.get('costs', {})
@@ -2408,7 +2409,11 @@ def packet_handler():
                             current_ts = int(time.time())
 
                             if len(args) > 1 and isinstance(args[1], (int, float)):
+                                # The SWF only sees production since lat. A saved reserve
+                                # already includes pre-feed gold, never add it twice.
                                 gold_collected = int(args[1])
+                                if iso_id in local(player_data).get('bank23',{}):
+                                    gold_collected = _income23(player_data,db20,iso_id,current_ts)[0]
                                 player_data['playerInfo']['gold'] += gold_collected
 
                                 item_data[3] = current_ts
@@ -2563,12 +2568,7 @@ def packet_handler():
                             if egg_data:
                                 dragon_type = str(egg_data.get('type'))
 
-                                all_items = game_config.get('items', [])
-                                dragon_conf = None
-                                if isinstance(all_items, dict):
-                                    dragon_conf = all_items.get(dragon_type)
-                                else:
-                                    dragon_conf = next((i for i in all_items if str(i.get('id')) == dragon_type), None)
+                                dragon_conf = get_item_config(game_config,dragon_type)
                                     
                                 if dragon_conf:
                                     hatching_time = dragon_conf.get('hatching_time', 0)
@@ -2602,48 +2602,6 @@ def packet_handler():
                     elif cmd == 'ping':
                         print(f"   [PING OK] Señal de actividad (keep-alive) recibida del cliente.")
 
-                    elif cmd == 'speed_breeding':
-                        work_id = str(args[0])
-
-                        work_dict = player_data.get('map', {}).get('work', {})
-
-                        if work_id in work_dict:
-                            work_data = work_dict[work_id]
-
-                            dragon_type = str(work_data[4])
-
-                            all_items = game_config.get('items', [])
-                            if isinstance(all_items, dict):
-                                dragon_conf = all_items.get(dragon_type)
-                            else:
-                                dragon_conf = next((i for i in all_items if str(i.get('id')) == dragon_type), None)
-
-                            if dragon_conf:
-                                breeding_time = int(dragon_conf.get('breeding_time', 0))
-                                start_time = int(work_data[2])
-                                current_ts = int(time.time())
-
-                                elapsed_time = current_ts - start_time
-                                time_remaining = max(0, breeding_time - elapsed_time)
-
-                                gems_cost = max(1, (time_remaining + 3599) // 3600)
-
-                                if player_data['playerInfo']['cash'] >= gems_cost:
-                                    player_data['playerInfo']['cash'] -= gems_cost
-                                    work_data[2] = current_ts - breeding_time
-
-                                    comando_valido_procesado = True
-                                    cmd_result = "ok"
-
-                                    print(f"   [SPEED_BREEDING OK] se acelero el apareamiento. Costo: {gems_cost} gemas.")
-                                    print(f"                       Gemas restantes: {player_data['playerInfo']['cash']}")
-                                else:
-                                    print(f"[!] Sin gemas suficientes para speed_breeding en work {work_id}")
-                            else:
-                                print(f"[!] No se encontró la configuración para el dragón tipo {dragon_type}")
-                        else:
-                            print(f"[!] No se encontró el work con ID {work_id}")
-                                
                     elif cmd == 'finish_breeding2':
                         breeding_iso_id = str(args[0])
                         new_egg_uid = args[1]
@@ -2926,137 +2884,6 @@ def packet_handler():
                         else:
                             print("   [!] Error: No hay suficientes gemas para acelerar el torneo.")
                         
-                    elif cmd == 'start_training':
-                        building_uid = str(args[0])
-                        dragon_uid = args[1]
-                        attack_id = args[2]
-                        attack_pos = args[3]
-                        
-                        current_ts = int(time.time())
-
-                        if 'work' not in player_data['map']:
-                            player_data['map']['work'] = {}
-
-                        player_data['map']['work'][building_uid] = [
-                            dragon_uid,
-                            attack_id,
-                            current_ts,
-                            attack_pos
-                        ]
-
-                        if 'dragons' in player_data.get('map', {}):
-                            for dragon in player_data['map']['dragons']:
-                                if str(dragon.get('id')) == str(dragon_uid):
-                                    dragon['work_id'] = int(building_uid)
-                                    print(f"   [-] El dragón {dragon.get('name', 'Unknown')} (ID: {dragon_uid}) ha entrado al centro de entrenamiento.")
-                                    break
-                                    
-                        print(f"   [START_TRAINING OK] Edificio {building_uid} entrenando el ataque {attack_id} en el slot {attack_pos}.")
-
-                    elif cmd == 'speed_training':
-                        building_uid = str(args[0])
-                        
-                        if 'work' in player_data.get('map', {}) and building_uid in player_data['map']['work']:
-                            work_data = player_data['map']['work'][building_uid]
-
-                            attack_id = str(work_data[1])
-                            start_ts = int(work_data[2])
-                            current_ts = int(time.time())
-
-                            dragon_uid = str(work_data[0])
-                            attack_id = int(work_data[1])
-                            attack_pos = int(work_data[3])
-
-                            attacks_db = game_config.get('attacks', {})
-                            training_time = 0
-                            
-                            if attack_id in attacks_db:
-                                training_time = attacks_db[attack_id].get('training_time', 0)
-
-                            time_elapsed = current_ts - start_ts
-                            time_left = max(0, training_time - time_elapsed)
-                            
-                            
-                            speed_up_cost = max(1, math.ceil(time_left / 3600.0))
-
-                            if player_data['playerInfo']['cash'] >= speed_up_cost:
-                                player_data['playerInfo']['cash'] -= speed_up_cost
-
-                                player_data['map']['work'][building_uid][2] = current_ts - training_time - 10
-                                
-                                print(f"   [SPEED_TRAINING OK] Entrenamiento acelerado. Costo: {speed_up_cost} gemas.")
-                                print(f"                       Gemas restantes: {player_data['playerInfo']['cash']}")
-                            else:
-                                print("   [!] Error: No hay suficientes gemas para acelerar el entrenamiento.")
-
-                            dragon_found = False
-                            if 'dragons' in player_data.get('map', {}):
-                                for dragon in player_data['map']['dragons']:
-                                    if str(dragon.get('id')) == dragon_uid:
-                                        dragon_found = True
-
-                                        if 'attack' not in dragon or not isinstance(dragon['attack'], list):
-                                            dragon['attack'] = [-1, -1, -1, -1]
-
-                                        while len(dragon['attack']) <= attack_pos:
-                                            dragon['attack'].append(-1)
-
-                                        old_attack = dragon['attack'][attack_pos]
-                                        dragon['attack'][attack_pos] = attack_id
-
-                                        dragon['work_id'] = [] 
-                                        
-                                        print(f"   [+] Dragón {dragon.get('name', 'Unknown')} (ID: {dragon_uid}) aprendió el ataque {attack_id} (reemplazando {old_attack} en slot {attack_pos}).")
-                                        break
-                            
-                            if dragon_found:
-                                del player_data['map']['work'][building_uid]
-                                print(f"   [FINISH_TRAINING OK] Entrenamiento finalizado y cola de trabajo limpiada en edificio {building_uid}.")
-                            else:
-                                print(f"   [!] Error: No se encontró al dragón {dragon_uid} en el mapa para enseñarle el ataque.")
-                                
-                        else:
-                            print(f"   [!] Error: El edificio {building_uid} no está en proceso de entrenamiento (no se encontró en 'work').")
-
-                    elif cmd == 'finish_training':
-                        building_uid = str(args[0])
-
-                        if 'work' in player_data.get('map', {}) and building_uid in player_data['map']['work']:
-                            work_data = player_data['map']['work'][building_uid]
-                            
-                            dragon_uid = str(work_data[0])
-                            attack_id = int(work_data[1])
-                            attack_pos = int(work_data[3])
-
-                            dragon_found = False
-                            if 'dragons' in player_data.get('map', {}):
-                                for dragon in player_data['map']['dragons']:
-                                    if str(dragon.get('id')) == dragon_uid:
-                                        dragon_found = True
-
-                                        if 'attack' not in dragon or not isinstance(dragon['attack'], list):
-                                            dragon['attack'] = [-1, -1, -1, -1]
-
-                                        while len(dragon['attack']) <= attack_pos:
-                                            dragon['attack'].append(-1)
-
-                                        old_attack = dragon['attack'][attack_pos]
-                                        dragon['attack'][attack_pos] = attack_id
-
-                                        dragon['work_id'] = [] 
-                                        
-                                        print(f"   [+] Dragón {dragon.get('name', 'Unknown')} (ID: {dragon_uid}) aprendió el ataque {attack_id} (reemplazando {old_attack} en slot {attack_pos}).")
-                                        break
-                            
-                            if dragon_found:
-                                del player_data['map']['work'][building_uid]
-                                print(f"   [FINISH_TRAINING OK] Entrenamiento finalizado y cola de trabajo limpiada en edificio {building_uid}.")
-                            else:
-                                print(f"   [!] Error: No se encontró al dragón {dragon_uid} en el mapa para enseñarle el ataque.")
-                                
-                        else:
-                            print(f"   [!] Error: El edificio {building_uid} no estaba registrado en 'work' (posiblemente ya finalizó o es un error de sincronización).")
-
                     elif cmd == 'weekly_reward':
                         reward_args = json.loads(args[0])
                         reward_index = int(reward_args[0])
@@ -3094,8 +2921,12 @@ def packet_handler():
                                 }
                                 if 'eggs' not in player_data['map']:
                                     player_data['map']['eggs'] = []
-                                player_data['map']['eggs'].append(new_egg)
-                                print(f"   [WEEKLY_REWARD OK] Recompensa entregada: Huevo de dragón ID {dragon_id}.")
+                                if _room(player_data,db20):
+                                    player_data['map']['eggs'].append(new_egg)
+                                else:
+                                    stock=_inventory(player_data)['dragons']
+                                    need(len(stock)<500,'Libera una plaza antes de cobrar el huevo semanal.')
+                                    stock.append(dict(iid=dragon_id,lvl=0))
 
                             if 'privateState' not in player_data:
                                 player_data['privateState'] = {}
@@ -3248,6 +3079,8 @@ def packet_handler():
                                 else:
                                     category_index = 0
 
+                            slots=player_data['privateState']['dragonariumSlot']
+                            need(len(player_data['privateState']['dragonarium'][category_index])<slots[category_index],'No hay plazas libres en el Dragonario.')
                             old_habitat = dragon_to_move.get('habitatId')
                             dragon_to_move['habitatId'] = 0
 
@@ -4138,31 +3971,6 @@ def packet_handler():
                         else:
                             print(f"   [!] Error: Gemas insuficientes para 'kompu_hurry_up' ({HURRY_UP_COST} requeridas, tiene {player_data['playerInfo']['cash']}).")
 
-                    elif cmd == 'breeding_sanctuary_activate':
-                        ACTIVATION_COST = 25
-
-                        if 'breedingSanctuary' not in player_data['privateState']:
-                            player_data['privateState']['breedingSanctuary'] = {
-                                "level": 1,
-                                "stepsBought": 0,
-                                "userLevelLastStep": 1,
-                                "percentGoldLastStep": 1,
-                                "activated": 0
-                            }
-
-                        sanctuary = player_data['privateState']['breedingSanctuary']
-
-                        if sanctuary.get('activated', 0) == 1:
-                            print(f"   [!] Aviso: El Santuario de Cría ya estaba activado.")
-                        elif player_data['playerInfo']['cash'] >= ACTIVATION_COST:
-                            player_data['playerInfo']['cash'] -= ACTIVATION_COST
-                            sanctuary['activated'] = 1
-
-                            print(f"   [BREEDING_SANCTUARY_ACTIVATE OK] Santuario de Cría activado.")
-                            print(f"                                    Costo: {ACTIVATION_COST} gemas | Gemas restantes: {player_data['playerInfo']['cash']}")
-                        else:
-                            print(f"   [!] Error: Gemas insuficientes para activar el Santuario ({ACTIVATION_COST} requeridas, tiene {player_data['playerInfo']['cash']}).")
-
                     elif cmd == 'breeding_sanctuary_buy_step':
                         sanctuary_cfg = game_config.get('sanctuary_breeding', {})
                         general_cfg = sanctuary_cfg.get('general_config', {})
@@ -4209,73 +4017,6 @@ def packet_handler():
 
                                     print(f"   [BREEDING_SANCTUARY_BUY_STEP OK] Paso {sanctuary['stepsBought']}/{level_cfg.get('num_steps')} comprado.")
                                     print(f"                                    Costo: {step_cost} oro | Oro restante: {player_data['playerInfo']['gold']}")
-
-                    elif cmd == 'breeding_sanctuary_upgrade':
-                        sanctuary_cfg = game_config.get('sanctuary_breeding', {})
-                        upgrades_cfg = sanctuary_cfg.get('upgrades_config', [])
-
-                        sanctuary = player_data['privateState'].get('breedingSanctuary')
-
-                        if not sanctuary:
-                            print(f"   [!] Error: El jugador no tiene 'breedingSanctuary' en privateState.")
-                        elif sanctuary.get('activated', 0) != 1:
-                            print(f"   [!] Error: El Santuario de Cría no está activado.")
-                        else:
-                            current_level = sanctuary.get('level', 1)
-                            level_cfg = next((lvl for lvl in upgrades_cfg if lvl.get('id') == current_level), None)
-
-                            if not level_cfg:
-                                print(f"   [!] Error: No se encontró configuración para el nivel {current_level} (¿nivel máximo?).")
-                            else:
-                                rebuild_cost = level_cfg.get('rebuild_cost', 0)
-                                num_steps = level_cfg.get('num_steps', 1)
-                                steps_bought = sanctuary.get('stepsBought', 0)
-
-                                gem_cost = rebuild_cost - int(steps_bought * (rebuild_cost / num_steps))
-                                gem_cost = max(0, gem_cost)
-
-                                if player_data['playerInfo']['cash'] < gem_cost:
-                                    print(f"   [!] Error: Gemas insuficientes para mejorar ({gem_cost} requeridas, tiene {player_data['playerInfo']['cash']}).")
-                                else:
-                                    player_data['playerInfo']['cash'] -= gem_cost
-
-                                    item_cfg = get_item_config(game_config, level_cfg.get('item_id'))
-                                    xp_reward = item_cfg.get('xp', 0) if item_cfg else 0
-                                    player_data['playerInfo']['xp'] = player_data['playerInfo'].get('xp', 0) + xp_reward
-
-                                    sanctuary['level'] = current_level + 1
-                                    sanctuary['stepsBought'] = 0
-                                    sanctuary['userLevelLastStep'] = player_data['playerInfo'].get('level', 1)
-                                    percent_accumulated_gold = sanctuary_cfg.get('general_config', {}).get('PERCENT_OF_ACCUMULATED_GOLD', 5)
-                                    sanctuary['percentGoldLastStep'] = round(player_data['playerInfo']['gold'] * (percent_accumulated_gold / 100))
-
-                                    print(f"   [BREEDING_SANCTUARY_UPGRADE OK] Santuario subio a nivel {sanctuary['level']}.")
-                                    print(f"                                   Costo: {gem_cost} gemas | Gemas restantes: {player_data['playerInfo']['cash']}")
-                                    print(f"                                   XP otorgado: {xp_reward} | XP total: {player_data['playerInfo']['xp']}")
-
-                                    building_uid = "152"
-                                    if building_uid in player_data['map']['items']:
-                                        item_data = player_data['map']['items'][building_uid]
-                                        current_type_id = str(item_data[0])
-
-                                        all_items = game_config.get('items', {})
-                                        current_item_conf = all_items.get(current_type_id) if isinstance(all_items, dict) \
-                                            else next((i for i in all_items if str(i.get('id')) == current_type_id), None)
-
-                                        if current_item_conf and 'upgrades_to' in current_item_conf:
-                                            new_type_id = str(current_item_conf['upgrades_to'])
-                                            new_item_conf = all_items.get(new_type_id) if isinstance(all_items, dict) \
-                                                else next((i for i in all_items if str(i.get('id')) == new_type_id), None)
-
-                                            if new_item_conf:
-                                                item_data[0] = int(new_type_id)
-                                                print(f"   [-] Item del edificio {building_uid} actualizado de {current_type_id} a {new_type_id}.")
-                                            else:
-                                                print(f"   [!] Aviso: No se encontró config del nuevo item '{new_type_id}'.")
-                                        else:
-                                            print(f"   [!] Aviso: El item actual '{current_type_id}' no tiene 'upgrades_to' definido.")
-                                    else:
-                                        print(f"   [!] Aviso: No se encontró el item del edificio (uid '152') en map.items.")
 
                     elif cmd == 'deity_world_mine_start_production':
                         mine_uid = int(args[0])
@@ -5096,8 +4837,7 @@ def packet_handler():
                     "error": error20
                 })
 
-            check_save(player_data,user_id)
-            save_player(player_data, user_id)
+            save_player(player_data, user_id)  # validates before writing
             current_time = int(time.time())
             player_data['timestamp'] = current_time
             print("")
@@ -5119,7 +4859,6 @@ def packet_handler():
         "publishActions": 0
     }
 
-    signed_response = sign_packet(response_data)
     return sign_packet(response_data)
 
 def _ensure_private_state(player_data):
@@ -5338,7 +5077,7 @@ def market_redeem():
         offer['sold'] = True
 
         with open(_market_path(user_id), 'w', encoding='utf-8') as f:
-            json.dump(market_data, f, indent=2, ensure_ascii=False)
+            f.write(json.dumps(market_data, ensure_ascii=False, separators=(',', ':')))
         save_player(player_data, user_id)
         notificar_cliente(user_id, "REFRESH_RESOURCES")
 

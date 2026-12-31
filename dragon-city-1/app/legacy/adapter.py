@@ -53,26 +53,22 @@ def _stats():
     return jsonify(status)
 
 def _breeding_job(player):
-    """Find an existing mountain job and an empty, built tower. No game state changes."""
-    m=player.get('map',{})
-    items=m.get('items')
-    work=m.get('work')
-    if m.get('eggs')!=[] or not isinstance(items,dict) or not isinstance(work,dict) or not work:
-        return None
-    tower=next((key for key,row in items.items() if key.isdecimal() and isinstance(row,list)
-                and len(row)>3 and row[0] in (1,55,56,57) and row[3]==0),None)
-    if not tower or not isinstance(m.get('dragons'),list):
-        return None
-    parents={d.get('id') for d in m['dragons'] if isinstance(d,dict)}
-    for key,job in work.items():
-        item=items.get(key)
-        if not (key.isdecimal() and isinstance(item,list) and len(item)>3 and item[0]==19 and
-                isinstance(job,list) and len(job)>=5 and all(type(n) is int and n>0 for n in job[:5])):
-            continue
+    """Find the earliest valid cross, even in a partially occupied tower."""
+    m=player.get('map',{});work=m.get('work')
+    if not work or not isinstance(work,dict) or not isinstance(m.get('eggs',[]),list):return None
+    db=catalog(load_game_config(_uid))
+    tower,capacity=_incubator23(player,db)
+    if not tower or len(m.get('eggs',[]))>=capacity:return None
+    parents={d.get('id') for d in m.get('dragons',[]) if isinstance(d,dict)}
+    earliest=None
+    for key,row in _centers23(player,db):
+        job=work.get(key)
+        if not (isinstance(job,list) and len(job)>=5 and all(type(n) is int and n>0 for n in job[:5])):continue
         a,b,start,duration,offspring=job[:5]
-        if a!=b and a in parents and b in parents:
-            return key,tower,offspring,start+duration
-    return None
+        if a==b or a not in parents or b not in parents:continue
+        if earliest is None or start+duration<earliest[3]:
+            earliest=key,tower,offspring,start+duration
+    return earliest
 
 def _transfer_egg():
     """Use the supplied command only when the saved breeding timer has expired."""
@@ -81,17 +77,15 @@ def _transfer_egg():
     if not job or int(time.time())<job[3]:
         return False
     mountain,tower,offspring,_=job
-    used={str(d['id']) for d in player['map']['dragons']} | set(player['map']['items'])
-    egg=random.randint(1000000,16000000)
-    while str(egg) in used:
-        egg=random.randint(1000000,16000000)
+    prior=player['map'].get('eggs',[])
+    egg=_uid23(player)
     command={'number':1,'cmd':'finish_breeding2','args':[int(mountain),egg,int(tower)]}
     form=urlencode({'data':json.dumps({'commands':[command]})})
     status,_,_=_dispatch('/static/dragoncity/srv/packet.php','POST','',form)
     result=load_player(_uid)['map']
     eggs=result.get('eggs',[])
-    if (status!=200 or mountain in result['work'] or len(eggs)!=1 or
-        eggs[0].get('id')!=egg or eggs[0].get('type')!=offspring):
+    if (status!=200 or mountain in result['work'] or len(eggs)!=len(prior)+1 or
+        eggs[:-1]!=prior or eggs[-1].get('id')!=egg or eggs[-1].get('type')!=offspring):
         raise ValueError('No se pudo verificar el traslado.')
     return True
 

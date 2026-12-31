@@ -40,14 +40,31 @@ const keys23={e:'Tierra',f:'Fuego',w:'Mar',p:'Natura',el:'Eléctrico',i:'Hielo',
 const element23=k=>keys23[k]||k;
 const cap23=(b,disabled)=>{b.disabled=!!disabled;return b;};
 const tags23=d=>d.elements.map(element23).join(' · ');
-const left23=end=>Math.max(0,Math.ceil(end-data23.now-(performance.now()-viewTime)/1000));
+// Use elapsed wall time so that Android sleep also advances a visible timer.
+const elapsed23=()=>Math.max(0,Math.floor((Date.now()-viewTime)/1000));
+const left23=end=>Math.max(0,end-data23.now-elapsed23());
+function watch23(){
+ const nodes=[...content.querySelectorAll('[data-ready]')].filter(b=>b.tick);
+ if(!nodes.length)return;
+ clock23=setInterval(()=>{
+  if(document.hidden)return;
+  let running=false;
+  for(const b of nodes)if(b.isConnected&&b.tick())running=true;
+  if(!running){clearInterval(clock23);clock23=0;}
+ },1000);
+}
 
 function timed23(b,end,enabled=true){
- const run=()=>{const n=left23(end);b.textContent=n?clock(n):b.dataset.ready;b.disabled=n>0||!enabled;};
+ const run=()=>{
+  const n=left23(end),text=n?clock(n):b.dataset.ready,disabled=n>0||!enabled;
+  if(b.textContent!==text)b.textContent=text;
+  if(b.disabled!==disabled)b.disabled=disabled;
+  return n>0;
+ };
  b.dataset.ready=b.textContent;b.tick=run;run();return b;
 }
 function render23(page,d){
- hubPage=page;data23=d;viewTime=performance.now();clearInterval(clock23);
+ hubPage=page;data23=d;viewTime=Date.now();clearInterval(clock23);
  nav23(page);
  const views={dragons:flock23,eggs:nest23,farms:farms23,build:town23,missions:goals23,wallet:wallet23,world:world23,timers:timers23,lab:developerLab};
  const info=node('div','ribbon23');
@@ -55,11 +72,20 @@ function render23(page,d){
  content.append(info);
  if(mode==='land'&&!Number(stats.completed_tutorial))content.append(node('p','note23','Termina el tutorial en Jugar para activar las acciones de la isla.'));
  views[page](d);
- clock23=setInterval(()=>{for(const b of content.querySelectorAll('[data-ready]'))b.tick?.();},1000);
+ watch23();
 }
 function flock23(d){
  const left=box('card',section('Dragones · '+d.units.length,'Nivel máximo actual '+d.maxlv));
  const right=box('card');
+ let activeSite=null,siteInfo=null,collect=null;
+ const earned=(h,seconds)=>Math.min(h.limit,h.amount+Math.floor(((h.part||0)+seconds*h.rate)/60));
+ function siteTick(seconds){
+  if(!activeSite)return;
+  const h=activeSite,amount=earned(h,seconds);
+  const text=qty(h.rate)+' oro/min · '+qty(amount)+' / '+qty(h.limit);
+  if(siteInfo.textContent!==text)siteInfo.textContent=text;
+  if(collect.disabled!==!amount)collect.disabled=!amount;
+ }
  function show(u){
   focus23.dragon=u.id;right.replaceChildren();
   for(const b of left.querySelectorAll('[data-number]'))b.setAttribute('aria-pressed',Number(b.dataset.number)===u.id);
@@ -77,22 +103,45 @@ function flock23(d){
    right.append(steps,node('p','muted','Cada ración cuesta '+qty(u.food)+' de comida.'),feed(1,'Alimentar','feed23'));
    if(qtyLeft>1)right.append(feed(qtyLeft,'Subir a nivel '+(u.lv+1),'grow23'));
   }
-  if(site)right.append(line(site.name,qty(site.rate)+' oro/min · '+qty(site.amount)+' / '+qty(site.limit),cap23(action('Recoger',()=>change23('collectGold',{key:u.home},'Oro guardado.')),!site.amount)));
+  activeSite=site;
+  if(site){
+   collect=action('Recoger',()=>change23('collectGold',{key:u.home},'Oro guardado.'));
+   const info=line(site.name,' ',collect);
+   siteInfo=info.querySelector('p');siteTick(elapsed23());right.append(info);
+  }
  }
-
- const total=d.sites.reduce((s,r)=>s+r.amount,0);
- left.append(cap23(action('Recoger todo · '+qty(total)+' oro',()=>change23('collectGold',{key:'all'},'Oro de los hábitats recogido.'),'','gold23'),!total));
+ const all=action('',()=>change23('collectGold',{key:'all'},'Oro de los hábitats recogido.'),'','gold23');
+ all.dataset.ready='oro';
+ all.tick=()=>{
+  let total=0,producing=false;
+  const seconds=elapsed23();
+  for(const h of d.sites){
+   const amount=earned(h,seconds);
+   total+=amount;
+   if(h.rate>0&&amount<h.limit)producing=true;
+  }
+  const label='Recoger todo · '+qty(total)+' oro';
+  if(all.textContent!==label)all.textContent=label;
+  if(all.disabled!==!total)all.disabled=!total;
+  siteTick(seconds);
+  return producing;
+ };
+ all.tick();left.append(all);
  const filter=text23('findUnit','Buscar por nombre o elemento');filter.value=focus23.filter||'';
  left.append(filter);const list=box('scroll23');left.append(list);
+ const names=d.units.map(u=>[u.name,u.nickname,tags23(u)].join(' ').toLowerCase());
  function draw(){
   focus23.filter=filter.value;
   list.replaceChildren();
-  const chosen=d.units.filter(q=>[q.name,q.nickname,tags23(q)].join(' ').toLowerCase().includes(filter.value.trim().toLowerCase()));
+  const needle=filter.value.trim().toLowerCase();
+  const chosen=d.units.filter((q,i)=>names[i].includes(needle));
+  const frag=document.createDocumentFragment();
   for(const u of chosen){
    const b=action('',()=>show(u),'selectUnit');b.dataset.number=u.id;
-   b.append(pic23(u),section(u.nickname||u.name,'Nv. '+u.lv+' · '+u.name));list.append(b);
+   b.append(pic23(u),section(u.nickname||u.name,'Nv. '+u.lv+' · '+u.name));frag.append(b);
   }
-  if(chosen.length)show(chosen.find(u=>u.id===focus23.dragon)||chosen[0]);else right.replaceChildren(section('Sin resultados','Prueba otro nombre o coloca un huevo en un hábitat.'));
+  list.append(frag);
+  if(chosen.length)show(chosen.find(u=>u.id===focus23.dragon)||chosen[0]);else{activeSite=null;right.replaceChildren(section('Sin resultados','Prueba otro nombre o coloca un huevo en un hábitat.'));}
  }
  filter.oninput=draw;draw();content.append(box('cols',left,right));
 }
@@ -111,16 +160,36 @@ function catalog23(id,units,label,callback){
   if(d)extra.append(pic23(d),section(d.name,tags23(d)),callback(d));
   else extra.append(node('p','muted','No hay coincidencias.'));
  }
+ const searchIndex=units.map(q=>plain(q.name+' '+q.type+' '+tags23(q)));
  function filter(){
-  select.replaceChildren();
+  const frag=document.createDocumentFragment();
   focus23[id+'Text']=finder.value;focus23[id+'Element']=family.value;focus23[id+'Second']=second.value;
   const terms=plain(finder.value).split(/\s+/);
-  for(const q of units)if((!family.value||q.elements.includes(family.value))&&(!second.value||q.elements.includes(second.value))&&terms.every(w=>plain(q.name+' '+q.type+' '+tags23(q)).includes(w)))
-   select.add(new Option(q.name+' · '+q.type+(q.count?' × '+q.count:''),String(q.type)));
+  for(let i=0;i<units.length;i++){
+   const q=units[i];
+   if((!family.value||q.elements.includes(family.value))&&(!second.value||q.elements.includes(second.value))&&terms.every(w=>searchIndex[i].includes(w)))
+    frag.append(new Option(q.name+' · '+q.type+(q.count?' × '+q.count:''),String(q.type)));
+  }
+  select.replaceChildren(frag);
   change();
  }
  select.onchange=change;finder.oninput=family.onchange=second.onchange=filter;filter();
  return box('stack23',section(label),finder,box('horizontal',family,second),select,extra);
+}
+function eggPurchase23(d,u,full){
+ const compatible=h=>['all','*'].includes(h.element)||u.elements.includes(h.element);
+ const available=d.sites.filter(compatible).reduce((n,h)=>n+Math.max(0,h.capacity-h.occupied),0);
+ const first=d.habitats.filter(compatible).sort((a,b)=>a.lv-b.lv)[0];
+ const price=cost(u.price)||(Object.values(u.price).length&&Object.values(u.price).every(x=>x===0)?'Gratis':'');
+ const slots=d.capacity-d.eggs.length;
+ let msg=available?'Plazas compatibles libres · '+available+'.':'Sin plazas compatibles libres.';
+ if(!available){
+  if(first)msg+=' '+first.name+' disponible desde nivel '+first.lv+'.';
+  msg+=' El huevo ocupará '+(slots===1?'la última plaza':'una plaza')+' hasta que puedas colocarlo.';
+ }
+ const button=accept23(price||'Precio no disponible',u.name,(price||'')+' · '+clock(u.seconds)+'. '+msg,
+  'incubate',{model:u.type},'Compra guardada.','','buyEgg23');
+ return box('stack23',node('p','muted',full?'Torre llena.':msg),cap23(button,full||!price||!afford23(u.price)));
 }
 function nest23(d){
  const left=box('card',section('Torre Nidal',d.eggs.length+' de '+d.capacity+' plazas ocupadas'));
@@ -155,7 +224,7 @@ function nest23(d){
   right.append(box('stack23',section(site.name),a,b,start));
  }
  if(d.stock.length)left.append(catalog23('stock23',d.stock,'Inventario',u=>cap23(action('Incubar',()=>change23('incubate',{model:u.type,inventory:true},'Huevo en la torre.'),'','putEgg23'),full)));
- right.append(catalog23('shop23',d.shop,'Comprar huevo',u=>cap23(accept23(cost(u.price),u.name,'Incubar por '+cost(u.price)+' durante '+clock(u.seconds)+'.','incubate',{model:u.type},'Compra guardada.','','buyEgg23'),full||!afford23(u.price))));
+ right.append(catalog23('shop23',d.shop,'Comprar huevo',u=>eggPurchase23(d,u,full)));
  content.append(box('cols',left,right));
 }
 function afford23(price){return stats.gold>=(price?.g||0)&&stats.cash>=(price?.c||0)&&stats.food>=(price?.f||0);}
@@ -251,8 +320,10 @@ function timers23(d){
   heading.dataset.ready='Listo';
   heading.tick=()=>{
    const remain=left23(t.end);
-   heading.querySelector('p').textContent=remain?clock(remain):'Listo';
-   v.disabled=edit.disabled=finish.disabled=!remain;
+   const text=remain?clock(remain):'Listo',label=heading.querySelector('p');
+   if(label.textContent!==text)label.textContent=text;
+   if(finish.disabled!==!remain)v.disabled=edit.disabled=finish.disabled=!remain;
+   return remain>0;
   };
   heading.tick();
   ct.append(box('line timer23',heading,v,edit,finish));
@@ -273,33 +344,57 @@ function town23(d){
  const zone=pick23('sector23',[[0,'Vista completa'],...d.tiles.map(n=>[n,'Parcela '+n])],focus23.zone,'Zona');
  right.insertBefore(zone,grid);
  function inside(x,y){return x>=1&&y>=1&&x<=100&&y<=150&&mine.has(1+Math.floor((x-1)/10)+Math.floor((y-1)/10)*10);}
- function fits(x,y){
-  if(!current)return false;
-  for(let j=x-current.w+1;j<=x;j++)for(let k=y-current.h+1;k<=y;k++)if(!inside(j,k)||busyCells.has(1000*k+j))return false;
-  return true;
+ // Table of occupied or locked squares. One rectangular query per candidate
+ // retains the same placement order even for footprints spanning parcels.
+ const stride=101,blocked=new Uint16Array(stride*151);
+ for(let y=1;y<=150;y++){
+  let rowSum=0;
+  for(let x=1;x<=100;x++){
+   if(!inside(x,y)||busyCells.has(y*1000+x))rowSum++;
+   blocked[y*stride+x]=blocked[(y-1)*stride+x]+rowSum;
+  }
  }
-
+ function fits(x,y){
+  if(!current||x<current.w||y<current.h||x>100||y>150)return false;
+  const at=y*stride+x,above=at-current.h*stride;
+  return blocked[at]-blocked[at-current.w]-blocked[above]+blocked[above-current.w]===0;
+ }
+ let mark=null;
  function draw(auto=false){
   const n=Number(zone.value),x0=n?((n-1)%10)*10+1:Math.min(...col)*10+1,y0=n?Math.floor((n-1)/10)*10+1:Math.min(...row)*10+1;
   const w=n?10:(Math.max(...col)+1)*10+1-x0,h=n?10:(Math.max(...row)+1)*10+1-y0;
-  bounds={x0,y0,w,h};
   const step=Math.min(42,Math.floor(1100/Math.max(w,h)));
-  grid.width=w*step;grid.height=h*step;
+  const full=!bounds||bounds.zone!==n;
+  bounds={x0,y0,w,h,zone:n};
+  if(full){grid.width=w*step;grid.height=h*step;}
   const g=grid.getContext('2d');
-  for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){
-   if(!inside(x,y))continue;
-   if(auto&&!cell&&fits(x,y))cell={x,y};
-   g.fillStyle=busyCells.has(y*1000+x)?'#977a68':mine.has(n)||((Math.floor((y-1)/10)+Math.floor((x-1)/10))%2)?'#348066':'#3f9571';
-   g.fillRect((x-x0)*step,(y-y0)*step,step-1,step-1);
+  // The terrain is constant until the next committed placement. A touch
+  // only invalidates the previous cursor rectangle, not the entire canvas.
+  if(full||mark){
+   const x1=full?x0:Math.max(x0,mark.x-mark.w+1),x2=full?x0+w-1:Math.min(x0+w-1,mark.x);
+   const y1=full?y0:Math.max(y0,mark.y-mark.h+1),y2=full?y0+h-1:Math.min(y0+h-1,mark.y);
+   if(!full)g.clearRect((x1-x0)*step,(y1-y0)*step,(x2-x1+1)*step,(y2-y1+1)*step);
+   for(let y=y1;y<=y2;y++)for(let x=x1;x<=x2;x++){
+    if(!inside(x,y))continue;
+    g.fillStyle=busyCells.has(y*1000+x)?'#977a68':mine.has(n)||((Math.floor((y-1)/10)+Math.floor((x-1)/10))%2)?'#348066':'#3f9571';
+    g.fillRect((x-x0)*step,(y-y0)*step,step-1,step-1);
+   }
+  }
+  mark=null;
+  if(auto&&current&&!cell){
+   outer:for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){
+    if(fits(x,y)){cell={x,y};break outer;}
+   }
   }
   if(!current||group.value==='placed'){note.textContent='Verde · Terreno libre. Marrón · Ocupado.';return;}
   const valid=cell&&fits(cell.x,cell.y);
   if(cell){
+   mark={...cell,w:current.w,h:current.h};
    g.fillStyle=valid?'#fee377':'#f87171';
    g.fillRect((cell.x-x0-current.w+1)*step,(cell.y-y0-current.h+1)*step,current.w*step-1,current.h*step-1);
   }
-  buy.disabled=!valid||stats.level<current.lv||(!current.count&&!afford23(current.price));
-  note.textContent=!cell?'Sin espacio en esta zona. Prueba otra parcela.':!valid?'Casillas ocupadas o fuera del terreno.':'Posición '+cell.x+', '+cell.y+' · Amarillo · '+current.name;
+  buy.disabled=!!current.blocked||!valid||stats.level<current.lv||(!current.count&&!afford23(current.price));
+  note.textContent=current.blocked||( !cell?'Sin espacio en esta zona. Prueba otra parcela.':!valid?'Casillas ocupadas o fuera del terreno.':'Posición '+cell.x+', '+cell.y+' · Amarillo · '+current.name);
  }
  grid.onclick=event=>{
   const rect=grid.getBoundingClientRect();
@@ -323,7 +418,7 @@ function town23(d){
    },'primary','place23');
    detail.append(box('hero23',pic23(current),section(current.name,current.w+' × '+current.h+' · Nivel '+current.lv+' · '+(current.count?'En almacén':current.seconds?clock(current.seconds):'Instantáneo'))),buy);
    if(stats.level<current.lv)detail.append(node('p','muted','Aún no se ha alcanzado el nivel.'));
-   detail.append(action('Buscar espacio libre',()=>{zone.value='0';zone.onchange();},'quiet'));
+   if(!current.blocked)detail.append(action('Buscar espacio libre',()=>{zone.value='0';zone.onchange();},'quiet'));
   }else detail.append(node('p','muted','No hay artículos en esta categoría.'));
   draw(true);
  }
@@ -347,7 +442,7 @@ function town23(d){
 function arenaFx23(area,f,op){
  const path=session.paths.get('assets/images/en/bg-battle.jpg');
  if(path)area.style.setProperty('--battle23','url("'+session.resource(path.slice(session.prefix.length))+'")');
- if(!['strike','swap'].includes(op)||matchMedia('(prefers-reduced-motion: reduce)').matches||!area.animate)return;
+ if(!['strike','swap'].includes(op)||prefs.reduced||matchMedia('(prefers-reduced-motion: reduce)').matches||!area.animate)return;
  const fighters=area.querySelectorAll('.fighter');
  const color={f:'#ff902d',e:'#ffde7a',el:'#ffee6a',li:'#fff8a9',p:'#70fa91',w:'#3de9ff',i:'#c1faff',d:'#d385ff',m:'#cccbff',ph:'#fff5ea'};
  const bounds=area.getBoundingClientRect();

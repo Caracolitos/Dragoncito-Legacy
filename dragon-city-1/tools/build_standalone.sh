@@ -18,7 +18,7 @@ PY
 mapfile -d '' CLASS_FILES < <(find "$WORK/classes" -name '*.class' -print0)
 java -cp "$R8" com.android.tools.r8.D8 --min-api 24 --lib "$ANDROID" --output "$WORK/dex" "${CLASS_FILES[@]}"
 "$BT/aapt2" compile --dir "$ROOT/android/app/src/main/res" -o "$WORK/res.zip"
-"$BT/aapt2" link "$WORK/res.zip" -I "$ANDROID" --manifest "$WORK/AndroidManifest.xml" --min-sdk-version 24 --target-sdk-version 35 --version-code 100 --version-name 1.0.0 --compile-sdk-version-code 35 --compile-sdk-version-name 15 -A "$ROOT/app" -o "$WORK/base.apk"
+"$BT/aapt2" link "$WORK/res.zip" -I "$ANDROID" --manifest "$WORK/AndroidManifest.xml" --min-sdk-version 24 --target-sdk-version 35 --version-code 111 --version-name 1.1.1 --compile-sdk-version-code 35 --compile-sdk-version-name 15 -A "$ROOT/app" -o "$WORK/base.apk"
 python3 - "$WORK/base.apk" "$WORK/dex/classes.dex" "$WORK/unsigned.apk" <<'PY'
 import sys,zipfile
 with zipfile.ZipFile(sys.argv[1]) as orig,zipfile.ZipFile(sys.argv[3],"w") as out:
