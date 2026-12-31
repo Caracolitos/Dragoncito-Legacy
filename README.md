@@ -28,6 +28,7 @@ La aplicación funciona sin servidores externos, sin conexión permanente a Inte
 | Versión | Plataforma | Distribución |
 | --- | --- | --- |
 | v1.0.0 | Android | [Descargar APK](https://github.com/Caracolitos/Dragoncito-Legacy/releases/download/v1.0.0/Dragon_City_Legacy_v1.0.0.apk) |
+| v1.1.1 | Android | [Descargar APK](https://github.com/Caracolitos/Dragoncito-Legacy/releases/download/v1.1.1/Dragon_City_Legacy_v1.1.1.apk) |
 
 Disponible desde la sección [**Releases**](https://github.com/Caracolitos/Dragoncito-Legacy/releases) del repositorio.
 
